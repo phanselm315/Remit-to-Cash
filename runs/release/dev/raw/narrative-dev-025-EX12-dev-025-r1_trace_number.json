@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-025",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-025-r1|trace_number",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "466.26",
+   "age_days": 25
+  },
+  "detail": "check/trace number missing",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-025-r1",
+   "payer_name": "Harborview Workers Comp Trust (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "466.26",
+   "trace_number": null,
+   "payment_date": "2026-10-26"
+  }
+ },
+ "response_text": "{\"narrative\":\"Remittance dev-025-r1 from Harborview Workers Comp Trust (fictional) is missing its check/trace number, so the exception EX12 (rule EX12-missing) was raised and the item is in REVIEW. The remittance shows a CHK payment of 466.26 dated 2026-10-26, with the trace_number field empty, and the exception has been open 25 days as of 2026-11-20 with 466.26 at risk. Next step: Find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "Remittance dev-025-r1 from Harborview Workers Comp Trust (fictional) is missing its check/trace number, so the exception EX12 (rule EX12-missing) was raised and the item is in REVIEW. The remittance shows a CHK payment of 466.26 dated 2026-10-26, with the trace_number field empty, and the exception has been open 25 days as of 2026-11-20 with 466.26 at risk. Next step: Find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 881,
+ "output_tokens": 179,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChPmpGo79rKuHNN6WZEGS",
+ "message_id": "msg_011ChPmpHCu63vycwaiCCAfp",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"Remittance dev-025-r1 from Harborview Workers Comp Trust (fictional) is missing its check/trace number, so the exception EX12 (rule EX12-missing) was raised and the item is in REVIEW. The remittance shows a CHK payment of 466.26 dated 2026-10-26, with the trace_number field empty, and the exception has been open 25 days as of 2026-11-20 with 466.26 at risk. Next step: Find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

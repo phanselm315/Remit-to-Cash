@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-004",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX03",
+   "entity": "dev-004-r1|PCR00100172|2",
+   "rule_id": "EX03",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "52.00",
+   "age_days": 25
+  },
+  "detail": "denied, CARC 50",
+  "meaning": "Service line denied by the payer (non-threshold denial reason).",
+  "allowed_next_step": "Review the denial reason code and decide whether to correct and resubmit the line or write it off.",
+  "remittance": {
+   "doc_id": "dev-004-r1",
+   "payer_name": "Great Plains Care Alliance (fictional)",
+   "payment_method": "EFT",
+   "payment_amount": "250.09",
+   "trace_number": "848830006127",
+   "payment_date": "2026-10-26"
+  }
+ },
+ "response_text": "{\"narrative\":\"Service line 2 on claim PCR00100172 (entity dev-004-r1|PCR00100172|2) was denied by Great Plains Care Alliance (fictional) with CARC 50, a non-threshold denial reason, and 52.00 is at risk. The denial appears on remittance dev-004-r1, an EFT payment of 250.09 dated 2026-10-26 with trace number 848830006127, and the exception is 25 days old as of 2026-11-20 under rule EX03. Next step: review the denial reason code and decide whether to correct and resubmit the line or write it off.\"}",
+ "parsed": {
+  "narrative": "Service line 2 on claim PCR00100172 (entity dev-004-r1|PCR00100172|2) was denied by Great Plains Care Alliance (fictional) with CARC 50, a non-threshold denial reason, and 52.00 is at risk. The denial appears on remittance dev-004-r1, an EFT payment of 250.09 dated 2026-10-26 with trace number 848830006127, and the exception is 25 days old as of 2026-11-20 under rule EX03. Next step: review the denial reason code and decide whether to correct and resubmit the line or write it off."
+ },
+ "input_tokens": 892,
+ "output_tokens": 202,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChPmaSpTXb6c4q1vAjDwL",
+ "message_id": "msg_011ChPmaSytdjaBYmjQU7ese",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"Service line 2 on claim PCR00100172 (entity dev-004-r1|PCR00100172|2) was denied by Great Plains Care Alliance (fictional) with CARC 50, a non-threshold denial reason, and 52.00 is at risk. The denial appears on remittance dev-004-r1, an EFT payment of 250.09 dated 2026-10-26 with trace number 848830006127, and the exception is 25 days old as of 2026-11-20 under rule EX03. Next step: review the denial reason code and decide whether to correct and resubmit the line or write it off.\"}"
+}

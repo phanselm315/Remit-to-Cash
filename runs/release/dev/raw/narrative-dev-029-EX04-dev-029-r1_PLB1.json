@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-029",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX04",
+   "entity": "dev-029-r1|PLB1",
+   "rule_id": "EX04-PLB",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "374.67",
+   "age_days": 39
+  },
+  "detail": "provider-level WO offset against CLM-100077; not an underpayment of this remit",
+  "meaning": "Recoupment or offset taken by the payer (provider-level adjustment), or a reversal with no correction.",
+  "allowed_next_step": "Confirm the offset or reversal against the original claim and record it before posting.",
+  "remittance": {
+   "doc_id": "dev-029-r1",
+   "payer_name": "Harborview Workers Comp Trust (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "480.10",
+   "trace_number": "107727",
+   "payment_date": "2026-10-12"
+  }
+ },
+ "response_text": "{\"narrative\":\"The payer, Harborview Workers Comp Trust (fictional), took a provider-level WO offset against CLM-100077 on remittance dev-029-r1 (adjustment entity dev-029-r1|PLB1, rule EX04-PLB); this is not an underpayment of the remit. The remittance was a CHK payment of 480.10 dated 2026-10-12 with trace number 107727, and the exception puts 374.67 at risk and is 39 days old as of 2026-11-20. Next step: confirm the offset or reversal against the original claim and record it before posting.\"}",
+ "parsed": {
+  "narrative": "The payer, Harborview Workers Comp Trust (fictional), took a provider-level WO offset against CLM-100077 on remittance dev-029-r1 (adjustment entity dev-029-r1|PLB1, rule EX04-PLB); this is not an underpayment of the remit. The remittance was a CHK payment of 480.10 dated 2026-10-12 with trace number 107727, and the exception puts 374.67 at risk and is 39 days old as of 2026-11-20. Next step: confirm the offset or reversal against the original claim and record it before posting."
+ },
+ "input_tokens": 919,
+ "output_tokens": 197,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChPmw4gH38PtC4YSf8ZD7",
+ "message_id": "msg_011ChPmw4qTmstVVy14b6JeN",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"The payer, Harborview Workers Comp Trust (fictional), took a provider-level WO offset against CLM-100077 on remittance dev-029-r1 (adjustment entity dev-029-r1|PLB1, rule EX04-PLB); this is not an underpayment of the remit. The remittance was a CHK payment of 480.10 dated 2026-10-12 with trace number 107727, and the exception puts 374.67 at risk and is 39 days old as of 2026-11-20. Next step: confirm the offset or reversal against the original claim and record it before posting.\"}"
+}

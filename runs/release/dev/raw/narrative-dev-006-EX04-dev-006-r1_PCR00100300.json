@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-006",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX04",
+   "entity": "dev-006-r1|PCR00100300",
+   "rule_id": "6.2.4",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "132.00",
+   "age_days": 32
+  },
+  "detail": "reversal without a corrected payment in the bundle",
+  "meaning": "Recoupment or offset taken by the payer (provider-level adjustment), or a reversal with no correction.",
+  "allowed_next_step": "Confirm the offset or reversal against the original claim and record it before posting.",
+  "remittance": {
+   "doc_id": "dev-006-r1",
+   "payer_name": "Great Plains Care Alliance (fictional)",
+   "payment_method": "EFT",
+   "payment_amount": "52.19",
+   "trace_number": "823218526362",
+   "payment_date": "2026-10-19"
+  }
+ },
+ "response_text": "{\"narrative\":\"Great Plains Care Alliance (fictional) took a recoupment or offset, shown as a reversal with no corrected payment in bundle dev-006. The evidence is remittance dev-006-r1, entity dev-006-r1|PCR00100300, paid by EFT on 2026-10-19 with trace number 823218526362 and payment amount 52.19, and the exception puts 132.00 at risk at 32 days old as of 2026-11-20 (rule 6.2.4, type EX04, disposition REVIEW). Next step: Confirm the offset or reversal against the original claim and record it before posting.\"}",
+ "parsed": {
+  "narrative": "Great Plains Care Alliance (fictional) took a recoupment or offset, shown as a reversal with no corrected payment in bundle dev-006. The evidence is remittance dev-006-r1, entity dev-006-r1|PCR00100300, paid by EFT on 2026-10-19 with trace number 823218526362 and payment amount 52.19, and the exception puts 132.00 at risk at 32 days old as of 2026-11-20 (rule 6.2.4, type EX04, disposition REVIEW). Next step: Confirm the offset or reversal against the original claim and record it before posting."
+ },
+ "input_tokens": 908,
+ "output_tokens": 208,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChPmavGDVe8fANyQWF7si",
+ "message_id": "msg_011ChPmavQedApdTAjxHmC1m",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"Great Plains Care Alliance (fictional) took a recoupment or offset, shown as a reversal with no corrected payment in bundle dev-006. The evidence is remittance dev-006-r1, entity dev-006-r1|PCR00100300, paid by EFT on 2026-10-19 with trace number 823218526362 and payment amount 52.19, and the exception puts 132.00 at risk at 32 days old as of 2026-11-20 (rule 6.2.4, type EX04, disposition REVIEW). Next step: Confirm the offset or reversal against the original claim and record it before posting.\"}"
+}

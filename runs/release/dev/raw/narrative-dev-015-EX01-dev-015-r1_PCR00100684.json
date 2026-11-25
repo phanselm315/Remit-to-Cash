@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-015",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX01",
+   "entity": "dev-015-r1|PCR00100684",
+   "rule_id": "6.2.3",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "159.44",
+   "age_days": 25
+  },
+  "detail": "fallback match on account, payer and DOS within 3 days; confirm",
+  "meaning": "Remittance claim unmatched, ambiguous, or matched only by the fallback rule (needs confirmation).",
+  "allowed_next_step": "Confirm or correct the claim match against the claims ledger before the payment is posted.",
+  "remittance": {
+   "doc_id": "dev-015-r1",
+   "payer_name": "Lakeshore Mutual Health Plan (fictional)",
+   "payment_method": "EFT",
+   "payment_amount": "464.19",
+   "trace_number": "870906046070",
+   "payment_date": "2026-10-26"
+  }
+ },
+ "response_text": "{\"narrative\":\"Remittance claim PCR00100684 on document dev-015-r1 from Lakeshore Mutual Health Plan (fictional) was matched only by the fallback rule (account, payer and DOS within 3 days), so the match needs confirmation. The remittance is an EFT with trace number 870906046070, dated 2026-10-26, with a payment amount of 464.19; the exception (rule 6.2.3, type EX01) has 159.44 at risk and is 25 days old as of 2026-11-20. Next step: Confirm or correct the claim match against the claims ledger before the payment is posted.\"}",
+ "parsed": {
+  "narrative": "Remittance claim PCR00100684 on document dev-015-r1 from Lakeshore Mutual Health Plan (fictional) was matched only by the fallback rule (account, payer and DOS within 3 days), so the match needs confirmation. The remittance is an EFT with trace number 870906046070, dated 2026-10-26, with a payment amount of 464.19; the exception (rule 6.2.3, type EX01) has 159.44 at risk and is 25 days old as of 2026-11-20. Next step: Confirm or correct the claim match against the claims ledger before the payment is posted."
+ },
+ "input_tokens": 924,
+ "output_tokens": 205,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChPmcdpJVAVnJK2WtJbtr",
+ "message_id": "msg_011ChPmcdxzSUm7ouSdMWD3c",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"Remittance claim PCR00100684 on document dev-015-r1 from Lakeshore Mutual Health Plan (fictional) was matched only by the fallback rule (account, payer and DOS within 3 days), so the match needs confirmation. The remittance is an EFT with trace number 870906046070, dated 2026-10-26, with a payment amount of 464.19; the exception (rule 6.2.3, type EX01) has 159.44 at risk and is 25 days old as of 2026-11-20. Next step: Confirm or correct the claim match against the claims ledger before the payment is posted.\"}"
+}

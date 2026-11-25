@@ -57,7 +57,8 @@ def render_markdown(sc: dict) -> str:
             [[i["case_id"], i["item"], i["expected"], i["dollars"]] for i in fa["items"]],
         )
     else:
-        L.append("None." if sc["pipeline_ran"] else "Not measurable: no case produced output.")
+        produced = sc.get("outputs_produced", sc["pipeline_ran"])  # older scorecards carry only pipeline_ran
+        L.append("None." if produced else "Not measurable: no case produced output.")
     L.append("")
 
     mt = sc["material"]
@@ -102,10 +103,11 @@ def render_markdown(sc: dict) -> str:
     nv = sc.get("narratives")
     if nv:
         L.append("")
-        if nv.get("status") == "RAN":
+        if nv.get("status") in ("RAN", "RECHECKED"):
+            how = " (number check re-run on the saved narratives)" if nv["status"] == "RECHECKED" else ""
             L.append(
-                f"Review narratives: kept {_r(nv['kept'])} after the number check; dropped for an unsupported number "
-                f"{nv['dropped_number_check']}, dropped for another reason {nv['dropped_other']}."
+                f"Review narratives{how}: kept {_r(nv['kept'])} after the number check; dropped for an unsupported "
+                f"number {nv['dropped_number_check']}, dropped for another reason {nv['dropped_other']}."
             )
             for d in nv["dropped"]:
                 L.append(f"- dropped: {d['case_id']} {d['type']} {d['entity']}: {d['reason']}")

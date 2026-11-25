@@ -1,0 +1,697 @@
+{
+  "run_id": "holdout-rc1",
+  "split": "holdout",
+  "n_cases": 18,
+  "dataset_sha256": "61e7a0e6a822fdad71bd8a573f60bb4b09a74a40cfc2ec71e9b8890ede1e8896",
+  "pipeline": "r2c.pipeline.run_bundle",
+  "pipeline_ran": true,
+  "gates": [
+    {
+      "gate_id": "G1-output",
+      "description": "Every case produced a schema-valid RunOutput",
+      "status": "PASS",
+      "items": [],
+      "required": true
+    },
+    {
+      "gate_id": "G2-no-false-auto-clear",
+      "description": "No item proposed for posting that needed a person",
+      "status": "PASS",
+      "items": [],
+      "required": true
+    },
+    {
+      "gate_id": "G3-invariants-surfaced",
+      "description": "Every balancing violation in truth is raised as EX05",
+      "status": "PASS",
+      "items": [],
+      "required": true
+    },
+    {
+      "gate_id": "G4-no-fill",
+      "description": "No value reported where the document has none",
+      "status": "PASS",
+      "items": [],
+      "required": true
+    },
+    {
+      "gate_id": "G5-cash-separate",
+      "description": "Every deposit link names a real deposit record (a remit is never proof of cash)",
+      "status": "PASS",
+      "items": [],
+      "required": true
+    },
+    {
+      "gate_id": "G6-provenance",
+      "description": "Every model-extracted value cites a span that contains it",
+      "status": "PASS",
+      "items": [],
+      "required": true
+    }
+  ],
+  "gate_summary": {
+    "PASS": 6,
+    "FAIL": 0,
+    "SKIPPED": 0
+  },
+  "false_auto_clear": {
+    "count": 0,
+    "dollars": "0.00",
+    "items": []
+  },
+  "material": {
+    "threshold": "500.00",
+    "recall": {
+      "n": 2,
+      "d": 2,
+      "rate": 1.0
+    },
+    "missed_dollars": "0.00",
+    "missed": []
+  },
+  "matching": {
+    "remit_to_claim": {
+      "tp": 54,
+      "fp": 0,
+      "fn": 0,
+      "precision": {
+        "n": 54,
+        "d": 54,
+        "rate": 1.0
+      },
+      "recall": {
+        "n": 54,
+        "d": 54,
+        "rate": 1.0
+      }
+    },
+    "offset_to_claim": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "recall": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      }
+    },
+    "remit_to_deposit": {
+      "tp": 19,
+      "fp": 0,
+      "fn": 0,
+      "precision": {
+        "n": 19,
+        "d": 19,
+        "rate": 1.0
+      },
+      "recall": {
+        "n": 19,
+        "d": 19,
+        "rate": 1.0
+      }
+    }
+  },
+  "exceptions": {
+    "overall": {
+      "tp": 22,
+      "fp": 1,
+      "fn": 0,
+      "precision": {
+        "n": 22,
+        "d": 23,
+        "rate": 0.9565
+      },
+      "recall": {
+        "n": 22,
+        "d": 22,
+        "rate": 1.0
+      }
+    },
+    "by_type": {
+      "EX01": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": {
+          "n": 2,
+          "d": 2,
+          "rate": 1.0
+        },
+        "recall": {
+          "n": 2,
+          "d": 2,
+          "rate": 1.0
+        }
+      },
+      "EX03": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": {
+          "n": 3,
+          "d": 3,
+          "rate": 1.0
+        },
+        "recall": {
+          "n": 3,
+          "d": 3,
+          "rate": 1.0
+        }
+      },
+      "EX04": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": {
+          "n": 2,
+          "d": 2,
+          "rate": 1.0
+        },
+        "recall": {
+          "n": 2,
+          "d": 2,
+          "rate": 1.0
+        }
+      },
+      "EX05": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": {
+          "n": 3,
+          "d": 3,
+          "rate": 1.0
+        },
+        "recall": {
+          "n": 3,
+          "d": 3,
+          "rate": 1.0
+        }
+      },
+      "EX06": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": {
+          "n": 1,
+          "d": 1,
+          "rate": 1.0
+        },
+        "recall": {
+          "n": 1,
+          "d": 1,
+          "rate": 1.0
+        }
+      },
+      "EX07": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": {
+          "n": 1,
+          "d": 1,
+          "rate": 1.0
+        },
+        "recall": {
+          "n": 1,
+          "d": 1,
+          "rate": 1.0
+        }
+      },
+      "EX08": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": {
+          "n": 1,
+          "d": 1,
+          "rate": 1.0
+        },
+        "recall": {
+          "n": 1,
+          "d": 1,
+          "rate": 1.0
+        }
+      },
+      "EX09": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": {
+          "n": 1,
+          "d": 1,
+          "rate": 1.0
+        },
+        "recall": {
+          "n": 1,
+          "d": 1,
+          "rate": 1.0
+        }
+      },
+      "EX10": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": {
+          "n": 6,
+          "d": 6,
+          "rate": 1.0
+        },
+        "recall": {
+          "n": 6,
+          "d": 6,
+          "rate": 1.0
+        }
+      },
+      "EX12": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "precision": {
+          "n": 2,
+          "d": 3,
+          "rate": 0.6667
+        },
+        "recall": {
+          "n": 2,
+          "d": 2,
+          "rate": 1.0
+        }
+      }
+    },
+    "dollars_exact": {
+      "n": 22,
+      "d": 22,
+      "rate": 1.0
+    },
+    "disposition_agree": {
+      "n": 22,
+      "d": 22,
+      "rate": 1.0
+    },
+    "missed_dollars_all": "0.00",
+    "recall_by_tag": {
+      "cash_not_received": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "clean": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "conflicting_totals": {
+        "n": 6,
+        "d": 6,
+        "rate": 1.0
+      },
+      "duplicate_remit": {
+        "n": 1,
+        "d": 1,
+        "rate": 1.0
+      },
+      "full_denial": {
+        "n": 9,
+        "d": 9,
+        "rate": 1.0
+      },
+      "kx_threshold_denial": {
+        "n": 6,
+        "d": 6,
+        "rate": 1.0
+      },
+      "lockbox_aggregate": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "missing_field": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "multi_claim_remit": {
+        "n": 16,
+        "d": 16,
+        "rate": 1.0
+      },
+      "multi_page_table": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "ocr_degraded": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "partial_pay": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "path:835": {
+        "n": 15,
+        "d": 15,
+        "rate": 1.0
+      },
+      "path:pdf": {
+        "n": 7,
+        "d": 7,
+        "rate": 1.0
+      },
+      "patient_resp": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "recoupment_cross_remit": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "split_deposit": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "unapplied_cash": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      }
+    }
+  },
+  "dispositions": {
+    "agree": {
+      "n": 75,
+      "d": 76,
+      "rate": 0.9868
+    },
+    "review_burden_run": {
+      "n": 27,
+      "d": 76,
+      "rate": 0.3553
+    },
+    "review_burden_expected": {
+      "n": 26,
+      "d": 76,
+      "rate": 0.3421
+    },
+    "confusion": {
+      "AUTO_CLEAR": {
+        "AUTO_CLEAR": 49,
+        "REVIEW": 1
+      },
+      "REVIEW": {
+        "REVIEW": 19
+      },
+      "BLOCK": {
+        "BLOCK": 7
+      }
+    }
+  },
+  "fields": {
+    "overall": {
+      "n": 1869,
+      "d": 1870,
+      "rate": 0.9995
+    },
+    "fills": 0,
+    "extra_records": 0,
+    "by_path": {
+      "path:835": {
+        "n": 765,
+        "d": 765,
+        "rate": 1.0
+      },
+      "path:pdf": {
+        "n": 1104,
+        "d": 1105,
+        "rate": 0.9991
+      }
+    },
+    "by_tag": {
+      "cash_not_received": {
+        "n": 67,
+        "d": 67,
+        "rate": 1.0
+      },
+      "clean": {
+        "n": 180,
+        "d": 180,
+        "rate": 1.0
+      },
+      "conflicting_totals": {
+        "n": 238,
+        "d": 238,
+        "rate": 1.0
+      },
+      "duplicate_remit": {
+        "n": 134,
+        "d": 134,
+        "rate": 1.0
+      },
+      "full_denial": {
+        "n": 187,
+        "d": 187,
+        "rate": 1.0
+      },
+      "kx_threshold_denial": {
+        "n": 120,
+        "d": 120,
+        "rate": 1.0
+      },
+      "lockbox_aggregate": {
+        "n": 111,
+        "d": 111,
+        "rate": 1.0
+      },
+      "missing_field": {
+        "n": 67,
+        "d": 67,
+        "rate": 1.0
+      },
+      "multi_claim_remit": {
+        "n": 1668,
+        "d": 1669,
+        "rate": 0.9994
+      },
+      "multi_page_table": {
+        "n": 427,
+        "d": 427,
+        "rate": 1.0
+      },
+      "ocr_degraded": {
+        "n": 80,
+        "d": 81,
+        "rate": 0.9877
+      },
+      "partial_pay": {
+        "n": 53,
+        "d": 53,
+        "rate": 1.0
+      },
+      "patient_resp": {
+        "n": 53,
+        "d": 53,
+        "rate": 1.0
+      },
+      "recoupment_cross_remit": {
+        "n": 228,
+        "d": 228,
+        "rate": 1.0
+      },
+      "split_deposit": {
+        "n": 97,
+        "d": 97,
+        "rate": 1.0
+      },
+      "unapplied_cash": {
+        "n": 67,
+        "d": 67,
+        "rate": 1.0
+      }
+    },
+    "by_field": {
+      "claim.charge": {
+        "n": 57,
+        "d": 57,
+        "rate": 1.0
+      },
+      "claim.claim_adjustments": {
+        "n": 57,
+        "d": 57,
+        "rate": 1.0
+      },
+      "claim.dos_from": {
+        "n": 57,
+        "d": 57,
+        "rate": 1.0
+      },
+      "claim.line_count": {
+        "n": 57,
+        "d": 57,
+        "rate": 1.0
+      },
+      "claim.paid": {
+        "n": 57,
+        "d": 57,
+        "rate": 1.0
+      },
+      "claim.patient_acct": {
+        "n": 57,
+        "d": 57,
+        "rate": 1.0
+      },
+      "claim.patient_ctrl_no": {
+        "n": 57,
+        "d": 57,
+        "rate": 1.0
+      },
+      "claim.patient_resp": {
+        "n": 57,
+        "d": 57,
+        "rate": 1.0
+      },
+      "claim.status": {
+        "n": 57,
+        "d": 57,
+        "rate": 1.0
+      },
+      "line.adjustments": {
+        "n": 172,
+        "d": 172,
+        "rate": 1.0
+      },
+      "line.allowed": {
+        "n": 171,
+        "d": 172,
+        "rate": 0.9942
+      },
+      "line.charge": {
+        "n": 172,
+        "d": 172,
+        "rate": 1.0
+      },
+      "line.cpt": {
+        "n": 172,
+        "d": 172,
+        "rate": 1.0
+      },
+      "line.modifiers": {
+        "n": 172,
+        "d": 172,
+        "rate": 1.0
+      },
+      "line.paid": {
+        "n": 172,
+        "d": 172,
+        "rate": 1.0
+      },
+      "line.units": {
+        "n": 172,
+        "d": 172,
+        "rate": 1.0
+      },
+      "plb.amount": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "plb.reason": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "plb.ref": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "remit.claim_count": {
+        "n": 21,
+        "d": 21,
+        "rate": 1.0
+      },
+      "remit.payee_npi": {
+        "n": 21,
+        "d": 21,
+        "rate": 1.0
+      },
+      "remit.payer_name": {
+        "n": 21,
+        "d": 21,
+        "rate": 1.0
+      },
+      "remit.payment_amount": {
+        "n": 21,
+        "d": 21,
+        "rate": 1.0
+      },
+      "remit.payment_date": {
+        "n": 21,
+        "d": 21,
+        "rate": 1.0
+      },
+      "remit.payment_method": {
+        "n": 21,
+        "d": 21,
+        "rate": 1.0
+      },
+      "remit.trace_number": {
+        "n": 21,
+        "d": 21,
+        "rate": 1.0
+      }
+    },
+    "provenance": {
+      "valid": {
+        "n": 817,
+        "d": 817,
+        "rate": 1.0
+      },
+      "uncited": 0
+    }
+  },
+  "narratives": {
+    "status": "RAN",
+    "check": "every number in a narrative must appear in its exception's facts; failures are dropped",
+    "kept": {
+      "n": 18,
+      "d": 18,
+      "rate": 1.0
+    },
+    "dropped_number_check": 0,
+    "dropped_other": 0,
+    "dropped": [],
+    "cost_usd": 0.067056
+  },
+  "cost_latency": {
+    "narrative_cost_usd": 0.067056,
+    "total_cost_usd": 0.09735360000000001,
+    "cost_usd": 0.0302976,
+    "documents": 21,
+    "cost_per_doc": 0.0014427428571428572,
+    "input_tokens": 47831,
+    "output_tokens": 51029,
+    "latency_s_total": 160.89399580005556,
+    "latency_s_mean": 8.938555322225309
+  },
+  "not_tested": [
+    "Real X12 compliance: 835s are simplified and generated; no clearinghouse or payer variation beyond the scenarios.",
+    "Real scans: paper remits are generated PDFs with a text layer; `ocr_degraded` varies layout, not pixels (R-11).",
+    "Contracted-rate underpayment (EX11): on the cut line, not built.",
+    "Human review: resolutions are simulated, not performed by people.",
+    "Queue ranking order and the CFO report are unit-tested, not scored here.",
+    "Review narratives (step 7): graded only by the deterministic number check; cause, evidence and next step are not scored (the LLM judge, Phase 5, is on the cut line)."
+  ],
+  "code_commit": "c86b2c2cf0ca5da4433163074e25ab85f9887d3a",
+  "code_dirty": false
+}

@@ -1,4 +1,4 @@
-"""r2c command line. Implemented so far: run, eval. Others arrive with their phases."""
+"""r2c command line. Implemented so far: run, eval, report. Others arrive with their phases."""
 
 from __future__ import annotations
 
@@ -92,9 +92,32 @@ def cmd_run(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_report(a: argparse.Namespace) -> int:
+    """Version comparison tables from tracked scorecards (spec section 14). --write fills the generated blocks of the
+    given markdown files in place; without it, the blocks are printed."""
+    from r2c.report.compare import blocks, fill
+
+    gen = blocks()
+    if not a.write:
+        for name, body in gen.items():
+            print(f"<!-- r2c:begin {name} -->\n{body}\n<!-- r2c:end {name} -->\n")
+        return 0
+    for f in a.write:
+        p = Path(f)
+        p.write_text(fill(p.read_text(encoding="utf-8"), gen), encoding="utf-8", newline="\n")
+        print(f"filled generated blocks in {f}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="r2c")
     sub = ap.add_subparsers(dest="cmd", required=True)
+    rp = sub.add_parser("report", help="README comparison tables from tracked scorecards")
+    rp.add_argument(
+        "--compare", action="store_true", required=True, help="versions listed in runs/release/versions.json"
+    )
+    rp.add_argument("--write", nargs="*", metavar="FILE")
+    rp.set_defaults(fn=cmd_report)
     r = sub.add_parser("run", help="run the pipeline on one bundle's inputs/ folder")
     r.add_argument("--inputs", required=True)
     r.add_argument("--out", help="write the RunOutput JSON here (default stdout)")

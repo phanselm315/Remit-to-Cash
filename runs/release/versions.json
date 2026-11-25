@@ -1,0 +1,33 @@
+[
+  {
+    "key": "baseline",
+    "label": "v1 baseline",
+    "change": "Haiku reads paper remits with code-verified cites; deterministic 835 path, recon and rules",
+    "scorecard": "runs/release/history/001/scorecard.json"
+  },
+  {
+    "key": "narratives",
+    "label": "v1 + narratives",
+    "change": "review narratives added (not a targeted fix); this run surfaced the modifier-cite false alarms",
+    "scorecard": "runs/release/history/002/scorecard.json"
+  },
+  {
+    "key": "fix1",
+    "label": "v2 (fix 1)",
+    "change": "modifier cites verified on the printed value, whole tokens (D-026), targeting the false alarms",
+    "regression": "tests/test_regression_modifier_cites.py",
+    "scorecard": "runs/release/history/003/scorecard.json"
+  },
+  {
+    "key": "release_dev",
+    "label": "v2 release run",
+    "change": "release candidate pipeline (unchanged since c86b2c2); harness and tooling changes only",
+    "scorecard": "runs/release/dev/scorecard.json"
+  },
+  {
+    "key": "holdout",
+    "label": "v2 holdout, single run",
+    "change": "none: the frozen holdout, run once on release candidate c86b2c2",
+    "scorecard": "runs/release/holdout/scorecard.json"
+  }
+]

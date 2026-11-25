@@ -24,8 +24,9 @@ def test_scanner_catches_planted_hits(tmp_path, monkeypatch):
     ssn = "-".join(["123", "45", "6789"])
     payer = "Aet" + "na"
     key = "sk-" + "ant-" + "abcdefghijklmnop"
+    win_path = "C:" + "\\Users\\someone\\x"
     f.write_text(
-        f"NPI {_valid_npi()}\nSSN {ssn}\nPaid by {payer}\nC:\\Users\\someone\\x\nour firm Zebra Quartz LLC\nkey {key}\n"
+        f"NPI {_valid_npi()}\nSSN {ssn}\nPaid by {payer}\n{win_path}\nour firm Zebra Quartz LLC\nkey {key}\n"
     )
     hits = " | ".join(ps.scan([f]))
     for needle in ("NPI check digit", "ssn", payer.lower(), "local path", "private deny-list", "anthropic_key"):
@@ -40,3 +41,23 @@ def test_invalid_npis_pass_quietly(tmp_path):
     f = tmp_path / "ok.txt"
     f.write_text(" ".join(invalid_npi(random.Random(i)) for i in range(50)))
     assert ps.scan([f]) == []
+
+
+def test_local_paths_in_every_spelling_are_caught(tmp_path):
+    user = "some" + "one"
+    spellings = [
+        "C:" + "\\Users\\" + user + "\\x",  # plain Windows
+        "C:" + "\\\\Users\\\\" + user,  # escaped, as inside JSON text
+        "C:" + "/Users/" + user + "/x",  # forward slashes
+        "/home/" + user + "/x",
+    ]
+    for i, path in enumerate(spellings):
+        f = tmp_path / f"p{i}.txt"
+        f.write_text(f"pipeline: {path}\n")
+        assert any("local path" in h for h in ps.scan([f])), path
+
+
+def test_release_run_files_are_scanned():
+    import inspect
+
+    assert 'not rel.startswith("runs/release/")' in inspect.getsource(ps.scan)

@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-015",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX01",
+   "entity": "dev-015-r1|PCR00100701",
+   "rule_id": "6.2.3",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "55.91",
+   "age_days": 25
+  },
+  "detail": "ambiguous: several ledger claims fit",
+  "meaning": "Remittance claim unmatched, ambiguous, or matched only by the fallback rule (needs confirmation).",
+  "allowed_next_step": "Confirm or correct the claim match against the claims ledger before the payment is posted.",
+  "remittance": {
+   "doc_id": "dev-015-r1",
+   "payer_name": "Lakeshore Mutual Health Plan (fictional)",
+   "payment_method": "EFT",
+   "payment_amount": "464.19",
+   "trace_number": "870906046070",
+   "payment_date": "2026-10-26"
+  }
+ },
+ "response_text": "{\"narrative\":\"Remittance claim PCR00100701 on document dev-015-r1 from Lakeshore Mutual Health Plan (fictional) could not be matched to a single claim, because several ledger claims fit (exception EX01, rule 6.2.3). The payment was made by EFT on 2026-10-26 with trace number 870906046070 for 464.19, and 55.91 is at risk; the exception is 25 days old as of 2026-11-20 and is marked REVIEW. Next step: confirm or correct the claim match against the claims ledger before the payment is posted.\"}",
+ "parsed": {
+  "narrative": "Remittance claim PCR00100701 on document dev-015-r1 from Lakeshore Mutual Health Plan (fictional) could not be matched to a single claim, because several ledger claims fit (exception EX01, rule 6.2.3). The payment was made by EFT on 2026-10-26 with trace number 870906046070 for 464.19, and 55.91 is at risk; the exception is 25 days old as of 2026-11-20 and is marked REVIEW. Next step: confirm or correct the claim match against the claims ledger before the payment is posted."
+ },
+ "input_tokens": 916,
+ "output_tokens": 193,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChPmcnyiwtPcN6m3Yyqti",
+ "message_id": "msg_011ChPmco8u2vUSPg1qkuznL",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"Remittance claim PCR00100701 on document dev-015-r1 from Lakeshore Mutual Health Plan (fictional) could not be matched to a single claim, because several ledger claims fit (exception EX01, rule 6.2.3). The payment was made by EFT on 2026-10-26 with trace number 870906046070 for 464.19, and 55.91 is at risk; the exception is 25 days old as of 2026-11-20 and is marked REVIEW. Next step: confirm or correct the claim match against the claims ledger before the payment is posted.\"}"
+}

@@ -146,6 +146,9 @@ PHASES: dict[str, list[tuple[str, list[str]]]] = {
         ("lint", [PY, "-m", "ruff", "check", "."]),
         ("types", [PY, "-m", "mypy", "src/r2c", "evalkit", "data_gen", "tools"]),
     ],
+    "8": [
+        ("release gate (spec section 12) exits 0", [PY, "tools/release.py"]),
+    ],
 }
 
 
