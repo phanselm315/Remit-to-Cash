@@ -12,6 +12,21 @@ MODELS = {
     "judge": "claude-opus-5-5",  # on the cut line; must differ from the extractor
 }
 SPEND_CAP_USD = 20.00  # D-008: whole build, dedicated key; exceeding it needs approval
+# Every model call is appended here at call time; the cap is enforced against its running total (gitignored).
+SPEND_LEDGER = Path(__file__).resolve().parents[2] / "runs" / "spend_ledger.jsonl"
+# USD per million tokens (input, output) for prompts up to 100K tokens; cache reads are 0.1x input.
+PRICING_USD_PER_MTOK: dict[str, tuple[float, float]] = {
+    "claude-haiku-5-5": (0.10, 0.50),
+    "claude-sonnet-5-5": (2.00, 10.00),
+    "claude-opus-5-5": (4.00, 20.00),
+}
+# Long-prompt rate card (Haiku 5.5 above 100K prompt tokens); extraction prompts stay far below it.
+LONG_PROMPT_TOKENS = 100_000
+LONG_PROMPT_PRICING_USD_PER_MTOK: dict[str, tuple[float, float]] = {"claude-haiku-5-5": (0.50, 2.50)}
+EXTRACTION_EFFORT = "medium"  # output_config.effort; recorded in every usage row
+EXTRACTION_MAX_TOKENS = 32_000
+NARRATIVE_EFFORT = "low"  # short prose from given facts
+NARRATIVE_MAX_TOKENS = 2_000
 
 PROMPT_DIR = Path(__file__).resolve().parent / "prompts"
 

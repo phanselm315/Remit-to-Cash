@@ -117,6 +117,10 @@ def run_bundle(inputs_dir: Path, extract_paper: PaperExtractor | None = None) ->
     as_of = dt.date.fromisoformat(inv.as_of)
     ledger = load_ledger(inputs_dir)
     deposits = load_deposits(inputs_dir)
+    if extract_paper is None and any(p.suffix == ".pdf" for p in inv.remits):
+        from r2c.extract.paper import default_extractor
+
+        extract_paper = default_extractor()  # None when ANTHROPIC_API_KEY is not set
     extract_paper = extract_paper or _no_extractor
 
     remits: list[Remittance] = []

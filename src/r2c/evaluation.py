@@ -144,8 +144,15 @@ def get_output(case_dir: Path, case_id: str, predictions: Path | None) -> tuple[
 
 
 def evaluate(
-    golden: Path, split: str, run_id: str, predictions: Path | None = None, out_root: Path | None = None
+    golden: Path,
+    split: str,
+    run_id: str,
+    predictions: Path | None = None,
+    out_root: Path | None = None,
+    narrate=None,
 ) -> dict:
+    """narrate: step 7 callable (RunOutput dict -> (narrative rows, usage rows)). When the pipeline runs and none is
+    given, the configured narrator is used if ANTHROPIC_API_KEY is set; graded saved predictions get none."""
     out_root = out_root or ROOT / "runs"
     run_dir = out_root / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -169,6 +176,14 @@ def evaluate(
     latencies: list[float] = []
     n_docs = 0
     pipeline_label = f"predictions from {predictions}" if predictions else "r2c.pipeline.run_bundle"
+    if narrate is None and predictions is None:
+        from r2c.report.narratives import default_narrator
+
+        nr = default_narrator()
+        narrate = nr.run if nr is not None else None
+    narr_rows: list[dict] = []
+    narr_usage: list[dict] = []
+    (run_dir / "outputs").mkdir(exist_ok=True)
 
     for case in cases:
         cid = case["case_id"]
@@ -291,7 +306,12 @@ def evaluate(
                             }
                         )
         for u in out["usage"]:
-            usage_rows.append({"case_id": cid, **u})
+            usage_rows.append({"case_id": cid, "step": "extract", **u})
+        (run_dir / "outputs" / f"{cid}.json").write_text(json.dumps(out, indent=2) + "\n")
+        if narrate is not None:
+            n_rows, n_use = narrate(out)
+            narr_rows += [{"case_id": cid, **r} for r in n_rows]
+            narr_usage += [{"case_id": cid, "step": "narrative", **u} for u in n_use]
 
     # ---------------------------------------------------------------- metrics
     matching = {name: precision_recall(e, p) for name, (e, p) in sets.items()}
@@ -441,12 +461,39 @@ def evaluate(
     ]
 
     cost = sum(u.get("cost_usd", 0.0) for u in usage_rows)
+    narr_cost = sum(u.get("cost_usd", 0.0) for u in narr_usage)
+    narratives: dict
+    if narrate is None:
+        narratives = {"status": "SKIPPED", "why": "no narrator configured for this run"}
+    else:
+        kept = [r for r in narr_rows if r["status"] == "kept"]
+        num_fail = [r for r in narr_rows if r["status"] == "dropped" and r.get("unsupported")]
+        narratives = {
+            "status": "RAN",
+            "check": "every number in a narrative must appear in its exception's facts; failures are dropped",
+            "kept": Ratio(len(kept), len(narr_rows)).to_json(),
+            "dropped_number_check": len(num_fail),
+            "dropped_other": len(narr_rows) - len(kept) - len(num_fail),
+            "dropped": [
+                {"case_id": r["case_id"], "type": r["type"], "entity": r["entity"], "reason": r["reason"]}
+                for r in narr_rows
+                if r["status"] != "kept"
+            ],
+            "cost_usd": narr_cost,
+        }
+        failures += [{"kind": "narrative_dropped", **d} for d in narratives["dropped"]]
     not_tested = list(NOT_TESTED_STATIC)
     if not pipeline_ran:
         not_tested.insert(0, "Everything downstream of the harness: no case produced pipeline output in this run.")
     if split != "holdout":
         not_tested.append("Holdout split: frozen until Phase 7; this run is dev only.")
-    not_tested.append("Review narratives (step 7) and the LLM judge: not scored in this run.")
+    if narrate is None:
+        not_tested.append("Review narratives (step 7) and the LLM judge: not scored in this run.")
+    else:
+        not_tested.append(
+            "Review narratives (step 7): graded only by the deterministic number check; cause, evidence and next "
+            "step are not scored (the LLM judge, Phase 5, is on the cut line)."
+        )
 
     sc = {
         "run_id": run_id,
@@ -495,7 +542,10 @@ def evaluate(
             "by_field": {k: v.to_json() for k, v in by_field.items()},
             "provenance": {"valid": Ratio(cite_ok, cite_n).to_json(), "uncited": uncited},
         },
+        "narratives": narratives,
         "cost_latency": {
+            "narrative_cost_usd": narr_cost,
+            "total_cost_usd": cost + narr_cost,
             "cost_usd": cost,
             "documents": n_docs,
             "cost_per_doc": cost / n_docs if n_docs else 0.0,
@@ -524,7 +574,10 @@ def evaluate(
     (run_dir / "scorecard.json").write_text(json.dumps(sc, indent=2) + "\n")
     (run_dir / "scorecard.md").write_text(render_markdown(json.loads((run_dir / "scorecard.json").read_text())))
     (run_dir / "failures.jsonl").write_text("".join(json.dumps(f, default=str) + "\n" for f in failures))
-    (run_dir / "costs.json").write_text(json.dumps({"total_usd": cost, "rows": usage_rows}, indent=2) + "\n")
+    (run_dir / "costs.json").write_text(
+        json.dumps({"total_usd": cost + narr_cost, "rows": usage_rows + narr_usage}, indent=2) + "\n"
+    )
+    (run_dir / "narratives.jsonl").write_text("".join(json.dumps(r) + "\n" for r in narr_rows))
     (run_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     return sc
 

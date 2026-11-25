@@ -1,0 +1,6 @@
+# Hashed artifacts must be byte-identical on every platform (spec hash, golden manifest, PDFs).
+* text=auto eol=lf
+*.pdf binary
+*.835 -text
+golden/** -text
+BUILD_SPEC.md -text
