@@ -41,7 +41,10 @@ def _m(x) -> str | None:
 
 def to_output_remit(r: Remittance) -> dict:
     def adjs(a_list):
-        return [{"group": a.group, "carc": a.carc, "amount": _m(v(a.amount))} for a in a_list]
+        # an adjustment whose amount could not be read is left out of the output (it is raised as EX12 instead)
+        return [
+            {"group": a.group, "carc": a.carc, "amount": _m(v(a.amount))} for a in a_list if v(a.amount) is not None
+        ]
 
     return {
         "doc_id": r.remit_id,

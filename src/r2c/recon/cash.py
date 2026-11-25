@@ -52,6 +52,8 @@ def reconcile_cash(
         if len(cands) != 1:
             continue
         d = cands[0]
+        if v(r.payment_amount) is None:  # unreadable amount: no link, no EX08; the missing-field rule raises EX12
+            continue
         if d.amount == v(r.payment_amount):
             cr.links.append({"remit_id": r.remit_id, "deposit_id": d.deposit_id, "rule": "6.3.1"})
             cr.linked_remits.add(r.remit_id)

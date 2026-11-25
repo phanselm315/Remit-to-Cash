@@ -65,9 +65,94 @@ def denial_rules(live: list[Remittance], payer_of: dict[str, str | None]) -> lis
     return out
 
 
+# Required values on a paper remit (scanned-paper scope, D-032/D-033). A value left blank because the document does not
+# show it, or because OCR could not read it, is EX12 (REVIEW) and keeps its item out of AUTO_CLEAR. The trace number
+# and a line's allowed amount keep their v1 handling below.
+PAPER_REMIT_FIELDS = ("payer_name", "payment_method", "payment_amount", "payment_date")
+PAPER_CLAIM_FIELDS = ("payer_claim_ref", "patient_ctrl_no", "status", "charge", "paid", "patient_resp")
+PAPER_LINE_FIELDS = ("cpt", "units", "charge", "paid")
+
+
+def _paper_missing(r: Remittance) -> list[Raised]:
+    out: list[Raised] = []
+    pay = abs(v(r.payment_amount) or Decimal(0))
+    for f in PAPER_REMIT_FIELDS:
+        if v(getattr(r, f)) is None:
+            out.append(
+                Raised(
+                    "EX12",
+                    f"{r.remit_id}|{f}",
+                    pay,
+                    "EX12-missing",
+                    ("remit", r.remit_id),
+                    [r.remit_id],
+                    detail=f"{f.replace('_', ' ')} missing or unreadable",
+                )
+            )
+    for c in r.claims:
+        paid = abs(v(c.paid) or Decimal(0))
+        for f in PAPER_CLAIM_FIELDS:
+            if v(getattr(c, f)) is None:
+                out.append(
+                    Raised(
+                        "EX12",
+                        f"{cp_key(r, c)}|{f}",
+                        paid,
+                        "EX12-missing",
+                        ("cp", cp_key(r, c)),
+                        [r.remit_id],
+                        detail=f"claim {f.replace('_', ' ')} missing or unreadable",
+                    )
+                )
+        for ln in c.lines:
+            charge = abs(v(ln.charge) or Decimal(0))
+            for f in PAPER_LINE_FIELDS:
+                if v(getattr(ln, f)) is None:
+                    out.append(
+                        Raised(
+                            "EX12",
+                            f"{ln_key(r, c, ln)}|{f}",
+                            charge,
+                            "EX12-missing",
+                            ("cp", cp_key(r, c)),
+                            [r.remit_id],
+                            detail=f"line {f} missing or unreadable",
+                        )
+                    )
+            for j, a in enumerate(ln.adjustments, start=1):
+                if v(a.amount) is None:
+                    out.append(
+                        Raised(
+                            "EX12",
+                            f"{ln_key(r, c, ln)}|adj{j}.amount",
+                            charge,
+                            "EX12-missing",
+                            ("cp", cp_key(r, c)),
+                            [r.remit_id],
+                            detail="adjustment amount missing or unreadable",
+                        )
+                    )
+    for i, pa in enumerate(r.provider_adjustments, start=1):
+        if v(pa.amount) is None:
+            out.append(
+                Raised(
+                    "EX12",
+                    f"{r.remit_id}|PLB{i}|amount",
+                    pay,
+                    "EX12-missing",
+                    ("remit", r.remit_id),
+                    [r.remit_id],
+                    detail="provider adjustment amount missing or unreadable",
+                )
+            )
+    return out
+
+
 def missing_field_rules(live: list[Remittance]) -> list[Raised]:
     out: list[Raised] = []
     for r in live:
+        if r.format == "pdf":
+            out += _paper_missing(r)
         if v(r.trace_number) is None:
             out.append(
                 Raised(

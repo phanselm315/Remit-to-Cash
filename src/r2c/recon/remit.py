@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from r2c.recon.common import Raised, cp_key, v
+from r2c.recon.common import ZERO, Raised, cp_key, v
 from r2c.schema.entities import Claim, Remittance
 
 
@@ -31,7 +31,7 @@ def split_duplicates(remits: list[Remittance]) -> tuple[list[Remittance], list[R
                 Raised(
                     "EX09",
                     r.remit_id,
-                    abs(v(r.payment_amount)),
+                    abs(v(r.payment_amount) or ZERO),
                     "6.2.5",
                     ("remit", r.remit_id),
                     [r.remit_id],
@@ -79,7 +79,7 @@ def match_claims(remits: list[Remittance], ledger: dict[str, Claim], payer_of: d
                     else:
                         why = "ambiguous: several ledger claims fit" if len(near) > 1 else "no ledger claim fits"
                     rr.raised.append(
-                        Raised("EX01", key, abs(v(c.paid)), "6.2.3", ("cp", key), [r.remit_id], detail=why)
+                        Raised("EX01", key, abs(v(c.paid) or ZERO), "6.2.3", ("cp", key), [r.remit_id], detail=why)
                     )
             if hit is not None:
                 rr.claim_links.append(
@@ -100,7 +100,7 @@ def match_claims(remits: list[Remittance], ledger: dict[str, Claim], payer_of: d
                 Raised(
                     "EX04",
                     f"{r.remit_id}|PLB{i}",
-                    abs(v(p.amount)),
+                    abs(v(p.amount) or ZERO),
                     "EX04-PLB",
                     ("remit", r.remit_id),
                     [r.remit_id],
@@ -130,5 +130,6 @@ def match_claims(remits: list[Remittance], ledger: dict[str, Claim], payer_of: d
                 why = "reversal without a corrected payment in the bundle"
             else:
                 continue
-            rr.raised.append(Raised("EX04", key, abs(v(c.paid)), "6.2.4", ("cp", key), [r.remit_id], detail=why))
+            reversed_amt = abs(v(c.paid) or ZERO)
+            rr.raised.append(Raised("EX04", key, reversed_amt, "6.2.4", ("cp", key), [r.remit_id], detail=why))
     return rr
