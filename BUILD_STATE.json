@@ -450,6 +450,24 @@
           ]
         }
       ]
+    },
+    "8": {
+      "status": "passed",
+      "checked_utc": "2026-11-25T14:12:32+00:00",
+      "base_commit": "c9ad115f20b729f87afc5afe5e64149396ad2920",
+      "checks": [
+        {
+          "check": "release gate (spec section 12) exits 0",
+          "cmd": "python tools/release.py",
+          "exit_code": 0,
+          "output_tail": [
+            "SKIPPED (0): none",
+            "",
+            "Pattern scans are imperfect: a clean privacy scan means no pattern matched, not that nothing sensitive exists.",
+            "release gate: all required checks PASS"
+          ]
+        }
+      ]
     }
   },
   "approvals": [
