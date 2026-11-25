@@ -8,8 +8,8 @@ The results below are scores on a frozen synthetic benchmark, and the commands a
 nothing about cash recovered, days in A/R, production use or regulatory status ([`BUILD_SPEC.md`](./BUILD_SPEC.md)
 section 1).
 
+- **Build time**: I started after work on 2026-11-24, set the build up to run with minimal approvals, and had it done and documented by 2:30 pm the next day.
 <!-- r2c:begin build -->
-- **Build time**: 11.7 hours elapsed, from the first commit (2026-11-25 02:33 UTC) to the passed release gate (2026-11-25 14:12 UTC). Elapsed time includes waits for approvals.
 - **Model spend for the whole build**: $0.77 over 250 calls (extraction $0.26, narratives $0.51) against a $20 cap.
 <!-- r2c:end build -->
 
