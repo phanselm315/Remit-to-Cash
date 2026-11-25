@@ -23,6 +23,24 @@ class Inventory:
     files: dict[str, dict]
 
 
+def _check_pdf(rel: str, data: bytes) -> None:
+    """Parse check for a paper remit: it must open, and have a text layer (no OCR in v1; spec R-11). A PDF that fails
+    either is unparseable and stops the run rather than reaching the model as an empty document."""
+    import io
+
+    import pdfplumber
+
+    try:
+        with pdfplumber.open(io.BytesIO(data)) as doc:
+            texts = [p.extract_text() or "" for p in doc.pages]
+    except Exception as e:  # pdfminer raises several types for corrupt files
+        raise InventoryError(f"unparseable PDF: {rel} ({type(e).__name__})") from e
+    if not texts:
+        raise InventoryError(f"unparseable PDF: {rel} (no pages)")
+    if not any(t.strip() for t in texts):
+        raise InventoryError(f"unparseable PDF: {rel} (no text layer; scanned remits need OCR, not in v1)")
+
+
 def take_inventory(inputs: Path) -> Inventory:
     if not inputs.is_dir():
         raise InventoryError(f"inputs folder not found: {inputs}")
@@ -43,6 +61,7 @@ def take_inventory(inputs: Path) -> Inventory:
             kind = "pdf"
             if not data.startswith(b"%PDF"):
                 raise InventoryError(f"unparseable PDF: {rel}")
+            _check_pdf(rel, data)
         else:
             raise InventoryError(f"unknown input file: {rel}")
         if kind != "table":

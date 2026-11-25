@@ -18,6 +18,7 @@ from decimal import Decimal, InvalidOperation
 
 from r2c import config
 from r2c.extract.paper import AnthropicCaller, ExtractionError, ModelCall
+from r2c.extract.raw import save_raw
 from r2c.extract.spend import SpendLedger, call_cost, price
 
 PROMPT_FILE = config.PROMPT_DIR / "narrative_v1.md"
@@ -149,7 +150,12 @@ class Narrator:
                 "latency_s": round(time.perf_counter() - t0, 3),
                 "stop_reason": u.get("stop_reason"),
                 "request_id": u.get("request_id"),
+                "message_id": u.get("message_id"),
             }
+        )
+        save_raw(
+            f"narrative-{out['bundle_id']}-{ex['type']}-{ex['entity']}",
+            {"model": self.model, "facts": facts, "response_text": u.get("raw_text"), "parsed": data, **u},
         )
         usage = {
             "model": self.model,

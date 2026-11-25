@@ -33,6 +33,15 @@
   accuracy 2625/2625 (pdf 1502/1502), provenance 1117/1117, cost $0.0434. Phase 3 exit added to
   `tools/check_all.py` (`--run-complete` checks a full dev run on committed code and that `scorecard.md` is rendered
   from `scorecard.json`).
+- Phase 6 hardening. Inventory now parse-checks every PDF (opens with pdfplumber and requires a text layer), so a
+  truncated, non-PDF or scanned-without-OCR file stops the run (exit 2) and never reaches the model. New
+  `r2c run --inputs DIR [--out FILE]`: exit 2 for missing, unknown or unparseable input; exit 1 when the model path
+  fails (API error, spend cap, extraction not configured). Raw model responses are saved per run under
+  `runs/<id>/raw/` (gitignored with `runs/`). Streamed calls now record the request id and message id in the spend
+  ledger (previously empty). Failure-mode tests in `tests/test_hardening.py` (fake model, no network): missing and
+  unknown input, malformed PDFs, API failure as a recorded case error with no fallback, spend cap mid-run, a check
+  that could not run reported as SKIPPED, and a model value not on the page BLOCKed rather than auto-cleared. Phase
+  6 exit added to `tools/check_all.py`. Phase 5 (LLM judge) stays cut (cut line item 1).
 - Phase 4 runs 003 and 004 (dev, fix 1, same commit): gates 6/6 PASS, exception precision back to 35/35,
   dispositions 111/111, paper fields 1502/1502, narratives 30/30; the two runs score identically (variance in
   `docs/FAILURE_TAXONOMY.md`). Phase 4 exit added to `tools/check_all.py`: each fix's regression test must fail at

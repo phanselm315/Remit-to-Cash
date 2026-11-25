@@ -2,7 +2,7 @@
 tail of their output in BUILD_STATE.json. A phase is `passed` only when every command exits 0; a narrative
 "done" never counts (R-13).
 
-Usage: python tools/check_all.py --phase 0|1|harness|2|3|4 [--no-record]
+Usage: python tools/check_all.py --phase 0|1|harness|2|3|4|6 [--no-record]
        python tools/check_all.py --run-complete <run_id>   # a recorded full dev run, scorecard rendered from JSON
        python tools/check_all.py --fails-before <fix_commit> <test_file>   # regression test fails at fix_commit^
 """
@@ -115,6 +115,34 @@ PHASES: dict[str, list[tuple[str, list[str]]]] = {
             "dev re-run 003 after the fixes: complete on committed code, narratives graded",
             [PY, "tools/check_all.py", "--run-complete", "003", "--require-narratives"],
         ),
+        ("lint", [PY, "-m", "ruff", "check", "."]),
+        ("types", [PY, "-m", "mypy", "src/r2c", "evalkit", "data_gen", "tools"]),
+    ],
+    "6": [
+        ("spec unchanged since approval", [PY, "tools/check_all.py", "--spec-hash"]),
+        (
+            "golden set unchanged (regeneration matches manifest)",
+            [PY, "-m", "data_gen.generate", "--verify", "golden/v1"],
+        ),
+        (
+            "failure modes: missing input, malformed PDF, API failure, spend cap, skipped check, adversarial value",
+            [PY, "-m", "pytest", "-q", "-rA", "tests/test_hardening.py"],
+        ),
+        (
+            "earlier controls still hold (extraction, narratives, regression, harness gates)",
+            [
+                PY,
+                "-m",
+                "pytest",
+                "-q",
+                "tests/test_paper_extract.py",
+                "tests/test_narratives.py",
+                "tests/test_regression_modifier_cites.py",
+                "tests/test_harness.py",
+            ],
+        ),
+        ("full test suite", [PY, "-m", "pytest", "-q"]),
+        ("import isolation", [PY, "-m", "pytest", "-q", "tests/test_import_isolation.py"]),
         ("lint", [PY, "-m", "ruff", "check", "."]),
         ("types", [PY, "-m", "mypy", "src/r2c", "evalkit", "data_gen", "tools"]),
     ],

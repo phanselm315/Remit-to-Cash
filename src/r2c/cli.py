@@ -1,4 +1,4 @@
-"""r2c command line. Implemented so far: eval. Others arrive with their phases."""
+"""r2c command line. Implemented so far: run, eval. Others arrive with their phases."""
 
 from __future__ import annotations
 
@@ -52,9 +52,37 @@ def cmd_eval(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_run(a: argparse.Namespace) -> int:
+    """Run the pipeline on one bundle. Exit 2: unknown, unparseable or missing input (spec section 4, step 1).
+    Exit 1: the model path failed or was refused (API failure, spend cap, extraction not configured)."""
+    from r2c.extract.paper import ExtractionError
+    from r2c.extract.spend import SpendCapExceeded
+    from r2c.ingest.inventory import InventoryError
+    from r2c.pipeline import PaperExtractionUnavailable, run_bundle
+
+    try:
+        out = run_bundle(Path(a.inputs))
+    except InventoryError as e:
+        print(f"stopped: {e}", file=sys.stderr)
+        return InventoryError.exit_code
+    except (ExtractionError, SpendCapExceeded, PaperExtractionUnavailable) as e:
+        print(f"failed: {type(e).__name__}: {e}", file=sys.stderr)
+        return 1
+    text = out.model_dump_json(indent=2) + "\n"
+    if a.out:
+        Path(a.out).write_text(text)
+    else:
+        sys.stdout.write(text)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="r2c")
     sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run", help="run the pipeline on one bundle's inputs/ folder")
+    r.add_argument("--inputs", required=True)
+    r.add_argument("--out", help="write the RunOutput JSON here (default stdout)")
+    r.set_defaults(fn=cmd_run)
     e = sub.add_parser("eval", help="grade a run against the golden set")
     e.add_argument("--split", choices=["dev", "holdout"], required=True)
     e.add_argument("--run-id", required=True)

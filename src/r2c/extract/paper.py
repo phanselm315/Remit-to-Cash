@@ -27,6 +27,7 @@ from typing import Any
 
 from evalkit.provenance import value_in_span
 from r2c import config
+from r2c.extract.raw import save_raw
 from r2c.extract.spend import SpendLedger, call_cost, price
 from r2c.ingest.pdf_text import TextLine, number_lines, page_texts, render_numbered
 from r2c.recon.common import Raised
@@ -98,21 +99,26 @@ class AnthropicCaller:
                 output_config={"effort": self.effort, "format": {"type": "json_schema", "schema": schema}},
             ) as stream:
                 msg = stream.get_final_message()
+                request_id = getattr(stream, "request_id", None)  # streamed messages carry it on the stream
         except anthropic.APIStatusError as e:
             raise ExtractionError(f"API error {e.status_code} ({type(e).__name__}): {e.message}") from e
         except anthropic.APIConnectionError as e:
             raise ExtractionError(f"API connection error ({type(e).__name__})") from e
+        except anthropic.APIError as e:
+            raise ExtractionError(f"API error ({type(e).__name__})") from e
         u = msg.usage
+        text = next((b.text for b in msg.content if b.type == "text"), None)
         usage = {
             "input_tokens": u.input_tokens or 0,
             "output_tokens": u.output_tokens or 0,
             "cache_read_input_tokens": u.cache_read_input_tokens or 0,
             "cache_creation_input_tokens": u.cache_creation_input_tokens or 0,
             "stop_reason": msg.stop_reason,
-            "request_id": getattr(msg, "_request_id", None),
+            "request_id": request_id or getattr(msg, "_request_id", None),
+            "message_id": msg.id,
             "served_model": msg.model,
+            "raw_text": text,
         }
-        text = next((b.text for b in msg.content if b.type == "text"), None)
         data: dict = {}
         if msg.stop_reason == "end_turn" and text is not None:
             try:
@@ -433,9 +439,14 @@ class PaperExtractor:
             "latency_s": round(latency, 3),
             "stop_reason": u.get("stop_reason"),
             "request_id": u.get("request_id"),
+            "message_id": u.get("message_id"),
             "served_model": u.get("served_model"),
         }
         self.ledger.record(row)  # spent money is recorded even when the response is unusable
+        save_raw(
+            f"extract-{path.stem}",
+            {**row, "input_text": user, "response_text": u.get("raw_text"), "parsed": data},
+        )
         if u.get("stop_reason") != "end_turn":
             raise ExtractionError(f"{path.name}: model stopped with {u.get('stop_reason')!r}; no partial result used")
         if u.get("parse_error") or not isinstance(data, dict) or not data:
