@@ -31,3 +31,17 @@ Sources: dev runs 001 and 002 (`runs/<id>/failures.jsonl`) plus three diagnostic
 No field errors, missed exceptions, wrong dollars, matching errors, filled values, or invalid citations on other
 fields in either run. With 1502/1502 paper fields correct twice, dev is not discriminating; the holdout (Phase 7) is
 the real test, and the dev-tuned prompt rule (D-025) should be kept in mind when reading it.
+
+## After fix 1: runs 003 and 004 (same commit 26916ba, dev)
+
+| Run | Gates P/F/S | False AUTO_CLEAR | Material recall | Exception precision | Exception recall | Dispositions agree | Paper fields | Cites valid | Narratives kept | Cost |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 001 | 6/0/0 | 0 | 3/3 | 35/35 | 35/35 | 111/111 | 1502/1502 | 1117/1117 | not run | $0.0434 |
+| 002 | 6/0/0 | 0 | 3/3 | 35/37 | 35/35 | 109/111 | 1502/1502 | 1117/1117 | 30/30 | $0.1525 |
+| 003 | 6/0/0 | 0 | 3/3 | 35/35 | 35/35 | 111/111 | 1502/1502 | 1117/1117 | 30/30 | $0.1525 |
+| 004 | 6/0/0 | 0 | 3/3 | 35/35 | 35/35 | 111/111 | 1502/1502 | 1117/1117 | 30/30 | $0.1519 |
+
+Run-to-run variance (003 vs 004, same code): every scored metric identical; extraction output identical on 15/15
+paper cases; cite spans identical on 14/15 (one case cited a different, equally valid occurrence); narrative text
+identical on 0/30 (all 30 passed the number check both times). F2 did not recur. With two clean runs the second Phase 4
+change is not used: there is no remaining dev failure to target.
