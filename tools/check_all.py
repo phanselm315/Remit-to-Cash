@@ -2,8 +2,9 @@
 tail of their output in BUILD_STATE.json. A phase is `passed` only when every command exits 0; a narrative
 "done" never counts (R-13).
 
-Usage: python tools/check_all.py --phase 0|1|harness|2|3 [--no-record]
+Usage: python tools/check_all.py --phase 0|1|harness|2|3|4|6 [--no-record]
        python tools/check_all.py --run-complete <run_id>   # a recorded full dev run, scorecard rendered from JSON
+       python tools/check_all.py --fails-before <fix_commit> <test_file>   # regression test fails at fix_commit^
 """
 
 from __future__ import annotations
@@ -19,6 +20,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / "BUILD_STATE.json"
 PY = sys.executable
+
+# Phase 4 targeted changes (spec section 9: at most two), each with its regression test.
+PHASE4_FIXES = [
+    (
+        "fix 1: modifier cites verified on the printed value, whole tokens (D-026)",
+        "26916ba15ae15eccd2cc29956b7fcdb02d2f6234",
+        "tests/test_regression_modifier_cites.py",
+    ),
+]
 
 PHASES: dict[str, list[tuple[str, list[str]]]] = {
     "0": [
@@ -89,7 +99,82 @@ PHASES: dict[str, list[tuple[str, list[str]]]] = {
         ("lint", [PY, "-m", "ruff", "check", "."]),
         ("types", [PY, "-m", "mypy", "src/r2c", "evalkit", "data_gen", "tools"]),
     ],
+    "4": [
+        ("spec unchanged since approval", [PY, "tools/check_all.py", "--spec-hash"]),
+        (
+            "golden set unchanged (regeneration matches manifest)",
+            [PY, "-m", "data_gen.generate", "--verify", "golden/v1"],
+        ),
+        *[
+            (f"{name}: regression test fails before the fix", [PY, "tools/check_all.py", "--fails-before", c, t])
+            for name, c, t in PHASE4_FIXES
+        ],
+        *[(f"{name}: regression test passes after", [PY, "-m", "pytest", "-q", t]) for name, _, t in PHASE4_FIXES],
+        ("full test suite", [PY, "-m", "pytest", "-q"]),
+        (
+            "dev re-run 003 after the fixes: complete on committed code, narratives graded",
+            [PY, "tools/check_all.py", "--run-complete", "003", "--require-narratives"],
+        ),
+        ("lint", [PY, "-m", "ruff", "check", "."]),
+        ("types", [PY, "-m", "mypy", "src/r2c", "evalkit", "data_gen", "tools"]),
+    ],
+    "6": [
+        ("spec unchanged since approval", [PY, "tools/check_all.py", "--spec-hash"]),
+        (
+            "golden set unchanged (regeneration matches manifest)",
+            [PY, "-m", "data_gen.generate", "--verify", "golden/v1"],
+        ),
+        (
+            "failure modes: missing input, malformed PDF, API failure, spend cap, skipped check, adversarial value",
+            [PY, "-m", "pytest", "-q", "-rA", "tests/test_hardening.py"],
+        ),
+        (
+            "earlier controls still hold (extraction, narratives, regression, harness gates)",
+            [
+                PY,
+                "-m",
+                "pytest",
+                "-q",
+                "tests/test_paper_extract.py",
+                "tests/test_narratives.py",
+                "tests/test_regression_modifier_cites.py",
+                "tests/test_harness.py",
+            ],
+        ),
+        ("full test suite", [PY, "-m", "pytest", "-q"]),
+        ("import isolation", [PY, "-m", "pytest", "-q", "tests/test_import_isolation.py"]),
+        ("lint", [PY, "-m", "ruff", "check", "."]),
+        ("types", [PY, "-m", "mypy", "src/r2c", "evalkit", "data_gen", "tools"]),
+    ],
 }
+
+
+def fails_before(fix_commit: str, test_file: str) -> int:
+    """The regression test, taken from the working tree, must fail on the code just before the fix (fix_commit^).
+    Runs in a temporary git worktree, which is removed afterwards."""
+    import shutil
+    import tempfile
+
+    tmp = Path(tempfile.mkdtemp(prefix="r2c-before-")) / "wt"
+    add = subprocess.run(
+        ["git", "worktree", "add", "--detach", str(tmp), f"{fix_commit}^"], cwd=ROOT, capture_output=True, text=True
+    )
+    if add.returncode != 0:
+        print(f"could not check out {fix_commit[:12]}^: {add.stderr.strip()}")
+        return 1
+    try:
+        (tmp / test_file).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / test_file, tmp / test_file)
+        r = subprocess.run([PY, "-m", "pytest", "-q", test_file], cwd=tmp, capture_output=True, text=True)
+        tail = (r.stdout + r.stderr).strip().splitlines()[-1:] or [""]
+        print(f"at {fix_commit[:12]}^: pytest exit {r.returncode}: {tail[0]}")
+        if r.returncode == 1:
+            print("regression test fails before the fix: OK")
+            return 0
+        print("regression test did not fail (exit 1 expected) before the fix")
+        return 1
+    finally:
+        subprocess.run(["git", "worktree", "remove", "--force", str(tmp)], cwd=ROOT, capture_output=True)
 
 
 def run_complete(run_id: str, require_narratives: bool = False) -> int:
@@ -208,9 +293,12 @@ def main() -> int:
     ap.add_argument("--deps", action="store_true")
     ap.add_argument("--run-complete", metavar="RUN_ID")
     ap.add_argument("--require-narratives", action="store_true")
+    ap.add_argument("--fails-before", nargs=2, metavar=("FIX_COMMIT", "TEST_FILE"))
     a = ap.parse_args()
     if a.run_complete:
         return run_complete(a.run_complete, a.require_narratives)
+    if a.fails_before:
+        return fails_before(*a.fails_before)
     if a.spec_hash:
         return spec_hash()
     if a.deps:

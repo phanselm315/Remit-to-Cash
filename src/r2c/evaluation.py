@@ -184,6 +184,10 @@ def evaluate(
     narr_rows: list[dict] = []
     narr_usage: list[dict] = []
     (run_dir / "outputs").mkdir(exist_ok=True)
+    from r2c.extract.raw import set_raw_dir
+
+    # Raw model responses for this run (cleared again after the case loop; every evaluate() sets it afresh).
+    set_raw_dir(run_dir / "raw" if predictions is None else None)
 
     for case in cases:
         cid = case["case_id"]
@@ -312,6 +316,8 @@ def evaluate(
             n_rows, n_use = narrate(out)
             narr_rows += [{"case_id": cid, **r} for r in n_rows]
             narr_usage += [{"case_id": cid, "step": "narrative", **u} for u in n_use]
+
+    set_raw_dir(None)
 
     # ---------------------------------------------------------------- metrics
     matching = {name: precision_recall(e, p) for name, (e, p) in sets.items()}
