@@ -12,7 +12,7 @@ Likelihood and impact: H / M / L. Owner is who acts if it fires. Disposition: Op
 | R-06 | The model or orchestrator weakens a test or edits expected outputs to get PASS. | M | H | Hooks protect `expected/`, `golden/`, spec; "never" list in CLAUDE.md; verifier diffs those paths. | Build | Open |
 | R-07 | Three days is not enough. | H | M | Cut line in spec §13; never cut validity of eval or gates. | Peter | Accepted |
 | R-08 | Synthetic data resembles a real entity, or a real client name leaks in. | L | H | Invalid-by-construction IDs; deny-list scan; no material from client work enters this repo. | Build | Open |
-| R-09 | API cost or rate limits stall iteration. | L | M | Haiku baseline, $50 cap, cached prompts, small golden set. | Build | Open |
+| R-09 | API cost or rate limits stall iteration. | L | M | Haiku baseline, $20 cap, cached prompts, small golden set. | Build | Open |
 | R-10 | Subset-sum deposit matching produces a false match. | M | M | Exact sums only, bounded to 8 items, ambiguity goes to REVIEW; dedicated adversarial cases. | Build | Open |
 | R-11 | Paper PDF text layer differs from what a real scan produces, so extraction looks easier than reality. | H | M | Include `ocr_degraded` cases; README states the limit plainly. | Claude | Accepted, disclosed |
 | R-12 | The local `remit-to-cash` folder sits inside the public Finance-Engineering clone and gets committed there by accident. | M | M | Move it out of that clone, or add it to that repo's `.gitignore`; clone the new repo as a sibling folder. | Peter | Open |
