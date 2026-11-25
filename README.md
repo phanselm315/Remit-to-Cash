@@ -171,4 +171,5 @@ None of these needs an API key. A fresh pipeline run (`r2c eval --split dev --ru
 `ANTHROPIC_API_KEY` and costs cents. The private deny-list check in the privacy scan reads its hashes from the file
 named in `R2C_PRIVATE_DENYLIST`; without it that check reports SKIPPED, and the release gate does not pass. Spec:
 [`BUILD_SPEC.md`](./BUILD_SPEC.md). Decisions: [`DECISIONS.md`](./DECISIONS.md). Case study:
-[`CASE_STUDY.md`](./CASE_STUDY.md).
+[`CASE_STUDY.md`](./CASE_STUDY.md). Build log, one section per phase:
+[`docs/BUILD_LOG.md`](./docs/BUILD_LOG.md).

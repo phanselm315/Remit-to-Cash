@@ -33,6 +33,8 @@
   accuracy 2625/2625 (pdf 1502/1502), provenance 1117/1117, cost $0.0434. Phase 3 exit added to
   `tools/check_all.py` (`--run-complete` checks a full dev run on committed code and that `scorecard.md` is rendered
   from `scorecard.json`).
+- `docs/BUILD_LOG.md`: the seven phase pull-request descriptions, kept when the repository was recreated without
+  its PR history. Attribution lines and session links removed; commit IDs updated to the rewritten history.
 - Pre-release privacy pass (D-028): README and case study rewritten in Peter's voice, and the README's reference to
   the current consulting firm removed. The private deny-list moved outside the repository (`R2C_PRIVATE_DENYLIST`);
   without it, the privacy scan reports SKIPPED and the release gate blocks. History rewritten with git filter-repo:
