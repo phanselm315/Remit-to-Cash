@@ -547,6 +547,22 @@
       "decision": "declined",
       "source": "Peter's message to the build session, 2026-11-25T22:29:40Z: 'As stated 1, tesseract. 2, yes. 3, yes. 4, yes. 5, yes. 6, no.', answering the approval list in docs/OCR_V2_PLAN.md",
       "decision_record": "D-032"
+    },
+    {
+      "item": "rules_missing_value_fix",
+      "by": "Peter",
+      "date": "2026-11-25",
+      "scope": "Balancing checks R1-R4 skip a check whose inputs include a value the document does not show (present values still checked at $0.00); EX12 (REVIEW) covers every required value on a paper remit; a missing amount counts as $0.00 at risk. 835 handling unchanged.",
+      "source": "Peter's message to the build session, 2026-11-25T23:36:13Z: 'Approved the missing value fix. Approved the fix for second finding'",
+      "decision_record": "D-033"
+    },
+    {
+      "item": "ocr_misread_fix",
+      "by": "Peter",
+      "date": "2026-11-25",
+      "scope": "Second finding (confident OCR misreads such as PCRO0100712): fold it into the approved watermark fix as one targeted change that repairs numeric tokens before the cite check: watermark letters inside numbers are removed, and OCR letter-for-digit confusions (O/o for 0, I/l for 1) inside digit runs are corrected.",
+      "source": "Peter's message to the build session, 2026-11-25T23:36:13Z: 'Approved the missing value fix. Approved the fix for second finding'",
+      "decision_record": "D-033"
     }
   ],
   "holdout_runs": [
