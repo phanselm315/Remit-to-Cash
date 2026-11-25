@@ -8,6 +8,15 @@ The results below are scores on a frozen synthetic benchmark, and the commands a
 nothing about cash recovered, days in A/R, production use or regulatory status ([`BUILD_SPEC.md`](./BUILD_SPEC.md)
 section 1).
 
+## What this shows for forward-deployed FS work
+I built it as a worked example of forward-deployed product work in financial services, the kind where a
+reconciliation, close or reporting workflow has to be made safe for an AI agent. It takes one reconciliation workflow from problem statement to a gated release. The model reads paper
+remits; parsing, matching, balancing and dispositions run in code. The exception taxonomy sets where a person must
+review. Every model value carries provenance that code checks. Model risk is handled with a frozen holdout, an
+independent verifier, a spend cap and an audit trail of recorded phase exits and approvals. The evaluation harness
+(`evalkit/`) knows nothing about healthcare, so the same gates and release process carry over to a close checklist or
+a bank reconciliation. [`CASE_STUDY.md`](./CASE_STUDY.md) walks the product decisions in order.
+
 ## The problem
 A rollup buys clinics faster than it standardizes billing. Every month the CFO asks the same question: is the cash we
 were told we were paid actually in the bank? Where it isn't, why, and who owns the fix?
