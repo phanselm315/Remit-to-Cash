@@ -3,7 +3,8 @@
 
 Blocks, without a matching approval record in BUILD_STATE.json:
   - any edit to BUILD_SPEC.md;
-  - any read, search or edit under golden/v1/holdout/ before Phase 7;
+  - any read, search or edit under golden/v1/holdout/ before Phase 7, or under golden/v2/holdout/ before its own
+    holdout phase ("v2-7") is opened;
   - any edit under golden/ or data_gen/expected/ once Phase 1 has passed.
 Best effort for Bash: commands naming the holdout path, or writing to protected paths, are blocked too.
 Hooks are a guardrail, not proof: the manifest hash check and the Phase 7 verifier diff catch what this misses.
@@ -34,6 +35,14 @@ def state() -> dict:
 
 def phase_status(st: dict, n: str) -> str:
     return st.get("phases", {}).get(n, {}).get("status", "not_started")
+
+
+# Each golden version's holdout opens with its own phase: v1 with Phase 7, v2 (OCR, D-032) with phase "v2-7".
+HOLDOUT_PHASE = {"golden/v1/holdout": "7", "golden/v2/holdout": "v2-7"}
+
+
+def closed_holdouts(st: dict) -> list[str]:
+    return [p for p, ph in HOLDOUT_PHASE.items() if phase_status(st, ph) not in ("in_progress", "passed")]
 
 
 def approved(st: dict, rel: str) -> bool:
@@ -71,13 +80,14 @@ def main() -> None:
     tool = ev.get("tool_name", "")
     ti = ev.get("tool_input") or {}
     st = state()
-    holdout_open = phase_status(st, "7") in ("in_progress", "passed")
+    closed = closed_holdouts(st)
     p1_passed = phase_status(st, "1") == "passed"
 
     if tool == "Bash":
         cmd = ti.get("command", "")
-        if "golden/v1/holdout" in cmd and not holdout_open:
-            block("commands naming golden/v1/holdout are not allowed before Phase 7")
+        for h in closed:
+            if h in cmd:
+                block(f"commands naming {h} are not allowed before its holdout phase")
         if re.search(r"git\s+add\b.*(\s-f\b|--force).*\.env|git\s+add\b.*\.env.*(\s-f\b|--force)", cmd):
             block("force-adding a .env file; secrets never enter the repo")
         writes = re.search(r"(>|\bsed\s+-i|\brm\b|\bmv\b|\bcp\b|\btee\b|\btruncate\b|git\s+(checkout|restore))", cmd)
@@ -92,13 +102,13 @@ def main() -> None:
     rel = rel_of(path)
     if rel is None:
         # Grep/Glob with no path search the whole repo; the holdout must not be swept in.
-        if tool in ("Grep", "Glob") and not holdout_open and "holdout" not in str(ti.get("glob", "")):
+        if tool in ("Grep", "Glob") and closed and "holdout" not in str(ti.get("glob", "")):
             pattern = str(ti.get("pattern", ""))
             if "holdout" in pattern:
                 block("searching the holdout before Phase 7")
         sys.exit(0)
-    if rel.startswith("golden/v1/holdout") and not holdout_open and (tool in READ_TOOLS or tool in EDIT_TOOLS):
-        block(f"{tool} on {rel}: the holdout is frozen and unopened until Phase 7")
+    if any(rel.startswith(h) for h in closed) and (tool in READ_TOOLS or tool in EDIT_TOOLS):
+        block(f"{tool} on {rel}: the holdout is frozen and unopened until its holdout phase")
     if tool in EDIT_TOOLS:
         if rel == "BUILD_SPEC.md" and not approved(st, rel):
             block("BUILD_SPEC.md is locked")

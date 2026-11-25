@@ -2,6 +2,7 @@
 
 Usage:
   python -m data_gen.generate --out golden/v1 --split dev|holdout|all
+  python -m data_gen.generate --out golden/v2 --version v2   # v2: scanned twins + a fresh holdout seed (D-032)
   python -m data_gen.generate --verify golden/v1          # regenerate in a temp dir and compare hashes
 
 Holdout output is written and hashed but never printed (spec section 8; R-05).
@@ -23,6 +24,7 @@ from pathlib import Path
 from data_gen import config
 from data_gen.expected.derive import consistency_with_truth, derive
 from data_gen.render.pdf import render_pdf
+from data_gen.render.scan import scan_pdf
 from data_gen.render.x835 import render_835
 from data_gen.truth.build import build_split
 from data_gen.truth.invariants import check_case
@@ -144,11 +146,41 @@ def pdf_values_present(pdf: bytes, record: dict) -> list[str]:
     return missing
 
 
-def write_split(split: str, out: Path, quiet: bool) -> dict:
-    cases = build_split(split)
+def _clear_readonly(func, path, exc) -> None:
+    """Windows can leave a regenerated folder read-only; clear the flag and retry instead of failing."""
+    import os
+    import stat
+
+    os.chmod(path, stat.S_IWRITE | stat.S_IREAD | stat.S_IEXEC)
+    func(path)
+
+
+def split_seed(split: str, version: str) -> int:
+    if split == "dev":
+        return config.DEV_SEED
+    return config.HOLDOUT_SEED_V2 if version == "v2" else config.HOLDOUT_SEED
+
+
+def scanned_twin(files: dict[str, bytes], twin_id: str) -> tuple[dict[str, bytes], list[str]]:
+    """Same bundle with every paper remit replaced by a scanned copy (no text layer). The documents print the same
+    values, so the twin reuses its source case's expected outputs."""
+    out = dict(files)
+    levels = []
+    for rel, data in files.items():
+        if rel.endswith(".pdf"):
+            out[rel], level = scan_pdf(data, int(sha256_bytes(("scan:" + rel).encode())[:8], 16))
+            levels.append(level)
+    meta = json.loads(files["bundle.json"])
+    meta["bundle_id"] = twin_id
+    out["bundle.json"] = (json.dumps(meta, indent=2) + "\n").encode("utf-8")
+    return out, sorted(set(levels))
+
+
+def write_split(split: str, out: Path, quiet: bool, version: str = "v1") -> dict:
+    cases = build_split(split, split_seed(split, version))
     split_dir = out / split
     if split_dir.exists():
-        shutil.rmtree(split_dir)
+        shutil.rmtree(split_dir, onexc=_clear_readonly)
     file_hashes: dict[str, str] = {}
     problems: list[str] = []
     tag_counts: Counter = Counter()
@@ -168,38 +200,53 @@ def write_split(split: str, out: Path, quiet: bool) -> dict:
             problems.append(
                 f"{case.case_id}: {len(errs)} problem(s)" if split == "holdout" and quiet else f"{case.case_id}: {errs}"
             )
-        cdir = split_dir / case.case_id
-        input_hashes = {}
-        for rel, data in sorted(files.items()):
-            p = cdir / "inputs" / rel
-            p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_bytes(data)
-            input_hashes[rel] = sha256_bytes(data)
-        record = {
-            "case_id": case.case_id,
-            "split": split,
-            "path": case.path,
-            "scenario": case.scenario,
-            "tags": case.tags,
-            "rationale": case.rationale,
-            "expected_gate_behavior": case.expected_gate_behavior,
-            "primary_doc": case.remits[0].doc_id if case.remits else None,
-            "input_hashes": input_hashes,
-            "expected": expected,
-        }
-        data = (json.dumps(record, indent=2, sort_keys=False) + "\n").encode("utf-8")
-        (cdir / "case.json").write_bytes(data)
-        for rel, h in input_hashes.items():
-            file_hashes[f"{split}/{case.case_id}/inputs/{rel}"] = h
-        file_hashes[f"{split}/{case.case_id}/case.json"] = sha256_bytes(data)
-        tag_counts.update(case.tags)
-        ex_counts.update(e["type"] for e in expected["exceptions"])
+        variants = [(case.case_id, files, case.tags, case.rationale)]
+        if version == "v2" and case.path == "pdf":
+            twin_id = f"{case.case_id}-scan"
+            twin_files, levels = scanned_twin(files, twin_id)
+            variants.append(
+                (
+                    twin_id,
+                    twin_files,
+                    case.tags + ["scanned"] + [f"scan_{lv}" for lv in levels],
+                    f"Scanned copy of {case.case_id} (no text layer; read through OCR). {case.rationale}",
+                )
+            )
+        for case_id, vfiles, tags, rationale in variants:
+            cdir = split_dir / case_id
+            input_hashes = {}
+            for rel, data in sorted(vfiles.items()):
+                p = cdir / "inputs" / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_bytes(data)
+                input_hashes[rel] = sha256_bytes(data)
+            record = {
+                "case_id": case_id,
+                "split": split,
+                "path": case.path,
+                "scenario": case.scenario,
+                "tags": tags,
+                "rationale": rationale,
+                "expected_gate_behavior": case.expected_gate_behavior,
+                "primary_doc": case.remits[0].doc_id if case.remits else None,
+                "input_hashes": input_hashes,
+                "expected": expected,
+            }
+            data = (json.dumps(record, indent=2, sort_keys=False) + "\n").encode("utf-8")
+            (cdir / "case.json").write_bytes(data)
+            for rel, h in input_hashes.items():
+                file_hashes[f"{split}/{case_id}/inputs/{rel}"] = h
+            file_hashes[f"{split}/{case_id}/case.json"] = sha256_bytes(data)
+            tag_counts.update(tags)
+            ex_counts.update(e["type"] for e in expected["exceptions"])
     aggregate = sha256_bytes("\n".join(f"{k} {v}" for k, v in sorted(file_hashes.items())).encode())
+    n_twins = sum(c.path == "pdf" for c in cases) if version == "v2" else 0
     return {
-        "seed": config.DEV_SEED if split == "dev" else config.HOLDOUT_SEED,
-        "n_cases": len(cases),
+        "seed": split_seed(split, version),
+        "n_cases": len(cases) + n_twins,
         "n_835": sum(c.path == "835" for c in cases),
-        "n_pdf": sum(c.path == "pdf" for c in cases),
+        "n_pdf": sum(c.path == "pdf" for c in cases) + n_twins,
+        "n_scanned": n_twins,
         "tag_counts": dict(sorted(tag_counts.items())),
         "exception_counts": dict(sorted(ex_counts.items())),
         "aggregate_sha256": aggregate,
@@ -208,13 +255,13 @@ def write_split(split: str, out: Path, quiet: bool) -> dict:
     }
 
 
-def generate(out: Path, splits: list[str]) -> dict:
+def generate(out: Path, splits: list[str], version: str = "v1") -> dict:
     out.mkdir(parents=True, exist_ok=True)
     manifest_path = out / "manifest.json"
     manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
     manifest.update(
         {
-            "golden_version": "v1",
+            "golden_version": version,
             "schema_version": SCHEMA_VERSION,
             "generator_version": config.GENERATOR_VERSION,
             "spec_sha256": sha256_bytes((ROOT / "BUILD_SPEC.md").read_bytes()),
@@ -224,7 +271,7 @@ def generate(out: Path, splits: list[str]) -> dict:
     )
     manifest.setdefault("splits", {})
     for s in splits:
-        manifest["splits"][s] = write_split(s, out, quiet=True)
+        manifest["splits"][s] = write_split(s, out, quiet=True, version=version)
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
     return manifest
 
@@ -233,7 +280,7 @@ def verify(golden: Path) -> int:
     """Regenerate into a temp dir and compare every hash with the committed manifest."""
     committed = json.loads((golden / "manifest.json").read_text())
     with tempfile.TemporaryDirectory() as tmp:
-        fresh = generate(Path(tmp), list(committed["splits"]))
+        fresh = generate(Path(tmp), list(committed["splits"]), committed.get("golden_version", "v1"))
     rc = 0
     for s, info in committed["splits"].items():
         n_prob = len(fresh["splits"][s]["problems"])
@@ -258,11 +305,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", default="golden/v1")
     ap.add_argument("--split", choices=["dev", "holdout", "all"], default="all")
     ap.add_argument("--verify", metavar="GOLDEN_DIR")
+    ap.add_argument("--version", choices=["v1", "v2"], default="v1")
     a = ap.parse_args(argv)
     if a.verify:
         return verify(Path(a.verify))
     splits = ["dev", "holdout"] if a.split == "all" else [a.split]
-    m = generate(Path(a.out), splits)
+    m = generate(Path(a.out), splits, a.version)
     rc = 0
     for s in splits:
         info = m["splits"][s]

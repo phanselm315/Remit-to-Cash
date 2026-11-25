@@ -24,6 +24,8 @@ Each value is an object `{"value", "line", "quote"}`:
   the row itself: the amounts must still satisfy BILLED - PAID = sum of the row's adjustments. Put each printed amount
   in its column and leave the blank column null.
 - Ignore stray single characters and watermarks (for example a vertical "COPY").
+- A `?` in the text marks a character the scanner could not read. A value containing `?` is unreadable: leave it
+  null.
 
 ## Formats
 - Money: plain decimal with two places, no `$`, no commas, no sign unless printed negative: `1234.56`.

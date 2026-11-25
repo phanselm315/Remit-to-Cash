@@ -1,0 +1,214 @@
+{
+  "case_id": "hold-008",
+  "split": "holdout",
+  "path": "835",
+  "scenario": "e_cash_not_received_and_unapplied",
+  "tags": [
+    "cash_not_received",
+    "unapplied_cash",
+    "multi_claim_remit"
+  ],
+  "rationale": "The 835 says it paid but no deposit arrived inside the window (EX06); separately an ACH credit arrived with no remittance (EX07). The 835 is not proof of cash.",
+  "expected_gate_behavior": [
+    "inventory: all inputs accounted for"
+  ],
+  "primary_doc": "hold-008-r1",
+  "input_hashes": {
+    "bank_deposits.csv": "b61c8ba2ff39c21d587dc137d09a6b4e40a131e28356ace00543a86783a4649f",
+    "bundle.json": "7fdbac8c10539ec90f5496832c4a26f3400ef6bd9399ebae600e3c692ba36f6b",
+    "ledger_claims.csv": "6565658aae4cb0b26619e979425c43410bc88f85677dd9a3f10e087e65d228ba",
+    "ledger_lines.csv": "c1520e1cf8b7f2efac44afc00b44404623635b66fcc3d85b4559326005013fd4",
+    "remits/hold-008-r1.835": "cbfb972b0659a5007f0dfd0404fa095b2d180369a3b053527a3f23f922f811a0"
+  },
+  "expected": {
+    "as_of": "2026-11-20",
+    "extraction": [
+      {
+        "doc_id": "hold-008-r1",
+        "format": "835",
+        "payer_name": "Lakeshore Mutual Health Plan (fictional)",
+        "payee_npi": "1030595245",
+        "payment_method": "EFT",
+        "payment_amount": "323.47",
+        "trace_number": "229790186180",
+        "payment_date": "2026-10-06",
+        "claims": [
+          {
+            "payer_claim_ref": "PCR00500339",
+            "patient_ctrl_no": "CLM-500019",
+            "patient_acct": "PATIENT-5020",
+            "status": "paid",
+            "charge": "321.00",
+            "paid": "223.27",
+            "patient_resp": "25.00",
+            "dos_from": "2026-09-14",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97161",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "135.00",
+                "allowed": "104.41",
+                "paid": "79.41",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "30.59"
+                  },
+                  {
+                    "group": "PR",
+                    "carc": "3",
+                    "amount": "25.00"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97110",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 2,
+                "charge": "90.00",
+                "allowed": "69.61",
+                "paid": "69.61",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "20.39"
+                  }
+                ]
+              },
+              {
+                "seq": 3,
+                "cpt": "97112",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 2,
+                "charge": "96.00",
+                "allowed": "74.25",
+                "paid": "74.25",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "21.75"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "payer_claim_ref": "PCR00500359",
+            "patient_ctrl_no": "CLM-500020",
+            "patient_acct": "PATIENT-5021",
+            "status": "paid",
+            "charge": "188.00",
+            "paid": "100.20",
+            "patient_resp": "25.00",
+            "dos_from": "2026-09-08",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97530",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 2,
+                "charge": "104.00",
+                "allowed": "69.26",
+                "paid": "44.26",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "34.74"
+                  },
+                  {
+                    "group": "PR",
+                    "carc": "3",
+                    "amount": "25.00"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97140",
+                "modifiers": [
+                  "GP",
+                  "59"
+                ],
+                "units": 2,
+                "charge": "84.00",
+                "allowed": "55.94",
+                "paid": "55.94",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "28.06"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "provider_adjustments": []
+      }
+    ],
+    "claim_links": [
+      {
+        "remit_id": "hold-008-r1",
+        "payer_claim_ref": "PCR00500339",
+        "claim_id": "CLM-500019",
+        "rule": "6.2.1"
+      },
+      {
+        "remit_id": "hold-008-r1",
+        "payer_claim_ref": "PCR00500359",
+        "claim_id": "CLM-500020",
+        "rule": "6.2.1"
+      }
+    ],
+    "offset_links": [],
+    "deposit_links": [],
+    "in_transit": [],
+    "exceptions": [
+      {
+        "type": "EX06",
+        "entity": "hold-008-r1",
+        "dollars_at_risk": "323.47",
+        "disposition": "REVIEW",
+        "rule_id": "6.3.3",
+        "detail": "no deposit inside the window",
+        "age_days": 45
+      },
+      {
+        "type": "EX07",
+        "entity": "DEP-500008",
+        "dollars_at_risk": "995.37",
+        "disposition": "REVIEW",
+        "rule_id": "6.3.4",
+        "detail": "deposit with no remittance",
+        "age_days": 43
+      }
+    ],
+    "dispositions": {
+      "claim_payments": {
+        "hold-008-r1|PCR00500339": "REVIEW",
+        "hold-008-r1|PCR00500359": "REVIEW"
+      },
+      "deposits": {
+        "DEP-500008": "REVIEW"
+      }
+    }
+  }
+}

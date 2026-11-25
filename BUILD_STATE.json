@@ -494,6 +494,59 @@
       "source": "Peter's message to the build session, 2026-11-25T21:40:06Z: '1, yes. 2, yes. 3, trim. 4, yes. 5, yes.', where item 2 was the spec edit (status line and employer sentence)",
       "decision_record": "D-031",
       "applied": "2026-11-25, commit recorded in D-031; spec hash re-locked"
+    },
+    {
+      "item": "new_dependency_ocr",
+      "by": "Peter",
+      "date": "2026-11-25",
+      "scope": "Tesseract OCR engine (local install) and pytesseract, pinned",
+      "source": "Peter's message to the build session, 2026-11-25T22:29:40Z: 'As stated 1, tesseract. 2, yes. 3, yes. 4, yes. 5, yes. 6, no.', answering the approval list in docs/OCR_V2_PLAN.md",
+      "decision_record": "D-032"
+    },
+    {
+      "item": "golden_set_v2",
+      "by": "Peter",
+      "date": "2026-11-25",
+      "scope": "golden/v2: v1 dev cases, scanned twins of paper cases (expected outputs reused unchanged), and a new holdout on a new seed with scanned twins; truth and expected-output logic unchanged",
+      "source": "Peter's message to the build session, 2026-11-25T22:29:40Z: 'As stated 1, tesseract. 2, yes. 3, yes. 4, yes. 5, yes. 6, no.', answering the approval list in docs/OCR_V2_PLAN.md",
+      "decision_record": "D-032",
+      "status": "applied",
+      "paths": [
+        "golden/v2/"
+      ],
+      "applied": "2026-11-25: golden/v2 generated and verified; ground truth locked again"
+    },
+    {
+      "item": "scope_addendum_ocr",
+      "by": "Peter",
+      "date": "2026-11-25",
+      "scope": "scanned paper in scope: text-less PDFs go to OCR instead of being refused; a word below the OCR confidence floor counts as missing (EX12, REVIEW); see docs/SPEC_ADDENDUM_V2.md",
+      "source": "Peter's message to the build session, 2026-11-25T22:29:40Z: 'As stated 1, tesseract. 2, yes. 3, yes. 4, yes. 5, yes. 6, no.', answering the approval list in docs/OCR_V2_PLAN.md",
+      "decision_record": "D-032"
+    },
+    {
+      "item": "holdout_run_rc2",
+      "by": "Peter",
+      "date": "2026-11-25",
+      "scope": "one pipeline run on the v2 holdout for release candidate 2",
+      "source": "Peter's message to the build session, 2026-11-25T22:29:40Z: 'As stated 1, tesseract. 2, yes. 3, yes. 4, yes. 5, yes. 6, no.', answering the approval list in docs/OCR_V2_PLAN.md",
+      "decision_record": "D-032"
+    },
+    {
+      "item": "watermark_fix",
+      "by": "Peter",
+      "date": "2026-11-25",
+      "scope": "targeted change 1 in the v2 loop: strip known watermark characters from numeric tokens before the cite check, with a regression test",
+      "source": "Peter's message to the build session, 2026-11-25T22:29:40Z: 'As stated 1, tesseract. 2, yes. 3, yes. 4, yes. 5, yes. 6, no.', answering the approval list in docs/OCR_V2_PLAN.md",
+      "decision_record": "D-032"
+    },
+    {
+      "item": "vision_comparison",
+      "by": "Peter",
+      "date": "2026-11-25",
+      "decision": "declined",
+      "source": "Peter's message to the build session, 2026-11-25T22:29:40Z: 'As stated 1, tesseract. 2, yes. 3, yes. 4, yes. 5, yes. 6, no.', answering the approval list in docs/OCR_V2_PLAN.md",
+      "decision_record": "D-032"
     }
   ],
   "holdout_runs": [

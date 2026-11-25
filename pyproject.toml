@@ -8,6 +8,7 @@ dependencies = [
   "anthropic==2.14.0",
   "pdfplumber==0.11.10",
   "reportlab==5.0.1",
+  "pytesseract==0.3.13",  # OCR for scanned remits (D-032); needs the Tesseract binary
 ]
 
 [project.optional-dependencies]

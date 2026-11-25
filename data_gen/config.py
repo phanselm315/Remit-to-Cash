@@ -11,6 +11,8 @@ from typing import Any
 GENERATOR_VERSION = "1.0.0"
 DEV_SEED = 20261125
 HOLDOUT_SEED = 77031991  # separate seed (spec section 8); holdout is never opened before Phase 7
+# Golden set v2 (OCR, D-032): dev reuses DEV_SEED; the v1 holdout is spent, so v2 draws a fresh one.
+HOLDOUT_SEED_V2 = 52119077
 
 CLINICS: dict[str, dict[str, Any]] = {
     "C01": {"name": "Northwind Motion PT - Alder Street (fictional)", "bank_account_id": "BA-01"},

@@ -1020,8 +1020,9 @@ def p_unapplied_and_not_received(b: WorldBuilder, cid: str) -> Case:
 SCENARIOS = {name: fn for name, fn in globals().items() if name.startswith(("e_", "p_")) and callable(fn)}
 
 
-def build_split(split: str) -> list[Case]:
-    seed = config.DEV_SEED if split == "dev" else config.HOLDOUT_SEED
+def build_split(split: str, seed: int | None = None) -> list[Case]:
+    if seed is None:
+        seed = config.DEV_SEED if split == "dev" else config.HOLDOUT_SEED
     plan = config.DEV_PLAN if split == "dev" else config.HOLDOUT_PLAN
     b = WorldBuilder(seed, split)
     prefix = "dev" if split == "dev" else "hold"

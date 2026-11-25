@@ -7,7 +7,6 @@ never does (it only sees each case's inputs/ folder).
 
 from __future__ import annotations
 
-import io
 import json
 import time
 import traceback
@@ -109,10 +108,10 @@ def load_cases(golden: Path, split: str) -> list[dict]:
 
 
 def page_texts(pdf_path: Path) -> list[str]:
-    import pdfplumber
+    """The same page text the extractor saw (text layer, or OCR for a scanned PDF), so cites are checked against it."""
+    from r2c.ingest.pdf_text import page_texts as pipeline_page_texts
 
-    with pdfplumber.open(io.BytesIO(pdf_path.read_bytes())) as doc:
-        return [p.extract_text() or "" for p in doc.pages]
+    return pipeline_page_texts(pdf_path)
 
 
 def get_output(case_dir: Path, case_id: str, predictions: Path | None) -> tuple[dict | None, str | None, float]:

@@ -24,8 +24,9 @@ class Inventory:
 
 
 def _check_pdf(rel: str, data: bytes) -> None:
-    """Parse check for a paper remit: it must open, and have a text layer (no OCR in v1; spec R-11). A PDF that fails
-    either is unparseable and stops the run rather than reaching the model as an empty document."""
+    """Parse check for a paper remit: it must open and have readable text. A PDF with no text layer is read through
+    OCR (D-032); it is refused only when OCR is unavailable or finds no text. A refused PDF stops the
+    run rather than reaching the model as an empty document."""
     import io
 
     import pdfplumber
@@ -38,7 +39,14 @@ def _check_pdf(rel: str, data: bytes) -> None:
     if not texts:
         raise InventoryError(f"unparseable PDF: {rel} (no pages)")
     if not any(t.strip() for t in texts):
-        raise InventoryError(f"unparseable PDF: {rel} (no text layer; scanned remits need OCR, not in v1)")
+        from r2c.ingest.ocr import OcrUnavailable, ocr_pdf
+
+        try:
+            ocr = ocr_pdf(data)
+        except OcrUnavailable as e:
+            raise InventoryError(f"unparseable PDF: {rel} (no text layer; {e})") from e
+        if not any(t.strip() for t in ocr):
+            raise InventoryError(f"unparseable PDF: {rel} (no text layer, and OCR found no text)")
 
 
 def take_inventory(inputs: Path) -> Inventory:

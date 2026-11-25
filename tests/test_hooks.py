@@ -46,3 +46,9 @@ def test_force_adding_env_is_blocked():
     assert call("Bash", command="git add -f .env") == 2
     assert call("Bash", command="git add .env --force") == 2
     assert call("Bash", command="git add src/") == 0
+
+
+def test_v2_holdout_is_unreadable_before_its_phase():
+    assert call("Read", file_path=str(ROOT / "golden/v2/holdout/hold-001/case.json")) == 2
+    assert call("Bash", command="cat golden/v2/holdout/hold-001-scan/case.json") == 2
+    assert call("Read", file_path=str(ROOT / "golden/v2/dev/dev-016-scan/case.json")) == 0

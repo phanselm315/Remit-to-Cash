@@ -1,0 +1,2 @@
+deposit_id,bank_account_id,date,amount,description,trace_ref
+DEP-500009,BA-02,2026-10-19,290.02,ACH CREDIT GRT PLAINS CA HCCLAIMPMT TRN 158994969099,158994969099
