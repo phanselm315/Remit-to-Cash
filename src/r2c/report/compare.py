@@ -112,7 +112,7 @@ def headline(rows: list[dict], spend: dict) -> str:
         narr = f"narratives kept {_nd(nv['kept'])}" if nv.get("kept") else "narratives not run"
         dp = sc.get("dispositions") or {}
         burden = (
-            f"items routed to a person {_nd(dp['review_burden_run'])} (golden {_nd(dp['review_burden_expected'])}); "
+            f"items routed to a person {_nd(dp['review_burden_run'])} (expected {_nd(dp['review_burden_expected'])}); "
             if dp.get("review_burden_run")
             else ""
         )

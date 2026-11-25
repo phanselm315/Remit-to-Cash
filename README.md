@@ -82,8 +82,8 @@ The system never posts cash, writes off a balance, adds a modifier, rebills or c
 `tools/release.py` fails if they drift.
 
 <!-- r2c:begin headline -->
-- **Holdout, single run** (`holdout-rc1`, 18 cases): items routed to a person 27/76 (golden 26/76); gates 6 PASS / 0 FAIL / 0 SKIPPED; false AUTO_CLEARs 0; material-exception recall 2/2 (missed $0.00); exception precision 22/23, recall 22/22; paper-remit field accuracy 1104/1105; cited values valid 817/817; narratives kept 18/18.
-- **Dev, release run** (`release/dev`, 30 cases): items routed to a person 38/111 (golden 38/111); gates 6 PASS / 0 FAIL / 0 SKIPPED; false AUTO_CLEARs 0; material-exception recall 3/3 (missed $0.00); exception precision 35/35, recall 35/35; paper-remit field accuracy 1502/1502; cited values valid 1117/1117; narratives kept 30/30.
+- **Holdout, single run** (`holdout-rc1`, 18 cases): items routed to a person 27/76 (expected 26/76); gates 6 PASS / 0 FAIL / 0 SKIPPED; false AUTO_CLEARs 0; material-exception recall 2/2 (missed $0.00); exception precision 22/23, recall 22/22; paper-remit field accuracy 1104/1105; cited values valid 817/817; narratives kept 18/18.
+- **Dev, release run** (`release/dev`, 30 cases): items routed to a person 38/111 (expected 38/111); gates 6 PASS / 0 FAIL / 0 SKIPPED; false AUTO_CLEARs 0; material-exception recall 3/3 (missed $0.00); exception precision 35/35, recall 35/35; paper-remit field accuracy 1502/1502; cited values valid 1117/1117; narratives kept 30/30.
 <!-- r2c:end headline -->
 
 ### Version over version
