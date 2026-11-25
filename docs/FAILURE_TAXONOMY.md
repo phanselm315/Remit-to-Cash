@@ -27,6 +27,16 @@ Sources: dev runs 001 and 002 (`runs/<id>/failures.jsonl`) plus three diagnostic
   second Phase 4 change (prompt: modifiers are read per row, never copied from another row) only if it recurs in the
   variance runs.
 
+## F3. Watermark letter inside a printed amount (holdout only; caught conservatively; not fixed)
+- Seen: the single holdout run, case hold-013 (`ocr_degraded`). A vertical "COPY" watermark put a letter inside an
+  allowed amount in the PDF text layer (`3Y7.53` for 37.53). The model left the value blank, EX12 fired, and the claim
+  went to REVIEW where the answer was AUTO_CLEAR. Nothing was filled and nothing was wrongly cleared.
+- Root cause confirmed from the saved raw response after the run; the first write-up guessed the dev-tuned prompt rule
+  (D-025) and was wrong. Details: `docs/PHASE7_HOLDOUT.md`.
+- Why dev missed it: dev's watermark letters only landed on otherwise empty lines.
+- A fix (cleaning watermark characters out of numbers before the cite check) needs a new release candidate and a
+  second holdout run, which needs approval.
+
 ## Not seen
 No field errors, missed exceptions, wrong dollars, matching errors, filled values, or invalid citations on other
 fields in either run. With 1502/1502 paper fields correct twice, dev is not discriminating; the holdout (Phase 7) is

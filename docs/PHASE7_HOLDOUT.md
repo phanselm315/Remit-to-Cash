@@ -40,10 +40,19 @@ There was one root cause, which produced three failure rows. All three are in ca
 3. `item_disposition_mismatch`: the claim payment went to REVIEW instead of AUTO_CLEAR.
 
 The error is conservative. The value was left empty, nothing was filled, and the item went to a person, not to
-posting. G2 and G4 hold. Likely cause, not verified: the prompt rule tuned on dev (D-025) tells the model to work out
-which column is blank when a row prints fewer amounts than it has columns. On a degraded layout it may have judged a
-printed allowed amount to be absent. Confirming this would mean reading the holdout raw response, which this phase
-did not do. This is the first holdout-only failure class, and Phase 8 should disclose it.
+posting. G2 and G4 hold. This is the first holdout-only failure class, and Phase 8 discloses it.
+
+**Cause (confirmed after the run).** When Phase 7 closed, the cause was recorded as a guess: the blank-column prompt
+rule tuned on dev (D-025). On 2026-11-25, after the single run was complete, I read the saved raw model response
+(`runs/holdout-rc1/raw/`). The guess was wrong. The case carries a vertical "COPY" watermark, and in the PDF text
+layer one watermark letter landed inside the printed allowed amount. The line reached the model as
+`10/14/2026 97110 GP 1 45.00 3Y7.53 37.53 CO-45 7.47`. The model read the charge, paid amount and adjustment
+correctly and returned the allowed amount as blank, because `3Y7.53` is not a valid amount and the prompt says to
+leave unreadable values blank. Code then raised EX12 (missing field) and dispositions sent the claim to REVIEW. Had
+the model guessed 37.53, the cite check would have blocked it, since that string is not at that spot in the text
+layer. The dev `ocr_degraded` cases use the same watermark, but there its letters only landed on otherwise empty
+lines. Reading the raw response is analysis of the finished run; it changes no recorded result and is not a second
+run.
 
 ## Verifier reproduction
 - Fresh clone of the GitHub repo at `c404c4b` in a temporary folder outside the project, with its own virtual
@@ -86,7 +95,7 @@ D-027, under Peter's recorded `holdout_regrade` approval.
 - Not reproducible from saved outputs: the pipeline itself and the model calls, latency, the 18 narratives and
   their number check, the actual model identities (the manifest reads them from config), and the LLM judge (not
   run).
-- Follow-ups the verifier noted, for Phase 8:
+- Follow-ups the verifier noted, for Phase 8 (all three resolved in Phase 8, with tests):
   - A regrade's `pipeline` label contains an absolute local path, including the Windows username. A release run
     must not carry it (privacy scan: local paths).
   - `pipeline_ran` reads True on a regrade; it means "some case produced output".

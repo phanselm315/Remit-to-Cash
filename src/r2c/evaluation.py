@@ -39,8 +39,8 @@ NOT_TESTED_STATIC = [
     "Real X12 compliance: 835s are simplified and generated; no clearinghouse or payer variation beyond the scenarios.",
     "Real scans: paper remits are generated PDFs with a text layer; `ocr_degraded` varies layout, not pixels (R-11).",
     "Contracted-rate underpayment (EX11): on the cut line, not built.",
-    "Human review: resolutions are simulated, not performed by people.",
-    "Queue ranking order and the CFO report are unit-tested, not scored here.",
+    "Human review: not built (no reviewer, resolution log or reason codes).",
+    "Queue ranking is unit-tested, not scored here; the queue file and CFO report were not built.",
 ]
 
 

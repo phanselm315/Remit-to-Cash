@@ -57,18 +57,20 @@ accuracy, cost and what was not tested. The README's results come straight from 
   approval is in `BUILD_STATE.json`, and raw model responses are kept per run.
 - Spend: every call is priced into a ledger, and a call that could cross the $20 cap is refused before it is sent.
 - Data governance: all data is synthetic, and a privacy scan checks for secrets, PHI-like patterns, real-looking NPIs,
-  deny-listed names and local paths before release.
+  deny-listed names and local paths before release. The private deny-list lives outside the repo; without it that
+  check reports SKIPPED and the release blocks.
 - Failure modes: tests show that missing input, a malformed PDF, an API failure, a spend-cap refusal and a check that
   could not run each behave as specified. None of them ends in a pass.
 
 ## 7. How it would be adopted and maintained
 This build stops at a measured benchmark, so adoption is a plan. A team would start with REVIEW-heavy operation and
-widen AUTO_CLEAR only as false AUTO_CLEARs stay at zero on their own data. The queue carries the evidence a revenue
-cycle manager needs to act. The harness is the maintenance loop: each change ships with a regression test that fails
+widen AUTO_CLEAR only as false AUTO_CLEARs stay at zero on their own data. Today a reviewer gets each exception
+record (type, dollars at risk, age, rule detail) and a narrative written from its facts. The queue file, the CFO
+report and a resolution log are not built; they are the next pieces a client team would need. The harness is the maintenance loop: each change ships with a regression test that fails
 before the fix, the scorecard is regenerated, and the release gate blocks on any FAIL or SKIPPED check. The reusable
 part is `evalkit/`, which knows nothing about healthcare. A second workflow, such as a bank reconciliation or a close
 checklist, would replace the schema, rules, prompts and golden set and keep the harness, the gates and the release
-process.
+process. I have not built that second workflow, so the reuse is untested.
 
 ## What the numbers do not show
 Real remittances, scanned paper and real payer variation are untested. So is narrative quality beyond "contains no

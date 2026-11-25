@@ -42,6 +42,6 @@ system cannot support its claim. The same failure twice with the same root cause
 python -m data_gen.generate --out golden/v1 --split all     # (re)generate; holdout prints counts only
 python -m data_gen.generate --verify golden/v1              # regenerate in temp, compare hashes, check truth
 r2c eval --split dev --run-id <id> [--predictions DIR]      # grade a run; writes runs/<id>/
-python tools/check_all.py --phase 0|1|harness               # machine-checked exits into BUILD_STATE.json
+python tools/check_all.py --phase 0|1|harness|2|3|4|6|8     # machine-checked exits into BUILD_STATE.json
 pytest -q ; ruff check . ; mypy src/r2c evalkit data_gen tools
 ```

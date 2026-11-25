@@ -110,8 +110,15 @@ def headline(rows: list[dict], spend: dict) -> str:
         gs = sc["gate_summary"]
         nv = sc.get("narratives") or {}
         narr = f"narratives kept {_nd(nv['kept'])}" if nv.get("kept") else "narratives not run"
+        dp = sc.get("dispositions") or {}
+        burden = (
+            f"items routed to a person {_nd(dp['review_burden_run'])} (golden {_nd(dp['review_burden_expected'])}); "
+            if dp.get("review_burden_run")
+            else ""
+        )
         return (
-            f"- **{name}** (`{sc['run_id']}`, {sc['n_cases']} cases): gates {gs['PASS']} PASS / {gs['FAIL']} FAIL / "
+            f"- **{name}** (`{sc['run_id']}`, {sc['n_cases']} cases): {burden}"
+            f"gates {gs['PASS']} PASS / {gs['FAIL']} FAIL / "
             f"{gs['SKIPPED']} SKIPPED; false AUTO_CLEARs {sc['false_auto_clear']['count']}; material-exception "
             f"recall {_nd(sc['material']['recall'])} (missed ${sc['material']['missed_dollars']}); exception "
             f"precision {_nd(sc['exceptions']['overall']['precision'])}, recall "

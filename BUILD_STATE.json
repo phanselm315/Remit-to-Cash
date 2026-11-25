@@ -509,7 +509,7 @@
       "https://code.claude.com/docs/en/sub-agents"
     ],
     "hooks_used": "PreToolUse command hook in .claude/settings.json, matcher 'Edit|Write|MultiEdit|NotebookEdit|Read|Grep|Glob|Bash', command uses $CLAUDE_PROJECT_DIR; blocks with exit code 2 and a stderr reason.",
-    "subagents_used": "None yet. The Phase 7 verifier will be a .claude/agents/<name>.md subagent (frontmatter: name, description, tools, model).",
+    "subagents_used": "Phase 7 verifier: one ad-hoc general-purpose subagent given only the spec, a clean clone and the saved holdout outputs (docs/PHASE7_HOLDOUT.md). No .claude/agents/ definition was created.",
     "not_documented": "Per-tool tool_input field names are not listed in the hooks reference; guard.py reads file_path, notebook_path, path, pattern, command and is covered by tests/test_hooks.py."
   },
   "artifacts": {

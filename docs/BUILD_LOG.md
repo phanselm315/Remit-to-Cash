@@ -3,7 +3,8 @@
 These are the pull-request descriptions from the build, one per phase, as written when each was merged. They
 moved here when the repository was recreated without its pull-request history (D-028). I removed attribution
 lines and session links and updated commit IDs to the rewritten history. Nothing else changed, including the
-numbers, which were current when each PR merged; the README's generated tables carry the final results.
+numbers, which were current when each PR merged; the README's generated tables carry the final results. Where a
+later finding corrected a PR's text, a bracketed note says so in place.
 
 ## PR #1: Draft build spec, decisions, and risk register (v0.1)
 Merged 2026-11-25.
@@ -204,7 +205,7 @@ This PR covers Phase 7 (verify). As Peter chose, the single holdout run used rel
 | Fields | 1869/1870 | 2625/2625 |
 | Provenance | 817/817 valid, 0 uncited | 1117/1117 |
 
-**The only failure seen on the holdout was conservative.** In hold-013, a degraded PDF, the allowed amount on one line ($37.53) was read as absent. That raised a spurious EX12 and sent the claim to REVIEW instead of AUTO_CLEAR. Nothing was filled in and nothing was falsely cleared. The likely cause is the prompt rule tuned on dev (D-025), but this is unconfirmed: confirming it would mean reading the holdout raw response, which wasn't done. Fixing it would need a new release candidate and a second holdout run, which needs approval. It is disclosed instead.
+**The only failure seen on the holdout was conservative.** In hold-013, a degraded PDF, the allowed amount on one line ($37.53) was read as absent. That raised a spurious EX12 and sent the claim to REVIEW instead of AUTO_CLEAR. Nothing was filled in and nothing was falsely cleared. The likely cause is the prompt rule tuned on dev (D-025), but this is unconfirmed: confirming it would mean reading the holdout raw response, which wasn't done. *[Later correction: the raw response showed the cause was a watermark letter inside the printed amount (`3Y7.53` for 37.53), not the prompt rule. See `docs/PHASE7_HOLDOUT.md`.]* Fixing it would need a new release candidate and a second holdout run, which needs approval. It is disclosed instead.
 
 **Cost:** $0.0974. **Total logged spend:** $0.6096 of the $20 cap.
 
@@ -256,7 +257,7 @@ The report states that pattern scans are imperfect.
   - narratives are graded only by the number check
   - the history of the verifier caveat
   - dev doesn't discriminate between versions
-- The firm is referred to only generically (D-018).
+- [Line removed in the pre-release privacy pass, D-028.]
 - CASE_STUDY.md is one page of product decisions with no measured numbers.
 
 #### Verifier follow-ups (each with tests)

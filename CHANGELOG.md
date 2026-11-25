@@ -33,10 +33,19 @@
   accuracy 2625/2625 (pdf 1502/1502), provenance 1117/1117, cost $0.0434. Phase 3 exit added to
   `tools/check_all.py` (`--run-complete` checks a full dev run on committed code and that `scorecard.md` is rendered
   from `scorecard.json`).
+- Docs review corrections (D-029). The README, case study and the harness's "not tested" text claimed a simulated
+  reviewer and a unit-tested CFO report; neither exists. Queue file, CFO report, reviewer and EX11 are now listed as
+  not built, and the Sonnet comparison and judge as not run. Recorded scorecards from earlier runs keep their original
+  wording. Coverage, EX code and holdout-guard wording corrected; risk register dispositions updated; F3 added to the
+  failure taxonomy; the README says what the author decided versus what Claude Code wrote.
+- Correction to the holdout miss (hold-013). Earlier entries, the README and `docs/PHASE7_HOLDOUT.md` named the dev-tuned
+  blank-column prompt rule (D-025) as the likely cause. Reading the saved raw response showed the real cause: a
+  watermark letter inside the printed allowed amount in the PDF text layer (`3Y7.53` for 37.53). The model left the
+  value blank as specified and the claim went to REVIEW. No recorded result changed.
 - `docs/BUILD_LOG.md`: the seven phase pull-request descriptions, kept when the repository was recreated without
   its PR history. Attribution lines and session links removed; commit IDs updated to the rewritten history.
 - Pre-release privacy pass (D-028): README and case study rewritten in Peter's voice, and the README's reference to
-  the current consulting firm removed. The private deny-list moved outside the repository (`R2C_PRIVATE_DENYLIST`);
+  the author's employer removed. The private deny-list moved outside the repository (`R2C_PRIVATE_DENYLIST`);
   without it, the privacy scan reports SKIPPED and the release gate blocks. History rewritten with git filter-repo:
   commit emails changed to the GitHub noreply address, and the deny-list file removed from every commit. Recorded
   commit SHAs in tracked files were remapped to the rewritten commits. The repository stays private.

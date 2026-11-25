@@ -8,6 +8,10 @@ The results below are scores on a frozen synthetic benchmark, and the commands a
 nothing about cash recovered, days in A/R, production use or regulatory status ([`BUILD_SPEC.md`](./BUILD_SPEC.md)
 section 1).
 
+I ran the build as a gated Claude Code orchestration. I set the problem and what the model may and may not do, chose
+the gates, and made every call the gates escalated to me. Claude Code wrote the code, the tests and most of the
+documents. [`DECISIONS.md`](./DECISIONS.md) records each decision and who made it.
+
 - **Build time**: I started after work on 2026-11-24, set the build up to run with minimal approvals, and had it done and documented by 2:30 pm the next day.
 <!-- r2c:begin build -->
 - **Model spend for the whole build**: $0.77 over 250 calls (extraction $0.26, narratives $0.51) against a $20 cap.
@@ -32,7 +36,8 @@ proposes one of three outcomes:
 - REVIEW: a person looks first.
 - BLOCK: do not post.
 
-The second output is the CFO's exception queue, ranked by dollars and age.
+Every exception carries its dollars at risk and age, and a unit-tested ranking orders them BLOCK first, then
+dollars, then age. The queue file and the monthly CFO report in the spec were not built.
 
 ## How it works
 | Step | Who does it | Control |
@@ -41,7 +46,7 @@ The second output is the CFO's exception queue, ranked by dollars and age.
 | Read paper remittance PDFs | `claude-haiku-5-5`, structured output | Each value cites a line and a quote on the page. Code turns the quote into character offsets and checks the value sits inside the span. A missing value stays empty. A failed cite blocks the item |
 | Match remits to claims | Deterministic rules | Control number first, then exact patient, date and charge. A fallback match always goes to REVIEW |
 | Match remits to bank deposits | Deterministic rules, kept apart from the claim match | EFT by trace number inside a business-day window. Checks match one-to-one, split or lockbox only when the amounts add up exactly one way. An 835 payment never counts as proof of a deposit |
-| Exceptions and dispositions | Rule table, EX01 to EX12 | Rules set every disposition. A rule miss defaults to REVIEW |
+| Exceptions and dispositions | Rule table, EX01 to EX12 (EX02 deferred, EX11 not built) | Rules set every disposition. A rule miss defaults to REVIEW |
 | Review narratives | `claude-sonnet-5-5` | Written from the exception's facts only. A narrative with any number missing from the facts is dropped, and the item stays in the queue |
 
 The system never posts cash, writes off a balance, adds a modifier, rebills or contacts a payer.
@@ -59,7 +64,8 @@ The system never posts cash, writes off a balance, adds a modifier, rebills or c
 ## How I tested it
 - Golden set v1 has 48 cases: half 835s, half paper PDFs. 30 are dev and 18 are holdout, and the holdout uses its
   own seed. Expected outputs come from the synthetic world through separate code that cannot import the pipeline, and
-  a test enforces that. Every PT edge case and every exception type appears in both splits.
+  a test enforces that. Every PT edge case and every implemented exception type appears in both splits. Reversals,
+  in-transit remits and KX precedence are dev only.
 - Six gates:
   - G1: every case produced valid output.
   - G2: no false AUTO_CLEAR.
@@ -76,8 +82,8 @@ The system never posts cash, writes off a balance, adds a modifier, rebills or c
 `tools/release.py` fails if they drift.
 
 <!-- r2c:begin headline -->
-- **Holdout, single run** (`holdout-rc1`, 18 cases): gates 6 PASS / 0 FAIL / 0 SKIPPED; false AUTO_CLEARs 0; material-exception recall 2/2 (missed $0.00); exception precision 22/23, recall 22/22; paper-remit field accuracy 1104/1105; cited values valid 817/817; narratives kept 18/18.
-- **Dev, release run** (`release/dev`, 30 cases): gates 6 PASS / 0 FAIL / 0 SKIPPED; false AUTO_CLEARs 0; material-exception recall 3/3 (missed $0.00); exception precision 35/35, recall 35/35; paper-remit field accuracy 1502/1502; cited values valid 1117/1117; narratives kept 30/30.
+- **Holdout, single run** (`holdout-rc1`, 18 cases): items routed to a person 27/76 (golden 26/76); gates 6 PASS / 0 FAIL / 0 SKIPPED; false AUTO_CLEARs 0; material-exception recall 2/2 (missed $0.00); exception precision 22/23, recall 22/22; paper-remit field accuracy 1104/1105; cited values valid 817/817; narratives kept 18/18.
+- **Dev, release run** (`release/dev`, 30 cases): items routed to a person 38/111 (golden 38/111); gates 6 PASS / 0 FAIL / 0 SKIPPED; false AUTO_CLEARs 0; material-exception recall 3/3 (missed $0.00); exception precision 35/35, recall 35/35; paper-remit field accuracy 1502/1502; cited values valid 1117/1117; narratives kept 30/30.
 <!-- r2c:end headline -->
 
 ### Version over version
@@ -123,21 +129,28 @@ Dev and holdout rows come from separate runs on separate splits. I never average
   test fails on the commit before the fix.
 - **A modifier carried onto the wrong row, caught.** It showed up in one diagnostic call and in no scored run. The
   cite check blocked it. I left it alone.
-- **One holdout miss, open.** On a degraded-layout holdout case the extractor reported a printed allowed amount as
-  missing. The claim went to REVIEW where the answer was AUTO_CLEAR. Nothing was filled and nothing was wrongly
-  cleared. My best guess is one prompt rule I wrote after reading a dev PDF, on how to handle a blank column (D-025).
-  A fix means a new release candidate and a second holdout run, and that needs approval.
+- **One holdout miss, open.** On a degraded holdout PDF, a vertical "COPY" watermark put a letter inside a printed
+  amount in the text layer: an allowed amount of 37.53 reached the model as `3Y7.53`. The model left it blank rather
+  than guess, the missing-field rule raised EX12, and the claim went to REVIEW where the answer was AUTO_CLEAR. Nothing
+  was filled and nothing was wrongly cleared. A guessed 37.53 would have failed the cite check anyway, because the
+  text layer does not contain it. Dev never showed this: its watermark letters only landed on otherwise empty lines.
+  I first guessed the blank-column prompt rule (D-025); the saved raw response ruled that out. A fix means cleaning
+  watermark characters out of numbers before the cite check, plus a new release candidate and a second holdout run,
+  and that needs approval.
 - Dev never separated one version from another: field accuracy on dev was perfect in every run. The holdout is the
-  real measure. Full failure write-up: [`docs/FAILURE_TAXONOMY.md`](./docs/FAILURE_TAXONOMY.md).
+  real measure. Failure write-ups: [`docs/FAILURE_TAXONOMY.md`](./docs/FAILURE_TAXONOMY.md) and
+  [`docs/PHASE7_HOLDOUT.md`](./docs/PHASE7_HOLDOUT.md).
 
 ## Controls
 - A phase counts as done only when `tools/check_all.py` records its exit commands in `BUILD_STATE.json`.
 - Hooks block edits to the spec, the ground truth and the holdout unless an approval is recorded.
-- The holdout CLI allows one pipeline run per release candidate. A regrade of saved outputs needs a recorded run and
+- The holdout CLI allows one pipeline run; any further run needs a recorded approval. A regrade of saved outputs needs a recorded run and
   a recorded approval, and never counts as a run (D-027).
 - Every model call is priced into a ledger. A call whose worst case would cross the cap is refused before it goes
   out.
 - Raw model responses are kept per run for diagnosis.
+- Phase 7 has no `check_all.py` exit. Its evidence is the recorded holdout run in `BUILD_STATE.json`
+  (`holdout_runs`) and the verifier write-up; Phase 8 is recorded through `tools/release.py`.
 
 ## Limits
 - Synthetic data throughout. The 835s are simplified and generated, with no real X12 compliance or clearinghouse
@@ -146,9 +159,12 @@ Dev and holdout rows come from separate runs on separate splits. I never average
   scan with no text layer is refused, because there is no OCR.
 - Narratives are checked for unsupported numbers and nothing else. Nobody scored whether each one names the right
   cause and next step, because the judge was cut.
-- I did not build underpayment against contracted rates (EX11). Human review is simulated.
+- Not built: underpayment against contracted rates (EX11), the queue file, the monthly CFO report, and human
+  review (no reviewer, resolution log or reason codes). Earlier scorecards say review was simulated and the CFO
+  report unit-tested; both statements were wrong, and the harness text is corrected.
+- Not run: the planned Sonnet extraction comparison (D-007) and the LLM judge, both cut (D-029).
 - One holdout run on a small split. I measured run-to-run variance on dev only.
-- Before the independent verifier ran, I reproduced the holdout scorecard myself in a clean clone. Both are on
+- Before the independent verifier ran, the build agent reproduced the holdout scorecard in a clean clone. Both are on
   record.
 
 ## What I took from it
@@ -169,7 +185,8 @@ python tools/release.py
 ```
 None of these needs an API key. A fresh pipeline run (`r2c eval --split dev --run-id <id>`) needs
 `ANTHROPIC_API_KEY` and costs cents. The private deny-list check in the privacy scan reads its hashes from the file
-named in `R2C_PRIVATE_DENYLIST`; without it that check reports SKIPPED, and the release gate does not pass. Spec:
+named in `R2C_PRIVATE_DENYLIST`, which is kept out of the repo. Without it, `tools/release.py` reports that one
+check as SKIPPED and blocks; every other check reproduces. Spec:
 [`BUILD_SPEC.md`](./BUILD_SPEC.md). Decisions: [`DECISIONS.md`](./DECISIONS.md). Case study:
 [`CASE_STUDY.md`](./CASE_STUDY.md). Build log, one section per phase:
 [`docs/BUILD_LOG.md`](./docs/BUILD_LOG.md).
