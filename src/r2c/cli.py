@@ -25,11 +25,26 @@ def _holdout_allowed(confirm: bool) -> tuple[bool, str]:
     return True, ""
 
 
+def _holdout_regrade_allowed() -> tuple[bool, str]:
+    """A predictions-only regrade of the holdout (D-027): no pipeline, no model, never counted as a holdout run.
+    Allowed only after a recorded holdout run (so it cannot be used to look at the holdout early) and with the
+    recorded approval."""
+    state = json.loads(STATE.read_text()) if STATE.exists() else {}
+    if state.get("phases", {}).get("6", {}).get("status") != "passed":
+        return False, "holdout regrade requires Phase 6 passed in BUILD_STATE.json"
+    if not state.get("holdout_runs"):
+        return False, "holdout regrade requires a recorded holdout run to regrade"
+    if not [a for a in state.get("approvals", []) if a.get("item") == "holdout_regrade"]:
+        return False, "holdout regrade requires the recorded holdout_regrade approval (D-027)"
+    return True, ""
+
+
 def cmd_eval(a: argparse.Namespace) -> int:
     from r2c.evaluation import evaluate
 
+    regrade = a.split == "holdout" and bool(a.predictions)
     if a.split == "holdout":
-        ok, why = _holdout_allowed(a.confirm_holdout)
+        ok, why = _holdout_regrade_allowed() if regrade else _holdout_allowed(a.confirm_holdout)
         if not ok:
             print(f"refused: {why}", file=sys.stderr)
             return 2
@@ -41,11 +56,12 @@ def cmd_eval(a: argparse.Namespace) -> int:
     )
     gs = sc["gate_summary"]
     print(
-        f"run {a.run_id}: {sc['n_cases']} cases; gates PASS {gs['PASS']} FAIL {gs['FAIL']} "
+        f"{'regrade' if sc.get('mode') == 'regrade' else 'run'} {a.run_id}: {sc['n_cases']} cases; "
+        f"gates PASS {gs['PASS']} FAIL {gs['FAIL']} "
         f"SKIPPED {gs['SKIPPED']}; false AUTO_CLEAR {sc['false_auto_clear']['count']}; "
         f"wrote runs/{a.run_id}/"
     )
-    if a.split == "holdout":
+    if a.split == "holdout" and not regrade:  # a regrade is never a holdout run
         state = json.loads(STATE.read_text())
         state.setdefault("holdout_runs", []).append(a.run_id)
         STATE.write_text(json.dumps(state, indent=2) + "\n")
