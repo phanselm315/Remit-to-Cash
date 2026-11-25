@@ -1,6 +1,6 @@
 # Remit-to-Cash: Build Specification
 
-**Status:** DRAFT for review. Becomes LOCKED when Peter approves the PR that adds it; after that, changes follow the approval policy in §11.
+**Status:** LOCKED (approved by Peter, 2026-11-24). Changes follow the approval policy in §11. This is the spec the build ran against; what was built, cut or changed is recorded in [`DECISIONS.md`](./DECISIONS.md) and the README's Limits section.
 **Spec version:** 0.1.0 (draft) · **Date:** 2026-11-25
 **Companion files:** [`DECISIONS.md`](./DECISIONS.md) (what was decided and why), [`RISK_REGISTER.md`](./RISK_REGISTER.md) (what could break the build or its claims).
 
@@ -12,7 +12,7 @@ All data in this project is synthetic. There is no PHI, no real payer, provider,
 
 **What it is.** A governed remittance-to-cash reconciliation and exception workflow for a fictional PE-backed physical therapy (PT) rollup, with a versioned golden set, a deterministic evaluation harness, and a gated, Claude Code orchestrated build.
 
-**Why it exists.** It is portfolio evidence for a Forward Deployed PM role in financial services: scoping a consequential workflow, deciding where the model acts and where a person decides, defining correctness before building, measuring the system honestly, and running the build through gates. It supplements Peter's current Office of the CFO work at a PE-focused consulting firm, where an AI skill suite he helped design is mostly in production with some skills still in process. It does not substitute for that work or describe it.
+**Why it exists.** It is portfolio evidence for a Forward Deployed PM role in financial services: scoping a consequential workflow, deciding where the model acts and where a person decides, defining correctness before building, measuring the system honestly, and running the build through gates.
 
 **The claim, once built, may only say:** on a frozen synthetic benchmark of N cases, the workflow produced these measured scores, these failures, and these gate results; here is how to reproduce them. It may not claim cash recovered, days-in-A/R reduced, production use, user adoption, or regulatory status.
 

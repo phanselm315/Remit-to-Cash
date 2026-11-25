@@ -2,9 +2,11 @@
   "spec": {
     "path": "BUILD_SPEC.md",
     "version": "0.1.0",
-    "sha256_locked": "4c9bbff9692985d3cdafb6415985b4e17c95069c6474d99d79f4069f77834c3b",
+    "sha256_locked": "cb6fab76be02b448a0d7f0ce9e143d9f055fa22ff4d8bb80c6cce591955e5e93",
     "locked_at_commit": "518949041dc9afdaf5df3bddaa4dff1b7aa0ffdc",
-    "locked_by": "PR #1 merged by Peter, 2026-11-24"
+    "locked_by": "PR #1 merged by Peter, 2026-11-24",
+    "previous_sha256": "4c9bbff9692985d3cdafb6415985b4e17c95069c6474d99d79f4069f77834c3b",
+    "relocked": "2026-11-25, D-031: status line and employer sentence only, under the recorded spec_edit approval"
   },
   "phases": {
     "0": {
@@ -477,8 +479,20 @@
       "date": "2026-11-25",
       "decision": "Allow regrades of saved results",
       "scope": "Predictions-only regrades of a recorded holdout run (r2c eval --split holdout --predictions DIR) are allowed after the run is recorded. A regrade runs no pipeline, calls no model, is labeled mode=regrade in its scorecard and manifest, and is never appended to holdout_runs. Pipeline holdout runs keep every guard (--confirm-holdout, Phase 6 passed, a second run needs approval).",
-      "source": "Peter's choice 'Allow regrades of saved results' on the project card 'How should the independent holdout verification work?', and his message of 2026-11-25T12:17:32Z: 'I approved recording hold out re-grade in building state approvals' (relayed by the project assistant); confirmed directly to the build session in his message 'I approve' at 2026-11-25T13:33:35Z",
+      "source": "Peter's choice 'Allow regrades of saved results' and his message 'I approve' to the build session, 2026-11-25T13:33:35Z",
       "decision_record": "D-027"
+    },
+    {
+      "item": "spec_edit",
+      "status": "approved",
+      "paths": [
+        "BUILD_SPEC.md"
+      ],
+      "by": "Peter",
+      "date": "2026-11-25",
+      "scope": "Post-release housekeeping only: the status line (draft -> locked, with a pointer to what was not built) and removal of the sentence about the author's current employer. No rule, tolerance, taxonomy, disposition, schema or scope change. The spec hash is re-locked after the edit.",
+      "source": "Peter's message to the build session, 2026-11-25T21:40:06Z: '1, yes. 2, yes. 3, trim. 4, yes. 5, yes.', where item 2 was the spec edit (status line and employer sentence)",
+      "decision_record": "D-031"
     }
   ],
   "holdout_runs": [

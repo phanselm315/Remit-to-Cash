@@ -33,13 +33,14 @@
   accuracy 2625/2625 (pdf 1502/1502), provenance 1117/1117, cost $0.0434. Phase 3 exit added to
   `tools/check_all.py` (`--run-complete` checks a full dev run on committed code and that `scorecard.md` is rendered
   from `scorecard.json`).
+- Pre-release trim (D-031): process scaffolding removed from DECISIONS and the risk register; the spec's status line
+  updated and its employer sentence removed under a recorded approval, then the spec hash re-locked.
 - Finishing pass (D-030). `r2c report --queue` builds `queue.csv` and `cfo_report.md` from a run's saved outputs; generated
   for the dev release run and the holdout run and checked by the release gate. Sonnet 5.5 extraction compared on dev
   (`runs/release/compare-sonnet-dev`): same scores, much higher cost, not adopted. README: Peter's account of why he
   built it and which calls were his, a "Read this before the numbers" section, a sample of what a reviewer sees, a
   "What changes with a client" section and the release-candidate-2 proposal. Case study updated to match. D-018's
-  employer quote redacted. The spec's DRAFT status line and employer sentence are unchanged: the spec is hash-locked,
-  and editing it needs an approval record Peter adds himself.
+  employer quote redacted. The spec edit followed in D-031.
 - Docs review corrections (D-029). The README, case study and the harness's "not tested" text claimed a simulated
   reviewer and a unit-tested CFO report; neither exists. Queue file, CFO report, reviewer and EX11 are now listed as
   not built, and the Sonnet comparison and judge as not run. Recorded scorecards from earlier runs keep their original
