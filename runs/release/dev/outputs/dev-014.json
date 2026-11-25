@@ -1,0 +1,101 @@
+{
+  "bundle_id": "dev-014",
+  "as_of": "2026-11-20",
+  "extraction": [
+    {
+      "doc_id": "dev-014-r1",
+      "format": "835",
+      "payer_name": "Great Plains Care Alliance (fictional)",
+      "payee_npi": "1094929139",
+      "payment_method": "EFT",
+      "payment_amount": "54.07",
+      "trace_number": "573644447333",
+      "payment_date": "2026-11-17",
+      "claims": [
+        {
+          "payer_claim_ref": "PCR00100663",
+          "patient_ctrl_no": "CLM-100030",
+          "patient_acct": "PATIENT-0031",
+          "status": "paid",
+          "charge": "248.00",
+          "paid": "54.07",
+          "patient_resp": "120.00",
+          "dos_from": "2026-10-29",
+          "claim_adjustments": [],
+          "lines": [
+            {
+              "seq": 1,
+              "cpt": "97530",
+              "modifiers": [
+                "GP"
+              ],
+              "units": 2,
+              "charge": "104.00",
+              "allowed": "73.00",
+              "paid": "0.00",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "45",
+                  "amount": "31.00"
+                },
+                {
+                  "group": "PR",
+                  "carc": "1",
+                  "amount": "73.00"
+                }
+              ]
+            },
+            {
+              "seq": 2,
+              "cpt": "97112",
+              "modifiers": [
+                "GP"
+              ],
+              "units": 3,
+              "charge": "144.00",
+              "allowed": "101.07",
+              "paid": "54.07",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "45",
+                  "amount": "42.93"
+                },
+                {
+                  "group": "PR",
+                  "carc": "1",
+                  "amount": "47.00"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "provider_adjustments": []
+    }
+  ],
+  "provenance": {},
+  "claim_links": [
+    {
+      "remit_id": "dev-014-r1",
+      "payer_claim_ref": "PCR00100663",
+      "claim_id": "CLM-100030",
+      "rule": "6.2.1"
+    }
+  ],
+  "offset_links": [],
+  "deposit_links": [],
+  "in_transit": [
+    "dev-014-r1"
+  ],
+  "exceptions": [],
+  "dispositions": {
+    "claim_payments": {
+      "dev-014-r1|PCR00100663": "REVIEW"
+    },
+    "deposits": {}
+  },
+  "usage": [],
+  "latency_s": 0.003879799973219633
+}

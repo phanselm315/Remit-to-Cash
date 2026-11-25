@@ -1,0 +1,26 @@
+{
+  "run_id": "holdout-rc1",
+  "created_utc": "2026-11-25T06:15:35+00:00",
+  "code": {
+    "commit": "c86b2c2cf0ca5da4433163074e25ab85f9887d3a",
+    "dirty": false
+  },
+  "dataset": {
+    "golden": "golden\\v1",
+    "split": "holdout",
+    "aggregate_sha256": "61e7a0e6a822fdad71bd8a573f60bb4b09a74a40cfc2ec71e9b8890ede1e8896"
+  },
+  "schema_version": "v1",
+  "models": {
+    "extraction": "claude-haiku-5-5",
+    "narratives": "claude-sonnet-5-5",
+    "judge": "claude-opus-5-5"
+  },
+  "prompt_hashes": {
+    "narrative_schema_v1.json": "2d51d0fdc99e403c30975e64bb1aa9e79ee75d0cf0191edabde651f8c97bfa39",
+    "narrative_v1.md": "a70629af9f76c054d3050cd4592b4273bcfe0546af35b9982a81bdafcc7a27d3",
+    "paper_extract_schema_v1.json": "caf3cd6fb822fc576b65d5860d7f1838a5841f7ef1b16ce265f519e29a2ccdff",
+    "paper_extract_v1.md": "0e42d14983bb1c0af0d95611dbee4bb4f632578eb8194716ae003fe8bfaf2e11"
+  },
+  "pipeline": "r2c.pipeline.run_bundle"
+}

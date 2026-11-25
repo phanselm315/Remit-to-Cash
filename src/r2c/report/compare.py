@@ -48,7 +48,7 @@ def versions_table(rows: list[dict]) -> str:
         "Exception P",
         "Exception R",
         "Field accuracy",
-        "Cost / doc",
+        "Model cost / doc (incl. narratives)",
         "Latency / case",
     ]
     out = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
@@ -137,7 +137,8 @@ def blocks(versions: Path = VERSIONS, spend_path: Path = SPEND) -> dict[str, str
     return {"headline": headline(rows, spend), "versions": versions_table(rows), "tags": tags_table(rows)}
 
 
-_BLOCK = re.compile(r"<!-- r2c:begin (\w+) -->\n(.*?)\n<!-- r2c:end \1 -->", re.S)
+# The body may be empty (a block not yet filled): "begin -->\n<!-- r2c:end".
+_BLOCK = re.compile(r"<!-- r2c:begin (\w+) -->\n(.*?)\n?<!-- r2c:end \1 -->", re.S)
 
 
 def read_blocks(text: str) -> dict[str, str]:

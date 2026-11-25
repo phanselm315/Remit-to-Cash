@@ -1,0 +1,397 @@
+{
+  "total_usd": 0.1524077,
+  "rows": [
+    {
+      "case_id": "dev-016",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 3721,
+      "output_tokens": 1776,
+      "cost_usd": 0.0012601
+    },
+    {
+      "case_id": "dev-017",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4036,
+      "output_tokens": 3322,
+      "cost_usd": 0.0020645999999999998
+    },
+    {
+      "case_id": "dev-018",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4038,
+      "output_tokens": 3149,
+      "cost_usd": 0.0019783
+    },
+    {
+      "case_id": "dev-019",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4494,
+      "output_tokens": 5046,
+      "cost_usd": 0.0029724
+    },
+    {
+      "case_id": "dev-020",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4325,
+      "output_tokens": 4168,
+      "cost_usd": 0.0025165
+    },
+    {
+      "case_id": "dev-021",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 3716,
+      "output_tokens": 1701,
+      "cost_usd": 0.0012220999999999998
+    },
+    {
+      "case_id": "dev-021",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 3762,
+      "output_tokens": 2231,
+      "cost_usd": 0.0014917
+    },
+    {
+      "case_id": "dev-021",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 3760,
+      "output_tokens": 1886,
+      "cost_usd": 0.001319
+    },
+    {
+      "case_id": "dev-022",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 3760,
+      "output_tokens": 1999,
+      "cost_usd": 0.0013755
+    },
+    {
+      "case_id": "dev-022",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 3722,
+      "output_tokens": 1845,
+      "cost_usd": 0.0012947
+    },
+    {
+      "case_id": "dev-022",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 3722,
+      "output_tokens": 1723,
+      "cost_usd": 0.0012337000000000001
+    },
+    {
+      "case_id": "dev-023",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4041,
+      "output_tokens": 2985,
+      "cost_usd": 0.0018965999999999998
+    },
+    {
+      "case_id": "dev-024",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4062,
+      "output_tokens": 3580,
+      "cost_usd": 0.0021961999999999997
+    },
+    {
+      "case_id": "dev-025",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4024,
+      "output_tokens": 3795,
+      "cost_usd": 0.0022999
+    },
+    {
+      "case_id": "dev-026",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4030,
+      "output_tokens": 3219,
+      "cost_usd": 0.0020125
+    },
+    {
+      "case_id": "dev-027",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 7242,
+      "output_tokens": 15715,
+      "cost_usd": 0.008581700000000001
+    },
+    {
+      "case_id": "dev-028",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4117,
+      "output_tokens": 3772,
+      "cost_usd": 0.0022976999999999997
+    },
+    {
+      "case_id": "dev-029",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4430,
+      "output_tokens": 5003,
+      "cost_usd": 0.0029445
+    },
+    {
+      "case_id": "dev-030",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4075,
+      "output_tokens": 3505,
+      "cost_usd": 0.00216
+    },
+    {
+      "case_id": "dev-004",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 892,
+      "output_tokens": 178,
+      "cost_usd": 0.003564
+    },
+    {
+      "case_id": "dev-004",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 892,
+      "output_tokens": 202,
+      "cost_usd": 0.003804
+    },
+    {
+      "case_id": "dev-004",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 892,
+      "output_tokens": 171,
+      "cost_usd": 0.003494
+    },
+    {
+      "case_id": "dev-004",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 892,
+      "output_tokens": 179,
+      "cost_usd": 0.003574
+    },
+    {
+      "case_id": "dev-006",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 908,
+      "output_tokens": 208,
+      "cost_usd": 0.003896
+    },
+    {
+      "case_id": "dev-008",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 919,
+      "output_tokens": 223,
+      "cost_usd": 0.004068
+    },
+    {
+      "case_id": "dev-009",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 912,
+      "output_tokens": 201,
+      "cost_usd": 0.003834
+    },
+    {
+      "case_id": "dev-009",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 912,
+      "output_tokens": 217,
+      "cost_usd": 0.003994
+    },
+    {
+      "case_id": "dev-009",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 912,
+      "output_tokens": 207,
+      "cost_usd": 0.003894
+    },
+    {
+      "case_id": "dev-010",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 893,
+      "output_tokens": 187,
+      "cost_usd": 0.003656
+    },
+    {
+      "case_id": "dev-010",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 912,
+      "output_tokens": 219,
+      "cost_usd": 0.004014
+    },
+    {
+      "case_id": "dev-013",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 887,
+      "output_tokens": 185,
+      "cost_usd": 0.003624
+    },
+    {
+      "case_id": "dev-013",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 778,
+      "output_tokens": 124,
+      "cost_usd": 0.002796
+    },
+    {
+      "case_id": "dev-015",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 924,
+      "output_tokens": 205,
+      "cost_usd": 0.003898
+    },
+    {
+      "case_id": "dev-015",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 916,
+      "output_tokens": 193,
+      "cost_usd": 0.003762
+    },
+    {
+      "case_id": "dev-018",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 896,
+      "output_tokens": 191,
+      "cost_usd": 0.003702
+    },
+    {
+      "case_id": "dev-018",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 896,
+      "output_tokens": 180,
+      "cost_usd": 0.003592
+    },
+    {
+      "case_id": "dev-022",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 891,
+      "output_tokens": 184,
+      "cost_usd": 0.003622
+    },
+    {
+      "case_id": "dev-022",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 891,
+      "output_tokens": 179,
+      "cost_usd": 0.003572
+    },
+    {
+      "case_id": "dev-022",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 891,
+      "output_tokens": 167,
+      "cost_usd": 0.003452
+    },
+    {
+      "case_id": "dev-022",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 778,
+      "output_tokens": 133,
+      "cost_usd": 0.002886
+    },
+    {
+      "case_id": "dev-024",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 892,
+      "output_tokens": 184,
+      "cost_usd": 0.003624
+    },
+    {
+      "case_id": "dev-025",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 889,
+      "output_tokens": 196,
+      "cost_usd": 0.003738
+    },
+    {
+      "case_id": "dev-025",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 881,
+      "output_tokens": 179,
+      "cost_usd": 0.003552
+    },
+    {
+      "case_id": "dev-028",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 912,
+      "output_tokens": 194,
+      "cost_usd": 0.003764
+    },
+    {
+      "case_id": "dev-028",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 912,
+      "output_tokens": 203,
+      "cost_usd": 0.003854
+    },
+    {
+      "case_id": "dev-028",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 912,
+      "output_tokens": 204,
+      "cost_usd": 0.003864
+    },
+    {
+      "case_id": "dev-029",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 919,
+      "output_tokens": 197,
+      "cost_usd": 0.003808
+    },
+    {
+      "case_id": "dev-030",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 891,
+      "output_tokens": 179,
+      "cost_usd": 0.003572
+    },
+    {
+      "case_id": "dev-030",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 778,
+      "output_tokens": 126,
+      "cost_usd": 0.002816
+    }
+  ]
+}

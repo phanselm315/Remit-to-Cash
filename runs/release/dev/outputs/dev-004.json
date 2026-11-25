@@ -1,0 +1,244 @@
+{
+  "bundle_id": "dev-004",
+  "as_of": "2026-11-20",
+  "extraction": [
+    {
+      "doc_id": "dev-004-r1",
+      "format": "835",
+      "payer_name": "Great Plains Care Alliance (fictional)",
+      "payee_npi": "1653554951",
+      "payment_method": "EFT",
+      "payment_amount": "250.09",
+      "trace_number": "848830006127",
+      "payment_date": "2026-10-26",
+      "claims": [
+        {
+          "payer_claim_ref": "PCR00100155",
+          "patient_ctrl_no": "CLM-100008",
+          "patient_acct": "PATIENT-0009",
+          "status": "paid",
+          "charge": "345.00",
+          "paid": "250.09",
+          "patient_resp": "0.00",
+          "dos_from": "2026-09-29",
+          "claim_adjustments": [],
+          "lines": [
+            {
+              "seq": 1,
+              "cpt": "97530",
+              "modifiers": [
+                "GP"
+              ],
+              "units": 3,
+              "charge": "156.00",
+              "allowed": "113.08",
+              "paid": "113.08",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "45",
+                  "amount": "42.92"
+                }
+              ]
+            },
+            {
+              "seq": 2,
+              "cpt": "97112",
+              "modifiers": [
+                "GP"
+              ],
+              "units": 3,
+              "charge": "144.00",
+              "allowed": "104.39",
+              "paid": "104.39",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "45",
+                  "amount": "39.61"
+                }
+              ]
+            },
+            {
+              "seq": 3,
+              "cpt": "97110",
+              "modifiers": [
+                "GP"
+              ],
+              "units": 1,
+              "charge": "45.00",
+              "allowed": "32.62",
+              "paid": "32.62",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "45",
+                  "amount": "12.38"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "payer_claim_ref": "PCR00100172",
+          "patient_ctrl_no": "CLM-100009",
+          "patient_acct": "PATIENT-0010",
+          "status": "denied",
+          "charge": "409.00",
+          "paid": "0.00",
+          "patient_resp": "0.00",
+          "dos_from": "2026-10-01",
+          "claim_adjustments": [],
+          "lines": [
+            {
+              "seq": 1,
+              "cpt": "97110",
+              "modifiers": [
+                "GP"
+              ],
+              "units": 3,
+              "charge": "135.00",
+              "allowed": "0.00",
+              "paid": "0.00",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "50",
+                  "amount": "135.00"
+                }
+              ]
+            },
+            {
+              "seq": 2,
+              "cpt": "97530",
+              "modifiers": [
+                "GP"
+              ],
+              "units": 1,
+              "charge": "52.00",
+              "allowed": "0.00",
+              "paid": "0.00",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "50",
+                  "amount": "52.00"
+                }
+              ]
+            },
+            {
+              "seq": 3,
+              "cpt": "97112",
+              "modifiers": [
+                "GP"
+              ],
+              "units": 2,
+              "charge": "96.00",
+              "allowed": "0.00",
+              "paid": "0.00",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "50",
+                  "amount": "96.00"
+                }
+              ]
+            },
+            {
+              "seq": 4,
+              "cpt": "97140",
+              "modifiers": [
+                "GP"
+              ],
+              "units": 3,
+              "charge": "126.00",
+              "allowed": "0.00",
+              "paid": "0.00",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "50",
+                  "amount": "126.00"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "provider_adjustments": []
+    }
+  ],
+  "provenance": {},
+  "claim_links": [
+    {
+      "remit_id": "dev-004-r1",
+      "payer_claim_ref": "PCR00100155",
+      "claim_id": "CLM-100008",
+      "rule": "6.2.1"
+    },
+    {
+      "remit_id": "dev-004-r1",
+      "payer_claim_ref": "PCR00100172",
+      "claim_id": "CLM-100009",
+      "rule": "6.2.1"
+    }
+  ],
+  "offset_links": [],
+  "deposit_links": [
+    {
+      "remit_id": "dev-004-r1",
+      "deposit_id": "DEP-100004",
+      "rule": "6.3.1"
+    }
+  ],
+  "in_transit": [],
+  "exceptions": [
+    {
+      "type": "EX03",
+      "entity": "dev-004-r1|PCR00100172|1",
+      "dollars_at_risk": "135.00",
+      "disposition": "REVIEW",
+      "rule_id": "EX03",
+      "age_days": 25,
+      "detail": "denied, CARC 50"
+    },
+    {
+      "type": "EX03",
+      "entity": "dev-004-r1|PCR00100172|2",
+      "dollars_at_risk": "52.00",
+      "disposition": "REVIEW",
+      "rule_id": "EX03",
+      "age_days": 25,
+      "detail": "denied, CARC 50"
+    },
+    {
+      "type": "EX03",
+      "entity": "dev-004-r1|PCR00100172|3",
+      "dollars_at_risk": "96.00",
+      "disposition": "REVIEW",
+      "rule_id": "EX03",
+      "age_days": 25,
+      "detail": "denied, CARC 50"
+    },
+    {
+      "type": "EX03",
+      "entity": "dev-004-r1|PCR00100172|4",
+      "dollars_at_risk": "126.00",
+      "disposition": "REVIEW",
+      "rule_id": "EX03",
+      "age_days": 25,
+      "detail": "denied, CARC 50"
+    }
+  ],
+  "dispositions": {
+    "claim_payments": {
+      "dev-004-r1|PCR00100155": "AUTO_CLEAR",
+      "dev-004-r1|PCR00100172": "REVIEW"
+    },
+    "deposits": {
+      "DEP-100004": "AUTO_CLEAR"
+    }
+  },
+  "usage": [],
+  "latency_s": 0.003210800001397729
+}

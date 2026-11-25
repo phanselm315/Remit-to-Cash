@@ -1,0 +1,210 @@
+{
+  "bundle_id": "hold-005",
+  "as_of": "2026-11-20",
+  "extraction": [
+    {
+      "doc_id": "hold-005-r1",
+      "format": "835",
+      "payer_name": "Federal Senior Benefit Program (simulated)",
+      "payee_npi": "1447568626",
+      "payment_method": "EFT",
+      "payment_amount": "86.30",
+      "trace_number": "680652231007",
+      "payment_date": "2026-10-26",
+      "claims": [
+        {
+          "payer_claim_ref": "PCR00500309",
+          "patient_ctrl_no": "CLM-500013",
+          "patient_acct": "PATIENT-5014",
+          "status": "paid",
+          "charge": "183.00",
+          "paid": "86.30",
+          "patient_resp": "21.58",
+          "dos_from": "2026-10-09",
+          "claim_adjustments": [],
+          "lines": [
+            {
+              "seq": 1,
+              "cpt": "97161",
+              "modifiers": [
+                "GP"
+              ],
+              "units": 1,
+              "charge": "135.00",
+              "allowed": "79.58",
+              "paid": "63.66",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "45",
+                  "amount": "55.42"
+                },
+                {
+                  "group": "PR",
+                  "carc": "2",
+                  "amount": "15.92"
+                }
+              ]
+            },
+            {
+              "seq": 2,
+              "cpt": "97112",
+              "modifiers": [
+                "GP",
+                "KX"
+              ],
+              "units": 1,
+              "charge": "48.00",
+              "allowed": "28.30",
+              "paid": "22.64",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "45",
+                  "amount": "19.70"
+                },
+                {
+                  "group": "PR",
+                  "carc": "2",
+                  "amount": "5.66"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "payer_claim_ref": "PCR00500325",
+          "patient_ctrl_no": "CLM-500014",
+          "patient_acct": "PATIENT-5015",
+          "status": "denied",
+          "charge": "238.00",
+          "paid": "0.00",
+          "patient_resp": "0.00",
+          "dos_from": "2026-09-24",
+          "claim_adjustments": [],
+          "lines": [
+            {
+              "seq": 1,
+              "cpt": "97530",
+              "modifiers": [
+                "GP"
+              ],
+              "units": 1,
+              "charge": "52.00",
+              "allowed": "0.00",
+              "paid": "0.00",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "119",
+                  "amount": "52.00"
+                }
+              ]
+            },
+            {
+              "seq": 2,
+              "cpt": "97140",
+              "modifiers": [
+                "GP"
+              ],
+              "units": 1,
+              "charge": "42.00",
+              "allowed": "0.00",
+              "paid": "0.00",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "119",
+                  "amount": "42.00"
+                }
+              ]
+            },
+            {
+              "seq": 3,
+              "cpt": "97112",
+              "modifiers": [
+                "GP"
+              ],
+              "units": 3,
+              "charge": "144.00",
+              "allowed": "0.00",
+              "paid": "0.00",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "119",
+                  "amount": "144.00"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "provider_adjustments": []
+    }
+  ],
+  "provenance": {},
+  "claim_links": [
+    {
+      "remit_id": "hold-005-r1",
+      "payer_claim_ref": "PCR00500309",
+      "claim_id": "CLM-500013",
+      "rule": "6.2.1"
+    },
+    {
+      "remit_id": "hold-005-r1",
+      "payer_claim_ref": "PCR00500325",
+      "claim_id": "CLM-500014",
+      "rule": "6.2.1"
+    }
+  ],
+  "offset_links": [],
+  "deposit_links": [
+    {
+      "remit_id": "hold-005-r1",
+      "deposit_id": "DEP-500005",
+      "rule": "6.3.1"
+    }
+  ],
+  "in_transit": [],
+  "exceptions": [
+    {
+      "type": "EX10",
+      "entity": "hold-005-r1|PCR00500325|1",
+      "dollars_at_risk": "52.00",
+      "disposition": "REVIEW",
+      "rule_id": "EX10",
+      "age_days": 25,
+      "detail": "threshold denial, KX missing, rebill candidate (system never adds it)"
+    },
+    {
+      "type": "EX10",
+      "entity": "hold-005-r1|PCR00500325|2",
+      "dollars_at_risk": "42.00",
+      "disposition": "REVIEW",
+      "rule_id": "EX10",
+      "age_days": 25,
+      "detail": "threshold denial, KX missing, rebill candidate (system never adds it)"
+    },
+    {
+      "type": "EX10",
+      "entity": "hold-005-r1|PCR00500325|3",
+      "dollars_at_risk": "144.00",
+      "disposition": "REVIEW",
+      "rule_id": "EX10",
+      "age_days": 25,
+      "detail": "threshold denial, KX missing, rebill candidate (system never adds it)"
+    }
+  ],
+  "dispositions": {
+    "claim_payments": {
+      "hold-005-r1|PCR00500309": "AUTO_CLEAR",
+      "hold-005-r1|PCR00500325": "REVIEW"
+    },
+    "deposits": {
+      "DEP-500005": "AUTO_CLEAR"
+    }
+  },
+  "usage": [],
+  "latency_s": 0.003013799898326397
+}
