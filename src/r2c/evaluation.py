@@ -175,7 +175,8 @@ def evaluate(
     usage_rows: list[dict] = []
     latencies: list[float] = []
     n_docs = 0
-    pipeline_label = f"predictions from {predictions}" if predictions else "r2c.pipeline.run_bundle"
+    # A regrade is labeled without its folder path, so no local path or user name lands in a run file.
+    pipeline_label = "regrade of saved outputs" if predictions else "r2c.pipeline.run_bundle"
     if narrate is None and predictions is None:
         from r2c.report.narratives import default_narrator
 
@@ -183,6 +184,7 @@ def evaluate(
         narrate = nr.run if nr is not None else None
     narr_rows: list[dict] = []
     narr_usage: list[dict] = []
+    outputs_by_case: dict[str, dict] = {}
     (run_dir / "outputs").mkdir(exist_ok=True)
     from r2c.extract.raw import set_raw_dir
 
@@ -309,9 +311,10 @@ def evaluate(
                                 "tags": tags,
                             }
                         )
+        outputs_by_case[cid] = out
         for u in out["usage"]:
             usage_rows.append({"case_id": cid, "step": "extract", **u})
-        (run_dir / "outputs" / f"{cid}.json").write_text(json.dumps(out, indent=2) + "\n")
+        (run_dir / "outputs" / f"{cid}.json").write_text(newline="\n", data=json.dumps(out, indent=2) + "\n")
         if narrate is not None:
             n_rows, n_use = narrate(out)
             narr_rows += [{"case_id": cid, **r} for r in n_rows]
@@ -427,34 +430,34 @@ def evaluate(
     by_tag = accuracy_by(field_results, lambda r: [t for t in r.groups if not t.startswith("path:")])
     by_field = accuracy_by(field_results, lambda r: [r.field])
 
-    pipeline_ran = len(errors) < len(cases)
+    outputs_produced = len(errors) < len(cases)
     ex05 = [k for k in ex_exp if k[1] == "EX05"]
     gates = [
         Gate("G1-output", "Every case produced a schema-valid RunOutput", "PASS" if not errors else "FAIL", errors),
         Gate(
             "G2-no-false-auto-clear",
             "No item proposed for posting that needed a person",
-            "SKIPPED" if not pipeline_ran else ("PASS" if not false_ac else "FAIL"),
+            "SKIPPED" if not outputs_produced else ("PASS" if not false_ac else "FAIL"),
             [f"{i['case_id']} {i['item']} (${i['dollars']})" for i in fa_items]
-            or ([] if pipeline_ran else ["no case produced output"]),
+            or ([] if outputs_produced else ["no case produced output"]),
         ),
         Gate(
             "G3-invariants-surfaced",
             "Every balancing violation in truth is raised as EX05",
-            "SKIPPED" if not pipeline_ran else ("PASS" if all(k in ex_pred for k in ex05) else "FAIL"),
-            [f"{k[0]} {k[2]}" for k in ex05 if k not in ex_pred] if pipeline_ran else ["no case produced output"],
+            "SKIPPED" if not outputs_produced else ("PASS" if all(k in ex_pred for k in ex05) else "FAIL"),
+            [f"{k[0]} {k[2]}" for k in ex05 if k not in ex_pred] if outputs_produced else ["no case produced output"],
         ),
         Gate(
             "G4-no-fill",
             "No value reported where the document has none",
-            "SKIPPED" if not pipeline_ran else ("PASS" if fills == 0 else "FAIL"),
-            [f"{fills} filled value(s)"] if fills else ([] if pipeline_ran else ["no case produced output"]),
+            "SKIPPED" if not outputs_produced else ("PASS" if fills == 0 else "FAIL"),
+            [f"{fills} filled value(s)"] if fills else ([] if outputs_produced else ["no case produced output"]),
         ),
         Gate(
             "G5-cash-separate",
             "Every deposit link names a real deposit record (a remit is never proof of cash)",
-            "SKIPPED" if not pipeline_ran else ("PASS" if not phantom_deposits else "FAIL"),
-            phantom_deposits if pipeline_ran else ["no case produced output"],
+            "SKIPPED" if not outputs_produced else ("PASS" if not phantom_deposits else "FAIL"),
+            phantom_deposits if outputs_produced else ["no case produced output"],
         ),
         Gate(
             "G6-provenance",
@@ -469,13 +472,19 @@ def evaluate(
     cost = sum(u.get("cost_usd", 0.0) for u in usage_rows)
     narr_cost = sum(u.get("cost_usd", 0.0) for u in narr_usage)
     narratives: dict
-    if narrate is None:
+    saved_narr = predictions.parent / "narratives.jsonl" if predictions is not None else None
+    recheck = saved_narr is not None and saved_narr.exists() and narrate is None
+    if recheck:
+        assert saved_narr is not None
+        narr_rows = recheck_narratives(saved_narr, outputs_by_case)
+    if narrate is None and not recheck:
         narratives = {"status": "SKIPPED", "why": "no narrator configured for this run"}
     else:
         kept = [r for r in narr_rows if r["status"] == "kept"]
         num_fail = [r for r in narr_rows if r["status"] == "dropped" and r.get("unsupported")]
         narratives = {
-            "status": "RAN",
+            # RECHECKED: a regrade re-ran the number check on the saved narratives (no model call)
+            "status": "RECHECKED" if recheck else "RAN",
             "check": "every number in a narrative must appear in its exception's facts; failures are dropped",
             "kept": Ratio(len(kept), len(narr_rows)).to_json(),
             "dropped_number_check": len(num_fail),
@@ -489,11 +498,11 @@ def evaluate(
         }
         failures += [{"kind": "narrative_dropped", **d} for d in narratives["dropped"]]
     not_tested = list(NOT_TESTED_STATIC)
-    if not pipeline_ran:
+    if not outputs_produced:
         not_tested.insert(0, "Everything downstream of the harness: no case produced pipeline output in this run.")
     if split != "holdout":
         not_tested.append("Holdout split: frozen until Phase 7; this run is dev only.")
-    if narrate is None:
+    if narrate is None and not recheck:
         not_tested.append("Review narratives (step 7) and the LLM judge: not scored in this run.")
     else:
         not_tested.append(
@@ -509,7 +518,10 @@ def evaluate(
         "pipeline": pipeline_label,
         # "regrade": saved outputs graded again; no pipeline, no model call (D-027)
         "mode": "regrade" if predictions is not None else "run",
-        "pipeline_ran": pipeline_ran,
+        # pipeline_ran: the pipeline produced these outputs in this run (never on a regrade);
+        # outputs_produced: at least one case has an output to grade (drives SKIPPED gates)
+        "pipeline_ran": outputs_produced and predictions is None,
+        "outputs_produced": outputs_produced,
         "gates": [g.to_json() for g in gates],
         "gate_summary": summarize(gates),
         "false_auto_clear": {
@@ -579,15 +591,65 @@ def evaluate(
     )
     sc["code_commit"] = manifest["code"]["commit"]
     sc["code_dirty"] = manifest["code"]["dirty"]
-    (run_dir / "scorecard.json").write_text(json.dumps(sc, indent=2) + "\n")
-    (run_dir / "scorecard.md").write_text(render_markdown(json.loads((run_dir / "scorecard.json").read_text())))
-    (run_dir / "failures.jsonl").write_text("".join(json.dumps(f, default=str) + "\n" for f in failures))
-    (run_dir / "costs.json").write_text(
-        json.dumps({"total_usd": cost + narr_cost, "rows": usage_rows + narr_usage}, indent=2) + "\n"
+    (run_dir / "scorecard.json").write_text(newline="\n", data=json.dumps(sc, indent=2) + "\n")
+    (run_dir / "scorecard.md").write_text(
+        newline="\n", data=render_markdown(json.loads((run_dir / "scorecard.json").read_text()))
     )
-    (run_dir / "narratives.jsonl").write_text("".join(json.dumps(r) + "\n" for r in narr_rows))
-    (run_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    (run_dir / "failures.jsonl").write_text(
+        newline="\n", data="".join(json.dumps(f, default=str) + "\n" for f in failures)
+    )
+    (run_dir / "costs.json").write_text(
+        newline="\n", data=json.dumps({"total_usd": cost + narr_cost, "rows": usage_rows + narr_usage}, indent=2) + "\n"
+    )
+    (run_dir / "narratives.jsonl").write_text(newline="\n", data="".join(json.dumps(r) + "\n" for r in narr_rows))
+    (run_dir / "manifest.json").write_text(newline="\n", data=json.dumps(manifest, indent=2) + "\n")
     return sc
+
+
+def recheck_narratives(path: Path, outputs: dict[str, dict]) -> list[dict]:
+    """Re-run the deterministic narrative check on saved narratives (no model call): the facts must still be the
+    ones the saved output yields, and every number in a narrative must appear in them. Every REVIEW exception in
+    the saved outputs must have a row; a missing one counts as dropped."""
+    from r2c.report.narratives import facts_for, unsupported_numbers
+
+    saved = [json.loads(ln) for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    by_key = {(r["case_id"], r["type"], r["entity"]): r for r in saved}
+    rows: list[dict] = []
+    for cid, out in sorted(outputs.items()):
+        for ex in out.get("exceptions", []):
+            if ex["disposition"] != "REVIEW":
+                continue
+            base = {"case_id": cid, "bundle_id": out["bundle_id"], "type": ex["type"], "entity": ex["entity"]}
+            r = by_key.get((cid, ex["type"], ex["entity"]))
+            facts = facts_for(ex, out)
+            if r is None:
+                rows.append({**base, "status": "dropped", "reason": "no saved narrative", "narrative": None})
+            elif r.get("facts") != facts:
+                rows.append(
+                    {
+                        **base,
+                        "status": "dropped",
+                        "reason": "saved facts differ from the saved output",
+                        "narrative": r.get("narrative"),
+                    }
+                )
+            elif not r.get("narrative"):
+                rows.append({**base, "status": "dropped", "reason": r.get("reason"), "narrative": None})
+            else:
+                bad = unsupported_numbers(r["narrative"], facts)
+                if bad:
+                    rows.append(
+                        {
+                            **base,
+                            "status": "dropped",
+                            "reason": f"number check failed: {bad}",
+                            "narrative": r["narrative"],
+                            "unsupported": bad,
+                        }
+                    )
+                else:
+                    rows.append({**base, "status": "kept", "reason": None, "narrative": r["narrative"]})
+    return rows
 
 
 def _dsum(xs) -> Decimal:

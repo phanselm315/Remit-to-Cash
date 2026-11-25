@@ -33,7 +33,8 @@ PHI_PATTERNS = {
     "us_phone": re.compile(r"(?<!\d)\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}(?!\d)"),
     "mrn_label": re.compile(r"(?i)\b(MRN|medical record (number|no))\b"),
 }
-LOCAL_PATH = re.compile(r"(?i)([A-Z]:\\Users\\|/Users/[a-z]|/home/[a-z]+/)")
+# Windows user folders with \, escaped \\ (as in JSON) or / separators; macOS and Linux home folders.
+LOCAL_PATH = re.compile(r"(?i)([A-Z]:[\\/]+Users[\\/]+|/Users/[a-z]|/home/[a-z]+/)")
 TEN_DIGITS = re.compile(r"(?<!\d)[12]\d{9}(?!\d)")
 
 # Public names of real payers and PT providers that must never appear in synthetic data.
@@ -103,7 +104,8 @@ def scan(paths: list[Path] | None = None) -> list[str]:
         }
     for p in paths or tracked_files():
         rel = p.relative_to(ROOT).as_posix() if p.is_relative_to(ROOT) else p.as_posix()
-        if rel.startswith(".venv/") or rel.startswith("runs/"):
+        # runs/ is gitignored except the tracked release run, which is published and must be scanned
+        if rel.startswith(".venv/") or (rel.startswith("runs/") and not rel.startswith("runs/release/")):
             continue
         if p.name.startswith(".env") and p.name != ".env.example":
             hits.append(f"{rel}: .env file present")
