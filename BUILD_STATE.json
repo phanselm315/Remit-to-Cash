@@ -43,8 +43,8 @@
     },
     "harness": {
       "status": "passed",
-      "checked_utc": "2026-11-25T03:35:01+00:00",
-      "base_commit": "adda6b278819b2a23d143e5428dd4e473b327c83",
+      "checked_utc": "2026-11-25T03:47:30+00:00",
+      "base_commit": "7232afcebbe454d7886493c43cf554a9f796a5dc",
       "checks": [
         {
           "check": "eval harness self-tests and gate mutation tests",
@@ -52,7 +52,7 @@
           "exit_code": 0,
           "output_tail": [
             "..........                                                               [100%]",
-            "10 passed in 6.02s"
+            "10 passed in 6.91s"
           ]
         },
         {
@@ -60,8 +60,8 @@
           "cmd": "python -m pytest -q tests/test_hooks.py tests/test_privacy_scan.py",
           "exit_code": 0,
           "output_tail": [
-            "......                                                                   [100%]",
-            "6 passed in 0.29s"
+            ".......                                                                  [100%]",
+            "7 passed in 0.34s"
           ]
         },
         {
@@ -77,7 +77,7 @@
           "cmd": "python -m mypy src/r2c evalkit data_gen tools",
           "exit_code": 0,
           "output_tail": [
-            "Success: no issues found in 30 source files"
+            "Success: no issues found in 42 source files"
           ]
         }
       ]
@@ -131,6 +131,77 @@
           "exit_code": 0,
           "output_tail": [
             "privacy scan: 0 hit(s). Pattern scans are imperfect; a clean result is not proof of absence."
+          ]
+        }
+      ]
+    },
+    "2": {
+      "status": "passed",
+      "checked_utc": "2026-11-25T03:47:33+00:00",
+      "base_commit": "7232afcebbe454d7886493c43cf554a9f796a5dc",
+      "checks": [
+        {
+          "check": "spec unchanged since approval",
+          "cmd": "python tools/check_all.py --spec-hash",
+          "exit_code": 0,
+          "output_tail": [
+            "BUILD_SPEC.md sha256 4c9bbff9692985d3... locked 4c9bbff9692985d3... OK"
+          ]
+        },
+        {
+          "check": "golden set unchanged (regeneration matches manifest)",
+          "cmd": "python -m data_gen.generate --verify golden/v1",
+          "exit_code": 0,
+          "output_tail": [
+            "dev: truth invariants and truth-vs-rules cross-check: 0 problem case(s)",
+            "dev: regenerated aggregate hash matches",
+            "holdout: truth invariants and truth-vs-rules cross-check: 0 problem case(s)",
+            "holdout: regenerated aggregate hash matches"
+          ]
+        },
+        {
+          "check": "unit + invariant tests on the deterministic core",
+          "cmd": "python -m pytest -q tests/test_core_units.py",
+          "exit_code": 0,
+          "output_tail": [
+            ".......................                                                  [100%]",
+            "23 passed in 0.12s"
+          ]
+        },
+        {
+          "check": "core reproduces golden on all 835 dev cases; every mutation killed",
+          "cmd": "python -m pytest -q -rA tests/test_pipeline_835.py",
+          "exit_code": 0,
+          "output_tail": [
+            "PASSED tests/test_pipeline_835.py::test_mutation_is_killed[invariant tolerance widened to $0.01]",
+            "PASSED tests/test_pipeline_835.py::test_mutation_is_killed[invariants skipped]",
+            "PASSED tests/test_pipeline_835.py::test_mutation_is_killed[missing-field rule removed]",
+            "13 passed in 0.80s"
+          ]
+        },
+        {
+          "check": "import isolation",
+          "cmd": "python -m pytest -q tests/test_import_isolation.py",
+          "exit_code": 0,
+          "output_tail": [
+            ".....                                                                    [100%]",
+            "5 passed in 0.06s"
+          ]
+        },
+        {
+          "check": "lint",
+          "cmd": "python -m ruff check .",
+          "exit_code": 0,
+          "output_tail": [
+            "All checks passed!"
+          ]
+        },
+        {
+          "check": "types",
+          "cmd": "python -m mypy src/r2c evalkit data_gen tools",
+          "exit_code": 0,
+          "output_tail": [
+            "Success: no issues found in 42 source files"
           ]
         }
       ]

@@ -40,3 +40,9 @@ def test_ground_truth_locked_after_phase_1():
 def test_ordinary_files_are_allowed():
     assert call("Edit", file_path=str(ROOT / "README.md")) == 0
     assert call("Read", file_path=str(ROOT / "golden/v1/dev/dev-001/case.json")) == 0
+
+
+def test_force_adding_env_is_blocked():
+    assert call("Bash", command="git add -f .env") == 2
+    assert call("Bash", command="git add .env --force") == 2
+    assert call("Bash", command="git add src/") == 0

@@ -2,7 +2,7 @@
 tail of their output in BUILD_STATE.json. A phase is `passed` only when every command exits 0; a narrative
 "done" never counts (R-13).
 
-Usage: python tools/check_all.py --phase 0|1|harness [--no-record]
+Usage: python tools/check_all.py --phase 0|1|harness|2 [--no-record]
 """
 
 from __future__ import annotations
@@ -44,6 +44,21 @@ PHASES: dict[str, list[tuple[str, list[str]]]] = {
             [PY, "-m", "pytest", "-q", "tests/test_harness.py", "tests/test_provenance.py"],
         ),
         ("guard hook tests", [PY, "-m", "pytest", "-q", "tests/test_hooks.py", "tests/test_privacy_scan.py"]),
+        ("lint", [PY, "-m", "ruff", "check", "."]),
+        ("types", [PY, "-m", "mypy", "src/r2c", "evalkit", "data_gen", "tools"]),
+    ],
+    "2": [
+        ("spec unchanged since approval", [PY, "tools/check_all.py", "--spec-hash"]),
+        (
+            "golden set unchanged (regeneration matches manifest)",
+            [PY, "-m", "data_gen.generate", "--verify", "golden/v1"],
+        ),
+        ("unit + invariant tests on the deterministic core", [PY, "-m", "pytest", "-q", "tests/test_core_units.py"]),
+        (
+            "core reproduces golden on all 835 dev cases; every mutation killed",
+            [PY, "-m", "pytest", "-q", "-rA", "tests/test_pipeline_835.py"],
+        ),
+        ("import isolation", [PY, "-m", "pytest", "-q", "tests/test_import_isolation.py"]),
         ("lint", [PY, "-m", "ruff", "check", "."]),
         ("types", [PY, "-m", "mypy", "src/r2c", "evalkit", "data_gen", "tools"]),
     ],

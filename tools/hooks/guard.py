@@ -78,6 +78,8 @@ def main() -> None:
         cmd = ti.get("command", "")
         if "golden/v1/holdout" in cmd and not holdout_open:
             block("commands naming golden/v1/holdout are not allowed before Phase 7")
+        if re.search(r"git\s+add\b.*(\s-f\b|--force).*\.env|git\s+add\b.*\.env.*(\s-f\b|--force)", cmd):
+            block("force-adding a .env file; secrets never enter the repo")
         writes = re.search(r"(>|\bsed\s+-i|\brm\b|\bmv\b|\bcp\b|\btee\b|\btruncate\b|git\s+(checkout|restore))", cmd)
         if writes:
             if "BUILD_SPEC.md" in cmd and not approved(st, "BUILD_SPEC.md"):

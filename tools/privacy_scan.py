@@ -105,7 +105,7 @@ def scan(paths: list[Path] | None = None) -> list[str]:
         rel = p.relative_to(ROOT).as_posix() if p.is_relative_to(ROOT) else p.as_posix()
         if rel.startswith(".venv/") or rel.startswith("runs/"):
             continue
-        if p.name.startswith(".env"):
+        if p.name.startswith(".env") and p.name != ".env.example":
             hits.append(f"{rel}: .env file present")
             continue
         if p.suffix == ".pdf":

@@ -25,8 +25,7 @@ def test_scanner_catches_planted_hits(tmp_path, monkeypatch):
     payer = "Aet" + "na"
     key = "sk-" + "ant-" + "abcdefghijklmnop"
     f.write_text(
-        f"NPI {_valid_npi()}\nSSN {ssn}\nPaid by {payer}\nC:\\Users\\someone\\x\n"
-        f"our firm Zebra Quartz LLC\nkey {key}\n"
+        f"NPI {_valid_npi()}\nSSN {ssn}\nPaid by {payer}\nC:\\Users\\someone\\x\nour firm Zebra Quartz LLC\nkey {key}\n"
     )
     hits = " | ".join(ps.scan([f]))
     for needle in ("NPI check digit", "ssn", payer.lower(), "local path", "private deny-list", "anthropic_key"):
