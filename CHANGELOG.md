@@ -33,6 +33,10 @@
   accuracy 2625/2625 (pdf 1502/1502), provenance 1117/1117, cost $0.0434. Phase 3 exit added to
   `tools/check_all.py` (`--run-complete` checks a full dev run on committed code and that `scorecard.md` is rendered
   from `scorecard.json`).
+- Phase 4 fix 1 (D-026): modifier cites. Code locates a modifier value's printed form on the cited line as the span
+  and requires every modifier as a whole token; a partial quote of a printed value no longer raises a spurious
+  EX12-cite, and a value not printed on the cited line still does. Regression test
+  `tests/test_regression_modifier_cites.py`; failure taxonomy in `docs/FAILURE_TAXONOMY.md`.
 - Phase 3 review narratives (step 7): one per REVIEW exception from its structured facts only, on the narratives
   model (D-007); every number must appear in the facts or the narrative is dropped (item stays queued). Run 002 (dev,
   narratives on): gates 6/6 PASS, 0 false AUTO_CLEARs, narratives kept 30/30, total cost $0.1525 ($0.1085

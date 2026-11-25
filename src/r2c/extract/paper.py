@@ -173,6 +173,11 @@ def _occurrences(line: str, quote: str) -> list[int]:
     return tok + [i for i in sub if i not in tok]
 
 
+def _whole(line: str, text: str) -> re.Match[str] | None:
+    """First whole-token occurrence of text in line."""
+    return re.search(r"(?<!\S)" + re.escape(text) + r"(?!\S)", line)
+
+
 class Citer:
     def __init__(self, doc_id: str, lines: list[TextLine], pages: list[str]):
         self.doc_id = doc_id
@@ -201,6 +206,18 @@ class Citer:
         need = _check_text(kind, val)
         if not need:  # a row with no modifiers: nothing printed to cite
             return val, src_nospan, None
+        if kind == "modifiers":
+            # Phase 4 fix 1: the span is the value's printed form on the cited line, located by code (the quote is
+            # only a hint), and every modifier must be a whole token in it. A partial quote of a printed value is
+            # verified on the full span; a value not printed on the cited line still fails.
+            printed = " ".join(need)
+            m = _whole(ln.text, printed)
+            if m is not None:
+                s, e = ln.start + m.start(), ln.start + m.end()
+                seg = self.pages[ln.page - 1][s:e]
+                if all(t in seg.split() for t in need):
+                    return val, Source(doc_id=self.doc_id, page=ln.page, span=(s, e)), None
+            return val, src_nospan, f"modifiers {printed!r} not printed as whole tokens on cited line"
         for i in _occurrences(ln.text, quote):
             s, e = ln.start + i, ln.start + i + len(quote)
             seg = self.pages[ln.page - 1][s:e]
