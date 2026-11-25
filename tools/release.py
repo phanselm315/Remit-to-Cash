@@ -175,7 +175,9 @@ def c_holdout() -> tuple[str, str]:
 
 def c_privacy() -> tuple[str, str]:
     rc, o = run([PY, "tools/privacy_scan.py"])
-    return ("PASS" if rc == 0 else "FAIL"), tail(o, 3)
+    # exit 2: the private deny-list (kept outside the repo, R2C_PRIVATE_DENYLIST) was not available; a required SKIP
+    status = {0: "PASS", 2: "SKIPPED"}.get(rc, "FAIL")
+    return status, tail(o, 3)
 
 
 def c_clean_clone() -> tuple[str, str]:

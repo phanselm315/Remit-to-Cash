@@ -33,6 +33,11 @@
   accuracy 2625/2625 (pdf 1502/1502), provenance 1117/1117, cost $0.0434. Phase 3 exit added to
   `tools/check_all.py` (`--run-complete` checks a full dev run on committed code and that `scorecard.md` is rendered
   from `scorecard.json`).
+- Pre-release privacy pass (D-028): README and case study rewritten in Peter's voice, and the README's reference to
+  the current consulting firm removed. The private deny-list moved outside the repository (`R2C_PRIVATE_DENYLIST`);
+  without it, the privacy scan reports SKIPPED and the release gate blocks. History rewritten with git filter-repo:
+  commit emails changed to the GitHub noreply address, and the deny-list file removed from every commit. Recorded
+  commit SHAs in tracked files were remapped to the rewritten commits. The repository stays private.
 - Phase 8 release package. `tools/release.py` (spec section 12) checks, in order: lint and types; tests; truth
   invariants; the full dev release run `runs/release/dev` (regraded); the holdout (the single run holdout-rc1,
   regraded from saved outputs under D-027, valid only while pipeline code is unchanged since c86b2c2); the privacy

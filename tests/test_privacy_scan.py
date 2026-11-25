@@ -61,3 +61,21 @@ def test_release_run_files_are_scanned():
     import inspect
 
     assert 'not rel.startswith("runs/release/")' in inspect.getsource(ps.scan)
+
+
+def test_private_denylist_missing_is_skipped_never_clean(tmp_path, monkeypatch, capsys):
+    clean = tmp_path / "clean.txt"
+    clean.write_text("nothing sensitive here\n")
+    monkeypatch.setattr(ps, "tracked_files", lambda: [clean])
+    monkeypatch.setattr(ps, "PRIVATE_HASHES", None)
+    assert ps.main() == 2 and "SKIPPED" in capsys.readouterr().out
+    monkeypatch.setattr(ps, "PRIVATE_HASHES", tmp_path / "missing.sha256")
+    assert ps.main() == 2
+    present = tmp_path / "priv.sha256"
+    present.write_text(hashlib.sha256(b"zebra quartz").hexdigest() + "\n")
+    monkeypatch.setattr(ps, "PRIVATE_HASHES", present)
+    assert ps.main() == 0
+
+
+def test_private_denylist_is_not_in_the_repo():
+    assert not (ROOT / "tools" / "denylist_private.sha256").exists()

@@ -1,64 +1,65 @@
 # Remit-to-Cash
 
-A governed remittance-to-cash reconciliation and exception workflow for a fictional, PE-backed physical therapy
-rollup. It comes with a versioned golden set, a deterministic evaluation harness, and a gated build. Everything is
-synthetic: no PHI, and no real payers, providers, patients or client data.
+I built a remittance-to-cash reconciliation and exception workflow for a fictional PE-backed physical therapy rollup.
+It ships with a versioned golden set, a deterministic evaluation harness and a gated build. All data is synthetic.
+There is no PHI, and no real payer, provider, patient or client anywhere in it.
 
-**What the results can support.** On a frozen synthetic benchmark, the workflow produced the measured scores,
-failures and gate results below, and the commands at the end reproduce them. They are not evidence of cash
-recovered, days in A/R, production use, or regulatory status ([`BUILD_SPEC.md`](./BUILD_SPEC.md) section 1).
+The results below are scores on a frozen synthetic benchmark, and the commands at the end reproduce them. They say
+nothing about cash recovered, days in A/R, production use or regulatory status ([`BUILD_SPEC.md`](./BUILD_SPEC.md)
+section 1).
 
-This project supplements, and does not describe, an Office of the CFO skill suite I helped design at my current
-consulting firm, which is mostly in production.
+## The problem
+A rollup buys clinics faster than it standardizes billing. Every month the CFO asks the same question: is the cash we
+were told we were paid actually in the bank? Where it isn't, why, and who owns the fix?
 
-## The problem and the decision
-A rollup buys clinics faster than it standardizes billing. Each month the CFO asks: is the cash we were told we
-were paid actually in the bank, and where it isn't, why, and who is fixing it? The system supports one decision,
-the **daily cash-application decision**. For each claim payment and each deposit, it proposes one of three
-outcomes:
-- AUTO_CLEAR: proposed for posting; a person still posts.
-- REVIEW: a person must look first.
-- BLOCK: it must not be posted.
+I scoped the system to one decision, the daily cash-application call. For each claim payment and each bank deposit it
+proposes one of three outcomes:
+- AUTO_CLEAR: proposed for posting. A person still posts.
+- REVIEW: a person looks first.
+- BLOCK: do not post.
 
-Its secondary output is a ranked exception queue for the CFO, ordered by dollars and age.
+The second output is the CFO's exception queue, ranked by dollars and age.
 
 ## How it works
 | Step | Who does it | Control |
 |---|---|---|
 | Parse 835 remittances | Deterministic parser | Balancing rules R1 to R4 at $0.00 tolerance |
-| Read paper remittance PDFs | `claude-haiku-5-5`, structured output | Each value cites a line and a quote on the page; code resolves the quote to character offsets and checks the value is in the span. A missing value stays empty; a failed cite is BLOCK |
-| Match remits to claims | Deterministic rules | Exact matches first; fallback matches always go to REVIEW |
-| Match remits to bank deposits | Deterministic rules, kept separate from the remit match | An 835 payment is never proof of a deposit; split and lockbox deposits only on a unique exact solution |
-| Exceptions and dispositions | Rule table (EX01 to EX12) | Dispositions come from rules, never from a model; a rule miss defaults to REVIEW |
-| Review narratives | `claude-sonnet-5-5` | Written only from the exception's facts; any number not in the facts drops the narrative, and the item stays queued |
+| Read paper remittance PDFs | `claude-haiku-5-5`, structured output | Each value cites a line and a quote on the page. Code turns the quote into character offsets and checks the value sits inside the span. A missing value stays empty. A failed cite blocks the item |
+| Match remits to claims | Deterministic rules | Control number first, then exact patient, date and charge. A fallback match always goes to REVIEW |
+| Match remits to bank deposits | Deterministic rules, kept apart from the claim match | EFT by trace number inside a business-day window. Checks match one-to-one, split or lockbox only when the amounts add up exactly one way. An 835 payment never counts as proof of a deposit |
+| Exceptions and dispositions | Rule table, EX01 to EX12 | Rules set every disposition. A rule miss defaults to REVIEW |
+| Review narratives | `claude-sonnet-5-5` | Written from the exception's facts only. A narrative with any number missing from the facts is dropped, and the item stays in the queue |
 
-The system never posts cash, writes anything off, adds a modifier, rebills, or contacts a payer.
+The system never posts cash, writes off a balance, adds a modifier, rebills or contacts a payer.
 
-## Key decisions
-- One decision supported, not general document extraction (D-001). Remittance and cash reconciliation are kept
-  apart in code, data and reporting (D-004).
-- Three PT edge cases, each of which changes a cash decision: recoupment across remits, therapy-threshold (KX)
-  denials, and split or lockbox deposits (D-005).
-- The model reads paper remits only; 835s are parsed deterministically (D-019). Provenance comes from text-layer
-  offsets verified in code (D-012, D-025, D-026).
-- No target accuracy numbers anywhere (D-006). Spend capped at $20 for the whole build (D-008).
-- The LLM judge was cut, first on the cut line. Narratives are graded only by the deterministic number check
-  (D-009).
+## Decisions that shaped it
+- One decision, cash application. I left general document extraction out of scope (D-001). Remittance reconciliation
+  and cash reconciliation stay separate in code, data and reporting (D-004).
+- Three PT edge cases, each of which changes a cash decision: recoupment taken from a later remit, therapy-threshold
+  denials (CARC 119 with no KX modifier), and split or lockbox check deposits (D-005).
+- The model reads paper remits only. 835s go through a parser (D-019). Provenance comes from text-layer offsets that
+  code verifies (D-012, D-025, D-026).
+- No accuracy targets anywhere (D-006). A $20 spend cap for the whole build (D-008).
+- I cut the LLM judge first, per the cut line. Narratives are graded only by the deterministic number check (D-009).
 
-## How it was evaluated
-- Golden set v1 has 48 cases: half 835s and half paper PDFs, split 30 dev and 18 holdout. The holdout uses a separate
-  seed. Expected outputs are derived from the synthetic world by independent code that cannot import the pipeline
-  (tests enforce this). Each PT edge case and each exception type appears in both splits.
-- Gates: G1 every case produced valid output; G2 no false AUTO_CLEAR; G3 every balancing violation surfaced; G4
-  no value filled where the document has none; G5 every deposit link names a real deposit; G6 every model-extracted
-  value cites a span that contains it.
-- The holdout stayed frozen until Phase 7, then ran once on release candidate `c86b2c2`. A fresh verifier agent,
-  given only the spec, a clean clone and the saved outputs, reproduced its scorecard without model calls
+## How I tested it
+- Golden set v1 has 48 cases: half 835s, half paper PDFs. 30 are dev and 18 are holdout, and the holdout uses its
+  own seed. Expected outputs come from the synthetic world through separate code that cannot import the pipeline, and
+  a test enforces that. Every PT edge case and every exception type appears in both splits.
+- Six gates:
+  - G1: every case produced valid output.
+  - G2: no false AUTO_CLEAR.
+  - G3: every balancing violation in the truth data surfaced.
+  - G4: no value filled where the document has none.
+  - G5: every deposit link points at a real deposit.
+  - G6: every value the model extracted cites a span that contains it.
+- The holdout stayed frozen until Phase 7 and ran once, on release candidate `c86b2c2`. A separate verifier agent
+  got only the spec, a clean clone and the saved outputs. It reproduced the scorecard with no model calls
   ([`docs/PHASE7_HOLDOUT.md`](./docs/PHASE7_HOLDOUT.md)).
 
 ## Results
-Generated from [`runs/release/`](./runs/release/) scorecards by `r2c report --compare`. `tools/release.py` fails
-if these blocks differ from the scorecards.
+`r2c report --compare` generates these blocks from the [`runs/release/`](./runs/release/) scorecards, and
+`tools/release.py` fails if they drift.
 
 <!-- r2c:begin headline -->
 - **Holdout, single run** (`holdout-rc1`, 18 cases): gates 6 PASS / 0 FAIL / 0 SKIPPED; false AUTO_CLEARs 0; material-exception recall 2/2 (missed $0.00); exception precision 22/23, recall 22/22; paper-remit field accuracy 1104/1105; cited values valid 817/817; narratives kept 18/18.
@@ -67,7 +68,7 @@ if these blocks differ from the scorecards.
 <!-- r2c:end headline -->
 
 ### Version over version
-Dev and holdout rows are separate runs on separate splits and are never averaged together.
+Dev and holdout rows come from separate runs on separate splits. I never average them.
 
 <!-- r2c:begin versions -->
 | Version | Split | Change (failure it targeted) | False AUTO_CLEARs | Material recall | Missed $ | Remit-claim P | Remit-claim R | Remit-deposit P | Remit-deposit R | Exception P | Exception R | Field accuracy | Model cost / doc (incl. narratives) | Latency / case |
@@ -102,47 +103,48 @@ Dev and holdout rows are separate runs on separate splits and are never averaged
 | unapplied_cash | fields 134/134; exc. recall 4/4 | fields 134/134; exc. recall 4/4 | fields 134/134; exc. recall 4/4 | fields 134/134; exc. recall 4/4 | fields 67/67; exc. recall 2/2 |
 <!-- r2c:end tags -->
 
-## Failures and what changed
-- **Modifier cites (fixed).** In one dev run the model quoted only `GP` for a row printing `GP 59`. The values
-  were right, but the cite check raised two spurious BLOCKs. Fix 1 has code locate the printed value on the cited
-  line and require every modifier as a whole token, which is stricter than before (D-026). Its regression test
-  fails on the commit before the fix.
-- **A modifier carried onto the wrong row (caught, not fixed).** Seen in a diagnostic call, never in a scored run.
-  The cite check blocked it.
-- **Holdout miss (open).** In one degraded-layout holdout case, the extractor reported a printed allowed amount as
-  missing. The item went to REVIEW instead of AUTO_CLEAR: conservative, with nothing filled and nothing
-  auto-cleared. A likely cause is one prompt rule written after reading a dev PDF (blank-column handling, D-025).
-  Fixing it needs a new release candidate and a second holdout run, which needs approval.
-- The dev set did not discriminate: field accuracy was perfect on dev in every run. The holdout is the honest
-  measure. Failure taxonomy: [`docs/FAILURE_TAXONOMY.md`](./docs/FAILURE_TAXONOMY.md).
+## What failed and what I changed
+- **Modifier cites, fixed.** In one dev run the model quoted only `GP` on a row that prints `GP 59`. The values were
+  right, and the cite check still raised two BLOCKs. Fix 1 has code find the printed value on the cited line and
+  require every modifier as a whole token, which is stricter than the old substring check (D-026). Its regression
+  test fails on the commit before the fix.
+- **A modifier carried onto the wrong row, caught.** It showed up in one diagnostic call and in no scored run. The
+  cite check blocked it. I left it alone.
+- **One holdout miss, open.** On a degraded-layout holdout case the extractor reported a printed allowed amount as
+  missing. The claim went to REVIEW where the answer was AUTO_CLEAR. Nothing was filled and nothing was wrongly
+  cleared. My best guess is one prompt rule I wrote after reading a dev PDF, on how to handle a blank column (D-025).
+  A fix means a new release candidate and a second holdout run, and that needs approval.
+- Dev never separated one version from another: field accuracy on dev was perfect in every run. The holdout is the
+  real measure. Full failure write-up: [`docs/FAILURE_TAXONOMY.md`](./docs/FAILURE_TAXONOMY.md).
 
-## Controls and review boundaries
-- Phases complete only when `tools/check_all.py` records their exit commands in `BUILD_STATE.json`.
-- Hooks block edits to the spec, ground truth and the holdout without an approval record.
-- The holdout CLI allows one pipeline run per release candidate. Regrades of saved outputs are allowed only after
-  a recorded run, with recorded approval, and are never counted as a run (D-027).
-- Every model call is priced into a ledger. A call whose worst case would cross the cap is refused before it is
-  sent.
+## Controls
+- A phase counts as done only when `tools/check_all.py` records its exit commands in `BUILD_STATE.json`.
+- Hooks block edits to the spec, the ground truth and the holdout unless an approval is recorded.
+- The holdout CLI allows one pipeline run per release candidate. A regrade of saved outputs needs a recorded run and
+  a recorded approval, and never counts as a run (D-027).
+- Every model call is priced into a ledger. A call whose worst case would cross the cap is refused before it goes
+  out.
 - Raw model responses are kept per run for diagnosis.
 
-## Limitations and what was not tested
-- Synthetic data. 835s are simplified and generated; there are no real X12 compliance or clearinghouse variations.
-- Paper remits are generated PDFs with a text layer. `ocr_degraded` varies the layout, not the pixels; scanned
-  remits without a text layer are refused (no OCR).
-- Narratives are graded only for unsupported numbers. Whether each states the right cause and next step is not
-  scored; the judge was cut.
-- Underpayment against contracted rates (EX11) was not built. Human review is simulated.
-- A single holdout run, on a small holdout split. Run-to-run variance was measured on dev only.
-- An earlier holdout reproduction was done by the build session itself before the independent verifier ran. Both
-  are recorded.
+## Limits
+- Synthetic data throughout. The 835s are simplified and generated, with no real X12 compliance or clearinghouse
+  variation.
+- Paper remits are generated PDFs with a text layer. `ocr_degraded` varies the layout only; the pixels are clean. A
+  scan with no text layer is refused, because there is no OCR.
+- Narratives are checked for unsupported numbers and nothing else. Nobody scored whether each one names the right
+  cause and next step, because the judge was cut.
+- I did not build underpayment against contracted rates (EX11). Human review is simulated.
+- One holdout run on a small split. I measured run-to-run variance on dev only.
+- Before the independent verifier ran, I reproduced the holdout scorecard myself in a clean clone. Both are on
+  record.
 
-## Lessons
-- Verifying citations in code was cheap and caught real errors. It also produced false alarms, which became the one
-  targeted fix.
-- A perfect dev score said more about the dev set than about the extractor. The single holdout miss came from a
-  layout the dev set never exercised.
-- Gates and approval records slowed several steps, including pushes and holdout access. They also stopped a second
-  holdout run, and stopped guard workarounds from being used without an explicit decision.
+## What I took from it
+- Checking citations in code cost little and caught real errors. It also raised false alarms, and those became the
+  one targeted fix.
+- A perfect dev score said more about the dev set than about the extractor. The one holdout miss came from a layout
+  dev never exercised.
+- The gates and approval records slowed me down more than once: pushes, deletions and holdout access all stopped
+  until a decision was written down. They also kept a second holdout run from happening by accident.
 
 ## Reproduce
 ```
@@ -152,6 +154,8 @@ pytest -q
 r2c eval --split dev --run-id my-regrade --predictions runs/release/dev/outputs
 python tools/release.py
 ```
-These run without an API key. A fresh pipeline run (`r2c eval --split dev --run-id <id>`) needs `ANTHROPIC_API_KEY`
-and costs cents. Spec: [`BUILD_SPEC.md`](./BUILD_SPEC.md). Decisions: [`DECISIONS.md`](./DECISIONS.md). Case
-study: [`CASE_STUDY.md`](./CASE_STUDY.md).
+None of these needs an API key. A fresh pipeline run (`r2c eval --split dev --run-id <id>`) needs
+`ANTHROPIC_API_KEY` and costs cents. The private deny-list check in the privacy scan reads its hashes from the file
+named in `R2C_PRIVATE_DENYLIST`; without it that check reports SKIPPED, and the release gate does not pass. Spec:
+[`BUILD_SPEC.md`](./BUILD_SPEC.md). Decisions: [`DECISIONS.md`](./DECISIONS.md). Case study:
+[`CASE_STUDY.md`](./CASE_STUDY.md).

@@ -66,9 +66,28 @@ DENY_PUBLIC = [
     "novacare",
     "physiotherapy associates",
 ]
-# Private terms (employer, clients) are stored only as SHA-256 of the lowercased phrase, so this public repo
-# never contains them. One per line in tools/denylist_private.sha256.
-PRIVATE_HASHES = ROOT / "tools" / "denylist_private.sha256"
+# Private terms (employer, clients) are stored only as SHA-256 of the lowercased phrase, one per line, in a file
+# OUTSIDE the repository. Its path comes from R2C_PRIVATE_DENYLIST (environment or the gitignored .env). Short
+# phrases can be confirmed by guessing, so even their hashes stay out of a public repo. Without the file the private
+# check cannot run, and the scan reports it as SKIPPED (exit 2), never as clean.
+PRIVATE_ENV = "R2C_PRIVATE_DENYLIST"
+
+
+def _private_hashes_path() -> Path | None:
+    import os
+
+    if not os.environ.get(PRIVATE_ENV):
+        env_file = ROOT / ".env"
+        if env_file.exists():
+            for line in env_file.read_text(encoding="utf-8").splitlines():
+                k, _, v = line.strip().partition("=")
+                if k.strip() == PRIVATE_ENV and v.strip():
+                    os.environ.setdefault(PRIVATE_ENV, v.strip().strip('"').strip("'"))
+    raw = os.environ.get(PRIVATE_ENV)
+    return Path(raw) if raw else None
+
+
+PRIVATE_HASHES: Path | None = _private_hashes_path()
 
 ALLOW_FILES = {"tools/privacy_scan.py"}  # contains the patterns themselves
 EMAIL_ALLOW = {"noreply@anthropic.com"}
@@ -98,7 +117,7 @@ def ngrams(text: str, n_max: int = 3):
 def scan(paths: list[Path] | None = None) -> list[str]:
     hits: list[str] = []
     private = set()
-    if PRIVATE_HASHES.exists():
+    if PRIVATE_HASHES is not None and PRIVATE_HASHES.exists():
         private = {
             ln.strip() for ln in PRIVATE_HASHES.read_text().splitlines() if ln.strip() and not ln.startswith("#")
         }
@@ -145,12 +164,21 @@ def scan(paths: list[Path] | None = None) -> list[str]:
     return hits
 
 
+def private_list_available() -> bool:
+    return PRIVATE_HASHES is not None and PRIVATE_HASHES.is_file()
+
+
 def main() -> int:
     hits = scan()
     for h in hits:
         print(h)
     print(f"privacy scan: {len(hits)} hit(s). Pattern scans are imperfect; a clean result is not proof of absence.")
-    return 1 if hits else 0
+    if hits:
+        return 1
+    if not private_list_available():
+        print(f"private deny-list check: SKIPPED ({PRIVATE_ENV} not set or file missing); the scan is not clean")
+        return 2
+    return 0
 
 
 if __name__ == "__main__":
