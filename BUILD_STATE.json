@@ -484,7 +484,7 @@
     },
     {
       "item": "spec_edit",
-      "status": "approved",
+      "status": "applied",
       "paths": [
         "BUILD_SPEC.md"
       ],
@@ -492,7 +492,8 @@
       "date": "2026-11-25",
       "scope": "Post-release housekeeping only: the status line (draft -> locked, with a pointer to what was not built) and removal of the sentence about the author's current employer. No rule, tolerance, taxonomy, disposition, schema or scope change. The spec hash is re-locked after the edit.",
       "source": "Peter's message to the build session, 2026-11-25T21:40:06Z: '1, yes. 2, yes. 3, trim. 4, yes. 5, yes.', where item 2 was the spec edit (status line and employer sentence)",
-      "decision_record": "D-031"
+      "decision_record": "D-031",
+      "applied": "2026-11-25, commit recorded in D-031; spec hash re-locked"
     }
   ],
   "holdout_runs": [
