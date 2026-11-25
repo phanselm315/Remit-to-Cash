@@ -1,0 +1,227 @@
+{
+  "type": "object",
+  "properties": {
+    "payer_name": {
+      "$ref": "#/$defs/cited"
+    },
+    "payee_npi": {
+      "$ref": "#/$defs/cited"
+    },
+    "payment_method": {
+      "$ref": "#/$defs/cited"
+    },
+    "payment_amount": {
+      "$ref": "#/$defs/cited"
+    },
+    "trace_number": {
+      "$ref": "#/$defs/cited"
+    },
+    "payment_date": {
+      "$ref": "#/$defs/cited"
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "payer_claim_ref": {
+            "$ref": "#/$defs/cited"
+          },
+          "patient_ctrl_no": {
+            "$ref": "#/$defs/cited"
+          },
+          "patient_acct": {
+            "$ref": "#/$defs/cited"
+          },
+          "status": {
+            "$ref": "#/$defs/cited"
+          },
+          "dos_from": {
+            "$ref": "#/$defs/cited"
+          },
+          "charge": {
+            "$ref": "#/$defs/cited"
+          },
+          "paid": {
+            "$ref": "#/$defs/cited"
+          },
+          "patient_resp": {
+            "$ref": "#/$defs/cited"
+          },
+          "claim_adjustments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "group": {
+                  "type": "string",
+                  "enum": [
+                    "CO",
+                    "PR",
+                    "OA",
+                    "PI"
+                  ]
+                },
+                "carc": {
+                  "type": "string"
+                },
+                "amount": {
+                  "$ref": "#/$defs/cited"
+                }
+              },
+              "required": [
+                "group",
+                "carc",
+                "amount"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "cpt": {
+                  "$ref": "#/$defs/cited"
+                },
+                "modifiers": {
+                  "$ref": "#/$defs/cited"
+                },
+                "units": {
+                  "$ref": "#/$defs/cited"
+                },
+                "charge": {
+                  "$ref": "#/$defs/cited"
+                },
+                "allowed": {
+                  "$ref": "#/$defs/cited"
+                },
+                "paid": {
+                  "$ref": "#/$defs/cited"
+                },
+                "adjustments": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "group": {
+                        "type": "string",
+                        "enum": [
+                          "CO",
+                          "PR",
+                          "OA",
+                          "PI"
+                        ]
+                      },
+                      "carc": {
+                        "type": "string"
+                      },
+                      "amount": {
+                        "$ref": "#/$defs/cited"
+                      }
+                    },
+                    "required": [
+                      "group",
+                      "carc",
+                      "amount"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "cpt",
+                "modifiers",
+                "units",
+                "charge",
+                "allowed",
+                "paid",
+                "adjustments"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "payer_claim_ref",
+          "patient_ctrl_no",
+          "patient_acct",
+          "status",
+          "dos_from",
+          "charge",
+          "paid",
+          "patient_resp",
+          "claim_adjustments",
+          "lines"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "provider_adjustments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "$ref": "#/$defs/cited"
+          },
+          "ref": {
+            "$ref": "#/$defs/cited"
+          },
+          "amount": {
+            "$ref": "#/$defs/cited"
+          }
+        },
+        "required": [
+          "reason",
+          "ref",
+          "amount"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "payer_name",
+    "payee_npi",
+    "payment_method",
+    "payment_amount",
+    "trace_number",
+    "payment_date",
+    "claims",
+    "provider_adjustments"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "cited": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "line": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "quote": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "line",
+        "quote"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
