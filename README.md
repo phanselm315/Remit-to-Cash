@@ -1,21 +1,50 @@
 # Remit-to-Cash
 
 I built a remittance-to-cash reconciliation and exception workflow for a fictional PE-backed physical therapy rollup.
-It ships with a versioned golden set, a deterministic evaluation harness and a gated build. All data is synthetic.
-There is no PHI, and no real payer, provider, patient or client anywhere in it.
+It ships with a versioned golden set, a deterministic evaluation harness and a gated build. All data is synthetic:
+no PHI, and no real payer, provider, patient or client anywhere in it. The results are scores on a frozen synthetic
+benchmark, and the commands at the end reproduce them. They say nothing about cash recovered, days in A/R, production
+use or regulatory status ([`BUILD_SPEC.md`](./BUILD_SPEC.md) section 1).
 
-The results below are scores on a frozen synthetic benchmark, and the commands at the end reproduce them. They say
-nothing about cash recovered, days in A/R, production use or regulatory status ([`BUILD_SPEC.md`](./BUILD_SPEC.md)
-section 1).
+## Why I built it
+My background is private capital. I picked a healthcare cash problem on purpose. PE-backed physical therapy rollups
+hit it constantly: every clinic they buy brings a different billing system, different payment terms and bills, and a
+different mix of insurers, and the result is a mess. A system like this would be useful there, the pattern carries to
+other finance workflows, and building it showed I can work outside my home domain. I also thought it was a great
+problem. I scoped and architected the design with Claude and ChatGPT, using the software design principles I've built
+up across my builds since February 2026. Then I ran the build as a gated Claude Code orchestration: I set what the
+model may and may not do, chose the gates, and made every call they escalated to me. Claude Code wrote the code, the
+tests and most of the documents.
 
-I ran the build as a gated Claude Code orchestration. I set the problem and what the model may and may not do, chose
-the gates, and made every call the gates escalated to me. Claude Code wrote the code, the tests and most of the
-documents. [`DECISIONS.md`](./DECISIONS.md) records each decision and who made it.
+The calls that were mine, each recorded in [`DECISIONS.md`](./DECISIONS.md):
+- No accuracy targets anywhere; report what the harness measures, including the misses (D-006).
+- The model reads paper remits only; 835s go through a parser (D-019).
+- A $20 cap on model spend for the whole build (D-008), and keeping the planned models after a cost estimate (D-024).
+- The two rule readings that change outcomes: claims on a recoupment remit go to REVIEW, and a line that fails its
+  balance also fails its claim (D-022).
+- A version-over-version table generated from scorecards, never typed (D-020).
+- Allowing regrades of saved holdout results so an independent verifier could check them (D-027).
+- The pre-release privacy pass: history rewritten, private deny-list moved out of the repo (D-028).
 
-- **Build time**: I started after work on 2026-11-24, set the build up to run with minimal approvals, and had it done and documented by 2:30 pm the next day.
+- **Build time**: I started after work on 2026-11-24 (US Central), set the build up to run with minimal approvals, and
+  had it done and documented by 2:30 pm the next day.
 <!-- r2c:begin build -->
-- **Model spend for the whole build**: $0.77 over 250 calls (extraction $0.26, narratives $0.51) against a $20 cap.
+- **Model spend for the whole build**: $1.41 over 269 calls (extraction $0.90, narratives $0.51) against a $20 cap.
 <!-- r2c:end build -->
+
+## Read this before the numbers
+- The paper-extraction path is the real measurement. The same build wrote the world generator, the expected outputs
+  and the deterministic 835 path, so a perfect 835 score shows those parts agree with each other. It is a consistency
+  check.
+- The samples are small: 30 dev cases and 18 holdout cases, and the holdout ran once. One error moves a rate by
+  several points. Read the failure behaviour first: no false AUTO_CLEARs, and every miss went to a person.
+- Dev was too easy. Every version scored the same on it, including a run with a larger extraction model.
+- The hardest part of real paper is missing. These PDFs carry a text layer, and a scanned remit with no text layer is
+  refused, because there is no OCR.
+- No real users. The personas and the "before" workflow are premises from my own operating background. I did not
+  interview posters or controllers for this build.
+- Human review is not built: there is no reviewer, resolution log or reason codes. EX11 (underpayment against
+  contracted rates) is not built either.
 
 ## What this shows for forward-deployed FS work
 I built it as a worked example of forward-deployed product work in financial services, the kind where a
@@ -36,8 +65,12 @@ proposes one of three outcomes:
 - REVIEW: a person looks first.
 - BLOCK: do not post.
 
-Every exception carries its dollars at risk and age, and a unit-tested ranking orders them BLOCK first, then
-dollars, then age. The queue file and the monthly CFO report in the spec were not built.
+Every exception carries its dollars at risk and age. `r2c report --queue` turns a run's saved outputs into a ranked
+review queue (`queue.csv`: BLOCK first, then dollars, then age, with the next step and the narrative for each item)
+and a CFO exception report (`cfo_report.md`: remit-to-cash tie-out by payment month, exceptions by type, payer
+concentration, top of the queue). Both come from saved outputs only, and the release gate checks they still match.
+Holdout examples: [`queue.csv`](./runs/release/holdout/queue.csv),
+[`cfo_report.md`](./runs/release/holdout/cfo_report.md).
 
 ## How it works
 | Step | Who does it | Control |
@@ -86,40 +119,50 @@ The system never posts cash, writes off a balance, adds a modifier, rebills or c
 - **Dev, release run** (`release/dev`, 30 cases): items routed to a person 38/111 (expected 38/111); gates 6 PASS / 0 FAIL / 0 SKIPPED; false AUTO_CLEARs 0; material-exception recall 3/3 (missed $0.00); exception precision 35/35, recall 35/35; paper-remit field accuracy 1502/1502; cited values valid 1117/1117; narratives kept 30/30.
 <!-- r2c:end headline -->
 
+### What a reviewer sees
+The top BLOCK item and the top REVIEW item with a narrative from the dev release run's `queue.csv`:
+
+<!-- r2c:begin sample -->
+- **Rank 1, BLOCK, EX09**, $222.64 at risk, 24 days old, payer Lakeshore Mutual Health Plan (fictional). Detail: duplicate remittance, not counted again. Next step: Confirm the duplicate and make sure the payment is posted only once.
+- **Rank 6, REVIEW, EX06**, $645.84 at risk, 45 days old, payer Pinecrest Auto Casualty Mutual (fictional). Detail: no deposit inside the window. Next step: Look for the deposit in the bank records; if it has not arrived, follow up with the payer.
+  > Remittance dev-030-r1 from Pinecrest Auto Casualty Mutual (fictional) shows a check payment of 645.84 dated 2026-10-06 (trace number 107756), but no bank deposit appeared inside the matching window. As of 2026-11-20 the item is 45 days old, with 645.84 at risk, and it was flagged under rule 6.3.3 as exception EX06 for review. Next step: look for the deposit in the bank records; if it has not arrived, follow up with the payer.
+<!-- r2c:end sample -->
+
 ### Version over version
 Dev and holdout rows come from separate runs on separate splits. I never average them.
 
 <!-- r2c:begin versions -->
-| Version | Split | Change (failure it targeted) | False AUTO_CLEARs | Material recall | Missed $ | Remit-claim P | Remit-claim R | Remit-deposit P | Remit-deposit R | Exception P | Exception R | Field accuracy | Model cost / doc (incl. narratives) | Latency / case |
+| Version | Split | Change (failure it targeted) | False AUTO_CLEARs | Material recall | Missed $ | Remit-claim P | Remit-claim R | Remit-deposit P | Remit-deposit R | Exception P | Exception R | Field accuracy | Model cost / doc (all docs, incl. narratives) | Latency / case |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | v1 baseline (`001`) | dev | Haiku reads paper remits with code-verified cites; deterministic 835 path, recon and rules | 0 ($0.00) | 3/3 | $0.00 | 78/78 | 78/78 | 28/28 | 28/28 | 35/35 | 35/35 | 2625/2625 | $0.0012 | 8.1s |
 | v1 + narratives (`002`) | dev | review narratives added (not a targeted fix); this run surfaced the modifier-cite false alarms | 0 ($0.00) | 3/3 | $0.00 | 78/78 | 78/78 | 28/28 | 28/28 | 35/37 | 35/35 | 2625/2625 | $0.0044 | 7.7s |
 | v2 (fix 1) (`003`) | dev | modifier cites verified on the printed value, whole tokens (D-026), targeting the false alarms ([regression](tests/test_regression_modifier_cites.py)) | 0 ($0.00) | 3/3 | $0.00 | 78/78 | 78/78 | 28/28 | 28/28 | 35/35 | 35/35 | 2625/2625 | $0.0044 | 7.7s |
 | v2 release run (`release/dev`) | dev | release candidate pipeline (unchanged since c404c4b); harness and tooling changes only | 0 ($0.00) | 3/3 | $0.00 | 78/78 | 78/78 | 28/28 | 28/28 | 35/35 | 35/35 | 2625/2625 | $0.0044 | 7.6s |
+| v2 on Sonnet (comparison, not adopted) (`release/compare-sonnet-dev`) | dev | extraction on claude-sonnet-5-5 instead of Haiku, narratives off; D-007's bigger-model question, dev only | 0 ($0.00) | 3/3 | $0.00 | 78/78 | 78/78 | 28/28 | 28/28 | 35/35 | 35/35 | 2625/2625 | $0.0183 | 8.0s |
 | v2 holdout, single run (`holdout-rc1`) | holdout | none: the frozen holdout, run once on release candidate c404c4b | 0 ($0.00) | 2/2 | $0.00 | 54/54 | 54/54 | 19/19 | 19/19 | 22/23 | 22/22 | 1869/1870 | $0.0046 | 8.9s |
 <!-- r2c:end versions -->
 
 ### By difficulty tag
 <!-- r2c:begin tags -->
-| Tag | v1 baseline (dev) | v1 + narratives (dev) | v2 (fix 1) (dev) | v2 release run (dev) | v2 holdout, single run (holdout) |
-|---|---|---|---|---|---|
-| cash_not_received | fields 164/164; exc. recall 4/4 | fields 164/164; exc. recall 4/4 | fields 164/164; exc. recall 4/4 | fields 164/164; exc. recall 4/4 | fields 67/67; exc. recall 2/2 |
-| clean | fields 293/293; exc. recall 0/0 | fields 293/293; exc. recall 0/0 | fields 293/293; exc. recall 0/0 | fields 293/293; exc. recall 0/0 | fields 180/180; exc. recall 0/0 |
-| conflicting_totals | fields 187/187; exc. recall 4/4 | fields 187/187; exc. recall 4/4 | fields 187/187; exc. recall 4/4 | fields 187/187; exc. recall 4/4 | fields 238/238; exc. recall 6/6 |
-| duplicate_remit | fields 120/120; exc. recall 1/1 | fields 120/120; exc. recall 1/1 | fields 120/120; exc. recall 1/1 | fields 120/120; exc. recall 1/1 | fields 134/134; exc. recall 1/1 |
-| full_denial | fields 282/282; exc. recall 12/12 | fields 282/282; exc. recall 12/12 | fields 282/282; exc. recall 12/12 | fields 282/282; exc. recall 12/12 | fields 187/187; exc. recall 9/9 |
-| kx_threshold_denial | fields 215/215; exc. recall 8/8 | fields 215/215; exc. recall 8/8 | fields 215/215; exc. recall 8/8 | fields 215/215; exc. recall 8/8 | fields 120/120; exc. recall 6/6 |
-| lockbox_aggregate | fields 201/201; exc. recall 4/4 | fields 201/201; exc. recall 4/4 | fields 201/201; exc. recall 4/4 | fields 201/201; exc. recall 4/4 | fields 111/111; exc. recall 0/0 |
-| missing_field | fields 67/67; exc. recall 2/2 | fields 67/67; exc. recall 2/2 | fields 67/67; exc. recall 2/2 | fields 67/67; exc. recall 2/2 | fields 67/67; exc. recall 2/2 |
-| multi_claim_remit | fields 2320/2320; exc. recall 27/27 | fields 2320/2320; exc. recall 27/27 | fields 2320/2320; exc. recall 27/27 | fields 2320/2320; exc. recall 27/27 | fields 1668/1669; exc. recall 16/16 |
-| multi_page_table | fields 404/404; exc. recall 0/0 | fields 404/404; exc. recall 0/0 | fields 404/404; exc. recall 0/0 | fields 404/404; exc. recall 0/0 | fields 427/427; exc. recall 0/0 |
-| ocr_degraded | fields 127/127; exc. recall 1/1 | fields 127/127; exc. recall 1/1 | fields 127/127; exc. recall 1/1 | fields 127/127; exc. recall 1/1 | fields 80/81; exc. recall 0/0 |
-| partial_pay | fields 289/289; exc. recall 3/3 | fields 289/289; exc. recall 3/3 | fields 289/289; exc. recall 3/3 | fields 289/289; exc. recall 3/3 | fields 53/53; exc. recall 0/0 |
-| patient_resp | fields 81/81; exc. recall 0/0 | fields 81/81; exc. recall 0/0 | fields 81/81; exc. recall 0/0 | fields 81/81; exc. recall 0/0 | fields 53/53; exc. recall 0/0 |
-| recoupment_cross_remit | fields 221/221; exc. recall 2/2 | fields 221/221; exc. recall 2/2 | fields 221/221; exc. recall 2/2 | fields 221/221; exc. recall 2/2 | fields 228/228; exc. recall 2/2 |
-| reversal_correction | fields 143/143; exc. recall 1/1 | fields 143/143; exc. recall 1/1 | fields 143/143; exc. recall 1/1 | fields 143/143; exc. recall 1/1 | not in split |
-| split_deposit | fields 97/97; exc. recall 0/0 | fields 97/97; exc. recall 0/0 | fields 97/97; exc. recall 0/0 | fields 97/97; exc. recall 0/0 | fields 97/97; exc. recall 0/0 |
-| unapplied_cash | fields 134/134; exc. recall 4/4 | fields 134/134; exc. recall 4/4 | fields 134/134; exc. recall 4/4 | fields 134/134; exc. recall 4/4 | fields 67/67; exc. recall 2/2 |
+| Tag | v1 baseline (dev) | v1 + narratives (dev) | v2 (fix 1) (dev) | v2 release run (dev) | v2 on Sonnet (comparison, not adopted) (dev) | v2 holdout, single run (holdout) |
+|---|---|---|---|---|---|---|
+| cash_not_received | fields 164/164; exc. recall 4/4 | fields 164/164; exc. recall 4/4 | fields 164/164; exc. recall 4/4 | fields 164/164; exc. recall 4/4 | fields 164/164; exc. recall 4/4 | fields 67/67; exc. recall 2/2 |
+| clean | fields 293/293; exc. recall 0/0 | fields 293/293; exc. recall 0/0 | fields 293/293; exc. recall 0/0 | fields 293/293; exc. recall 0/0 | fields 293/293; exc. recall 0/0 | fields 180/180; exc. recall 0/0 |
+| conflicting_totals | fields 187/187; exc. recall 4/4 | fields 187/187; exc. recall 4/4 | fields 187/187; exc. recall 4/4 | fields 187/187; exc. recall 4/4 | fields 187/187; exc. recall 4/4 | fields 238/238; exc. recall 6/6 |
+| duplicate_remit | fields 120/120; exc. recall 1/1 | fields 120/120; exc. recall 1/1 | fields 120/120; exc. recall 1/1 | fields 120/120; exc. recall 1/1 | fields 120/120; exc. recall 1/1 | fields 134/134; exc. recall 1/1 |
+| full_denial | fields 282/282; exc. recall 12/12 | fields 282/282; exc. recall 12/12 | fields 282/282; exc. recall 12/12 | fields 282/282; exc. recall 12/12 | fields 282/282; exc. recall 12/12 | fields 187/187; exc. recall 9/9 |
+| kx_threshold_denial | fields 215/215; exc. recall 8/8 | fields 215/215; exc. recall 8/8 | fields 215/215; exc. recall 8/8 | fields 215/215; exc. recall 8/8 | fields 215/215; exc. recall 8/8 | fields 120/120; exc. recall 6/6 |
+| lockbox_aggregate | fields 201/201; exc. recall 4/4 | fields 201/201; exc. recall 4/4 | fields 201/201; exc. recall 4/4 | fields 201/201; exc. recall 4/4 | fields 201/201; exc. recall 4/4 | fields 111/111; exc. recall 0/0 |
+| missing_field | fields 67/67; exc. recall 2/2 | fields 67/67; exc. recall 2/2 | fields 67/67; exc. recall 2/2 | fields 67/67; exc. recall 2/2 | fields 67/67; exc. recall 2/2 | fields 67/67; exc. recall 2/2 |
+| multi_claim_remit | fields 2320/2320; exc. recall 27/27 | fields 2320/2320; exc. recall 27/27 | fields 2320/2320; exc. recall 27/27 | fields 2320/2320; exc. recall 27/27 | fields 2320/2320; exc. recall 27/27 | fields 1668/1669; exc. recall 16/16 |
+| multi_page_table | fields 404/404; exc. recall 0/0 | fields 404/404; exc. recall 0/0 | fields 404/404; exc. recall 0/0 | fields 404/404; exc. recall 0/0 | fields 404/404; exc. recall 0/0 | fields 427/427; exc. recall 0/0 |
+| ocr_degraded | fields 127/127; exc. recall 1/1 | fields 127/127; exc. recall 1/1 | fields 127/127; exc. recall 1/1 | fields 127/127; exc. recall 1/1 | fields 127/127; exc. recall 1/1 | fields 80/81; exc. recall 0/0 |
+| partial_pay | fields 289/289; exc. recall 3/3 | fields 289/289; exc. recall 3/3 | fields 289/289; exc. recall 3/3 | fields 289/289; exc. recall 3/3 | fields 289/289; exc. recall 3/3 | fields 53/53; exc. recall 0/0 |
+| patient_resp | fields 81/81; exc. recall 0/0 | fields 81/81; exc. recall 0/0 | fields 81/81; exc. recall 0/0 | fields 81/81; exc. recall 0/0 | fields 81/81; exc. recall 0/0 | fields 53/53; exc. recall 0/0 |
+| recoupment_cross_remit | fields 221/221; exc. recall 2/2 | fields 221/221; exc. recall 2/2 | fields 221/221; exc. recall 2/2 | fields 221/221; exc. recall 2/2 | fields 221/221; exc. recall 2/2 | fields 228/228; exc. recall 2/2 |
+| reversal_correction | fields 143/143; exc. recall 1/1 | fields 143/143; exc. recall 1/1 | fields 143/143; exc. recall 1/1 | fields 143/143; exc. recall 1/1 | fields 143/143; exc. recall 1/1 | not in split |
+| split_deposit | fields 97/97; exc. recall 0/0 | fields 97/97; exc. recall 0/0 | fields 97/97; exc. recall 0/0 | fields 97/97; exc. recall 0/0 | fields 97/97; exc. recall 0/0 | fields 97/97; exc. recall 0/0 |
+| unapplied_cash | fields 134/134; exc. recall 4/4 | fields 134/134; exc. recall 4/4 | fields 134/134; exc. recall 4/4 | fields 134/134; exc. recall 4/4 | fields 134/134; exc. recall 4/4 | fields 67/67; exc. recall 2/2 |
 <!-- r2c:end tags -->
 
 ## What failed and what I changed
@@ -134,9 +177,13 @@ Dev and holdout rows come from separate runs on separate splits. I never average
   than guess, the missing-field rule raised EX12, and the claim went to REVIEW where the answer was AUTO_CLEAR. Nothing
   was filled and nothing was wrongly cleared. A guessed 37.53 would have failed the cite check anyway, because the
   text layer does not contain it. Dev never showed this: its watermark letters only landed on otherwise empty lines.
-  I first guessed the blank-column prompt rule (D-025); the saved raw response ruled that out. A fix means cleaning
-  watermark characters out of numbers before the cite check, plus a new release candidate and a second holdout run,
-  and that needs approval.
+  I first guessed the blank-column prompt rule (D-025); the saved raw response ruled that out. The fix I would ship as
+  release candidate 2: strip known watermark characters out of numeric tokens in code, keep the cite check strict on
+  the cleaned token, add a dev case with this layout as the regression, then one more holdout run. That run needs
+  approval.
+- **Did a bigger model help? Not on dev.** Extraction on `claude-sonnet-5-5` matched Haiku on every dev measure at
+  many times the cost (see the version table). Dev cannot separate the two, so the question stays open for inputs
+  like the watermark case. Trying Sonnet on that holdout document would count as a holdout run and needs approval.
 - Dev never separated one version from another: field accuracy on dev was perfect in every run. The holdout is the
   real measure. Failure write-ups: [`docs/FAILURE_TAXONOMY.md`](./docs/FAILURE_TAXONOMY.md) and
   [`docs/PHASE7_HOLDOUT.md`](./docs/PHASE7_HOLDOUT.md).
@@ -156,22 +203,39 @@ Dev and holdout rows come from separate runs on separate splits. I never average
 - Synthetic data throughout. The 835s are simplified and generated, with no real X12 compliance or clearinghouse
   variation.
 - Paper remits are generated PDFs with a text layer. `ocr_degraded` varies the layout only; the pixels are clean. A
-  scan with no text layer is refused, because there is no OCR.
+  scan with no text layer is refused, because there is no OCR. An OCR path would need word-level confidence carried
+  into the cite check, cites against OCR word boxes, and a confidence floor below which a value counts as missing.
 - Narratives are checked for unsupported numbers and nothing else. Nobody scored whether each one names the right
   cause and next step, because the judge was cut.
-- Not built: underpayment against contracted rates (EX11), the queue file, the monthly CFO report, and human
-  review (no reviewer, resolution log or reason codes). Earlier scorecards say review was simulated and the CFO
-  report unit-tested; both statements were wrong, and the harness text is corrected.
-- Not run: the planned Sonnet extraction comparison (D-007) and the LLM judge, both cut (D-029).
+- Not built: underpayment against contracted rates (EX11) and human review (no reviewer, resolution log or reason
+  codes). Earlier scorecards say review was simulated and the CFO report unit-tested. Both statements were wrong when
+  written, and the harness text is corrected. The queue and CFO report were built afterwards, from saved outputs.
+- Not run: the LLM judge (D-029). The Sonnet extraction comparison ran on dev only (D-030).
+- Reuse is untested. `evalkit/` holds no healthcare logic, but I have not built a second workflow on it.
 - One holdout run on a small split. I measured run-to-run variance on dev only.
 - Before the independent verifier ran, the build agent reproduced the holdout scorecard in a clean clone. Both are on
   record.
+
+## What changes with a client
+- The rules get signed off first. `golden/v1/CONVENTIONS.md` and the decisions log are the artifacts a controller
+  signs, and any later change goes through the approval policy in spec section 11.
+- The holdout comes from the client's own labelled remits. A model or prompt upgrade means a new release candidate
+  and a new holdout run; model IDs and prompt hashes are already recorded in every run manifest.
+- The resolution log gets built: reviewer, reason code and timestamp on every REVIEW and BLOCK item.
+- OCR and real X12 variation come in, with their own failure tests.
+- AUTO_CLEAR starts narrow and widens only while false AUTO_CLEARs stay at zero on the client's data.
+- Sizing comes from their numbers: remits per month, minutes per manual tie-out, and the share that can AUTO_CLEAR at
+  zero false clears on their holdout. This benchmark supplies only that last figure, and only for synthetic data.
+- I would start discovery by sitting with two posters through a close and pulling a month of remits, deposits and the
+  suspense account, to replace this build's premises with measured ones.
 
 ## What I took from it
 - Checking citations in code cost little and caught real errors. It also raised false alarms, and those became the
   one targeted fix.
 - A perfect dev score said more about the dev set than about the extractor. The one holdout miss came from a layout
   dev never exercised.
+- My first diagnosis of the holdout miss was wrong. The saved raw model response settled it in minutes, which is why
+  every run keeps one.
 - The gates and approval records slowed me down more than once: pushes, deletions and holdout access all stopped
   until a decision was written down. They also kept a second holdout run from happening by accident.
 

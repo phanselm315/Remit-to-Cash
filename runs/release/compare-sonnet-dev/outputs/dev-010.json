@@ -1,0 +1,257 @@
+{
+  "bundle_id": "dev-010",
+  "as_of": "2026-11-20",
+  "extraction": [
+    {
+      "doc_id": "dev-010-r1",
+      "format": "835",
+      "payer_name": "Federal Senior Benefit Program (simulated)",
+      "payee_npi": "1094929139",
+      "payment_method": "EFT",
+      "payment_amount": "222.62",
+      "trace_number": "177015447432",
+      "payment_date": "2026-10-30",
+      "claims": [
+        {
+          "payer_claim_ref": "PCR00100473",
+          "patient_ctrl_no": "CLM-100022",
+          "patient_acct": "PATIENT-0023",
+          "status": "paid",
+          "charge": "474.00",
+          "paid": "202.76",
+          "patient_resp": "50.68",
+          "dos_from": "2026-09-29",
+          "claim_adjustments": [],
+          "lines": [
+            {
+              "seq": 1,
+              "cpt": "97140",
+              "modifiers": [
+                "GP",
+                "KX",
+                "59"
+              ],
+              "units": 2,
+              "charge": "84.00",
+              "allowed": "44.91",
+              "paid": "35.93",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "45",
+                  "amount": "39.09"
+                },
+                {
+                  "group": "PR",
+                  "carc": "2",
+                  "amount": "8.98"
+                }
+              ]
+            },
+            {
+              "seq": 2,
+              "cpt": "97112",
+              "modifiers": [
+                "GP",
+                "KX"
+              ],
+              "units": 3,
+              "charge": "144.00",
+              "allowed": "77.00",
+              "paid": "61.60",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "45",
+                  "amount": "67.00"
+                },
+                {
+                  "group": "PR",
+                  "carc": "2",
+                  "amount": "15.40"
+                }
+              ]
+            },
+            {
+              "seq": 3,
+              "cpt": "97110",
+              "modifiers": [
+                "GP",
+                "KX"
+              ],
+              "units": 2,
+              "charge": "90.00",
+              "allowed": "48.12",
+              "paid": "38.50",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "45",
+                  "amount": "41.88"
+                },
+                {
+                  "group": "PR",
+                  "carc": "2",
+                  "amount": "9.62"
+                }
+              ]
+            },
+            {
+              "seq": 4,
+              "cpt": "97530",
+              "modifiers": [
+                "GP",
+                "KX"
+              ],
+              "units": 3,
+              "charge": "156.00",
+              "allowed": "83.41",
+              "paid": "66.73",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "45",
+                  "amount": "72.59"
+                },
+                {
+                  "group": "PR",
+                  "carc": "2",
+                  "amount": "16.68"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "payer_claim_ref": "PCR00100495",
+          "patient_ctrl_no": "CLM-100023",
+          "patient_acct": "PATIENT-0024",
+          "status": "paid",
+          "charge": "339.00",
+          "paid": "19.86",
+          "patient_resp": "4.96",
+          "dos_from": "2026-10-12",
+          "claim_adjustments": [],
+          "lines": [
+            {
+              "seq": 1,
+              "cpt": "97530",
+              "modifiers": [
+                "GP"
+              ],
+              "units": 3,
+              "charge": "156.00",
+              "allowed": "0.00",
+              "paid": "0.00",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "119",
+                  "amount": "156.00"
+                }
+              ]
+            },
+            {
+              "seq": 2,
+              "cpt": "97110",
+              "modifiers": [
+                "GP",
+                "KX"
+              ],
+              "units": 3,
+              "charge": "135.00",
+              "allowed": "0.00",
+              "paid": "0.00",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "50",
+                  "amount": "135.00"
+                }
+              ]
+            },
+            {
+              "seq": 3,
+              "cpt": "97112",
+              "modifiers": [
+                "GP"
+              ],
+              "units": 1,
+              "charge": "48.00",
+              "allowed": "24.82",
+              "paid": "19.86",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "45",
+                  "amount": "23.18"
+                },
+                {
+                  "group": "PR",
+                  "carc": "2",
+                  "amount": "4.96"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "provider_adjustments": []
+    }
+  ],
+  "provenance": {},
+  "claim_links": [
+    {
+      "remit_id": "dev-010-r1",
+      "payer_claim_ref": "PCR00100473",
+      "claim_id": "CLM-100022",
+      "rule": "6.2.1"
+    },
+    {
+      "remit_id": "dev-010-r1",
+      "payer_claim_ref": "PCR00100495",
+      "claim_id": "CLM-100023",
+      "rule": "6.2.1"
+    }
+  ],
+  "offset_links": [],
+  "deposit_links": [
+    {
+      "remit_id": "dev-010-r1",
+      "deposit_id": "DEP-100010",
+      "rule": "6.3.1"
+    }
+  ],
+  "in_transit": [],
+  "exceptions": [
+    {
+      "type": "EX03",
+      "entity": "dev-010-r1|PCR00100495|2",
+      "dollars_at_risk": "135.00",
+      "disposition": "REVIEW",
+      "rule_id": "EX03",
+      "age_days": 21,
+      "detail": "denied, CARC 50"
+    },
+    {
+      "type": "EX10",
+      "entity": "dev-010-r1|PCR00100495|1",
+      "dollars_at_risk": "156.00",
+      "disposition": "REVIEW",
+      "rule_id": "EX10",
+      "age_days": 21,
+      "detail": "threshold denial, KX missing, rebill candidate (system never adds it)"
+    }
+  ],
+  "dispositions": {
+    "claim_payments": {
+      "dev-010-r1|PCR00100473": "AUTO_CLEAR",
+      "dev-010-r1|PCR00100495": "REVIEW"
+    },
+    "deposits": {
+      "DEP-100010": "AUTO_CLEAR"
+    }
+  },
+  "usage": [],
+  "latency_s": 0.0030276000034064054
+}

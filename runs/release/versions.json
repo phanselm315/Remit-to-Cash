@@ -25,6 +25,12 @@
     "scorecard": "runs/release/dev/scorecard.json"
   },
   {
+    "key": "sonnet",
+    "label": "v2 on Sonnet (comparison, not adopted)",
+    "change": "extraction on claude-sonnet-5-5 instead of Haiku, narratives off; D-007's bigger-model question, dev only",
+    "scorecard": "runs/release/compare-sonnet-dev/scorecard.json"
+  },
+  {
     "key": "holdout",
     "label": "v2 holdout, single run",
     "change": "none: the frozen holdout, run once on release candidate c404c4b",

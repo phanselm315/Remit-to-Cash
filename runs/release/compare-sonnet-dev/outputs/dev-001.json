@@ -1,0 +1,97 @@
+{
+  "bundle_id": "dev-001",
+  "as_of": "2026-11-20",
+  "extraction": [
+    {
+      "doc_id": "dev-001-r1",
+      "format": "835",
+      "payer_name": "Great Plains Care Alliance (fictional)",
+      "payee_npi": "1653554951",
+      "payment_method": "EFT",
+      "payment_amount": "95.19",
+      "trace_number": "911214586485",
+      "payment_date": "2026-10-19",
+      "claims": [
+        {
+          "payer_claim_ref": "PCR00100040",
+          "patient_ctrl_no": "CLM-100001",
+          "patient_acct": "PATIENT-0002",
+          "status": "paid",
+          "charge": "141.00",
+          "paid": "95.19",
+          "patient_resp": "0.00",
+          "dos_from": "2026-09-21",
+          "claim_adjustments": [],
+          "lines": [
+            {
+              "seq": 1,
+              "cpt": "97112",
+              "modifiers": [
+                "GP"
+              ],
+              "units": 2,
+              "charge": "96.00",
+              "allowed": "64.81",
+              "paid": "64.81",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "45",
+                  "amount": "31.19"
+                }
+              ]
+            },
+            {
+              "seq": 2,
+              "cpt": "97110",
+              "modifiers": [
+                "GP"
+              ],
+              "units": 1,
+              "charge": "45.00",
+              "allowed": "30.38",
+              "paid": "30.38",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "45",
+                  "amount": "14.62"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "provider_adjustments": []
+    }
+  ],
+  "provenance": {},
+  "claim_links": [
+    {
+      "remit_id": "dev-001-r1",
+      "payer_claim_ref": "PCR00100040",
+      "claim_id": "CLM-100001",
+      "rule": "6.2.1"
+    }
+  ],
+  "offset_links": [],
+  "deposit_links": [
+    {
+      "remit_id": "dev-001-r1",
+      "deposit_id": "DEP-100001",
+      "rule": "6.3.1"
+    }
+  ],
+  "in_transit": [],
+  "exceptions": [],
+  "dispositions": {
+    "claim_payments": {
+      "dev-001-r1|PCR00100040": "AUTO_CLEAR"
+    },
+    "deposits": {
+      "DEP-100001": "AUTO_CLEAR"
+    }
+  },
+  "usage": [],
+  "latency_s": 0.0031291998457163572
+}

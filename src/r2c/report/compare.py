@@ -48,7 +48,7 @@ def versions_table(rows: list[dict]) -> str:
         "Exception P",
         "Exception R",
         "Field accuracy",
-        "Model cost / doc (incl. narratives)",
+        "Model cost / doc (all docs, incl. narratives)",
         "Latency / case",
     ]
     out = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
@@ -138,11 +138,38 @@ def build_block(spend: dict) -> str:
     )
 
 
+QUEUE_SAMPLE = ROOT / "runs" / "release" / "dev" / "queue.csv"
+
+
+def sample_block(queue_csv: Path = QUEUE_SAMPLE) -> str:
+    """The top BLOCK item and the top REVIEW item that carries a narrative, as a reviewer sees them in queue.csv."""
+    import csv
+
+    with queue_csv.open(newline="", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    picks = [
+        next((r for r in rows if r["disposition"] == "BLOCK"), None),
+        next((r for r in rows if r["disposition"] == "REVIEW" and r["narrative"]), None),
+    ]
+    out = []
+    for r in picks:
+        if r is None:
+            continue
+        out.append(
+            f"- **Rank {r['rank']}, {r['disposition']}, {r['type']}**, ${r['dollars_at_risk']} at risk, "
+            f"{r['age_days']} days old, payer {r['payer'] or 'none'}. Detail: {r['detail']}. Next step: {r['next_step']}"
+        )
+        if r["narrative"]:
+            out.append(f"  > {r['narrative']}")
+    return "\n".join(out)
+
+
 def blocks(versions: Path = VERSIONS, spend_path: Path = SPEND) -> dict[str, str]:
     rows = load_versions(versions)
     spend = json.loads(spend_path.read_text(encoding="utf-8"))
     return {
         "build": build_block(spend),
+        "sample": sample_block() if QUEUE_SAMPLE.exists() else "",
         "headline": headline(rows, spend),
         "versions": versions_table(rows),
         "tags": tags_table(rows),

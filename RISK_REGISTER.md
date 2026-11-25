@@ -4,7 +4,7 @@ Likelihood and impact: H / M / L. Owner is who acts if it fires. Disposition: Op
 
 | ID | Risk | L | I | Mitigation | Owner | Disposition |
 |---|---|---|---|---|---|---|
-| R-01 | Ground truth shares a bug with the pipeline, so a wrong answer scores as right. | M | H | `expected/` built from world objects with separate code; import-isolation test; truth invariants checked before any run; mutation tests on gates. | Build | Open |
+| R-01 | Ground truth shares a bug with the pipeline, so a wrong answer scores as right. | M | H | `expected/` built from world objects with separate code; import-isolation test; truth invariants checked before any run; mutation tests on gates. | Build | Accepted with residual: the same build wrote the generator, expected outputs and pipeline, so the deterministic 835 path is a consistency check; paper extraction is the real measurement |
 | R-02 | Domain inaccuracy (835 balancing, CARC usage, KX threshold behavior) undermines credibility with a healthcare reader. | M | H | Limit to three PT cases; state simulated rules in the README; Peter reviews the rule table at spec approval; cite public X12/CMS concepts only at the level used. | Peter | Open |
 | R-03 | The headline reads as a generic extraction demo, not an FDPM workflow. | M | H | Lead README with the cash-application decision, dispositions, and false AUTO_CLEARs; extraction is one section. | Claude | Mitigated by spec |
 | R-04 | Overclaiming: implying cash recovered, production use, or misdescribing the author's other work. | M | H | Claim limits in spec §1; release check compares README numbers to the release scorecard. | Claude, Peter | Mitigated: claim limits in README and CASE_STUDY; employer reference removed (D-028) |

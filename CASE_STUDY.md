@@ -10,7 +10,9 @@ in the bank, and where it isn't, why, and who owns the fix? A PE-backed physical
 because every acquired clinic brings its own billing system, payers, cash processes, and bank accounts. I narrowed it to one recurring
 decision, the daily cash-application call, because a narrow decision has a defensible right answer. That let me build
 the ground truth before any model ran. The scenario is synthetic, and the spec says so ([`BUILD_SPEC.md`](./BUILD_SPEC.md)
-section 2).
+section 2). I chose healthcare on purpose: my background is private capital, PE-backed PT rollups live with this mess,
+and it let me show the method outside my home domain. With a client, discovery comes first: sit with two posters
+through a close, and pull a month of remits, deposits and the suspense account to measure what this build assumes.
 
 ## 2. Users and decision-makers
 - The rollup CFO is the buyer. The CFO needs cash tied out to remits by month, and exceptions ranked by dollars.
@@ -64,9 +66,12 @@ accuracy, cost and what was not tested. The README's results come straight from 
 
 ## 7. How it would be adopted and maintained
 This build stops at a measured benchmark, so adoption is a plan. A team would start with REVIEW-heavy operation and
-widen AUTO_CLEAR only as false AUTO_CLEARs stay at zero on their own data. Today a reviewer gets each exception
-record (type, dollars at risk, age, rule detail) and a narrative written from its facts. The queue file, the CFO
-report and a resolution log are not built; they are the next pieces a client team would need. The harness is the maintenance loop: each change ships with a regression test that fails
+widen AUTO_CLEAR only as false AUTO_CLEARs stay at zero on their own data. A reviewer gets a ranked `queue.csv` (each
+exception with dollars at risk, age, rule detail, next step and its narrative), and the CFO gets `cfo_report.md` with
+the remit-to-cash tie-out by month. Both are generated from saved outputs. The resolution log (reviewer, reason code,
+timestamp) is not built; it is the next piece a client team would need. Sizing comes from the client's own numbers:
+remits per month, minutes per manual tie-out, and the share that can AUTO_CLEAR at zero false clears on their holdout.
+The harness is the maintenance loop: each change ships with a regression test that fails
 before the fix, the scorecard is regenerated, and the release gate blocks on any FAIL or SKIPPED check. The reusable
 part is `evalkit/`, which knows nothing about healthcare. A second workflow, such as a bank reconciliation or a close
 checklist, would replace the schema, rules, prompts and golden set and keep the harness, the gates and the release
@@ -75,5 +80,9 @@ process. I have not built that second workflow, so the reuse is untested.
 ## What the numbers do not show
 Real remittances, scanned paper and real payer variation are untested. So is narrative quality beyond "contains no
 unsupported number", because I cut the LLM judge. Dev turned out too easy to separate one version from another. That
-makes the holdout's one conservative miss, on a degraded layout, the most useful result in the project. The README
-reports it next to everything else.
+makes the holdout's one conservative miss the most useful result in the project. A watermark letter landed inside a
+printed amount, the model left it blank, and the item went to a person. My first diagnosis was wrong; the saved raw
+response corrected it. The fix I would ship as release candidate 2 strips known watermark characters from numbers in
+code, keeps the cite check strict, adds a dev regression case, and takes one more holdout run with approval. A larger
+extraction model matched the baseline on dev at many times the cost, so dev cannot say whether it would have helped
+here. The README reports all of it.
