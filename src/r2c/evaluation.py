@@ -507,6 +507,8 @@ def evaluate(
         "n_cases": len(cases),
         "dataset_sha256": manifest_g["splits"][split]["aggregate_sha256"],
         "pipeline": pipeline_label,
+        # "regrade": saved outputs graded again; no pipeline, no model call (D-027)
+        "mode": "regrade" if predictions is not None else "run",
         "pipeline_ran": pipeline_ran,
         "gates": [g.to_json() for g in gates],
         "gate_summary": summarize(gates),
@@ -573,7 +575,7 @@ def evaluate(
         SCHEMA_VERSION,
         models=_models(),
         prompt_hashes=_prompts(),
-        extra={"pipeline": pipeline_label},
+        extra={"pipeline": pipeline_label, "mode": sc["mode"]},
     )
     sc["code_commit"] = manifest["code"]["commit"]
     sc["code_dirty"] = manifest["code"]["dirty"]

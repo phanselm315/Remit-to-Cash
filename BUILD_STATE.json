@@ -452,8 +452,38 @@
       ]
     }
   },
-  "approvals": [],
-  "holdout_runs": [],
+  "approvals": [
+    {
+      "item": "holdout_regrade",
+      "by": "Peter",
+      "date": "2026-11-25",
+      "decision": "Allow regrades of saved results",
+      "scope": "Predictions-only regrades of a recorded holdout run (r2c eval --split holdout --predictions DIR) are allowed after the run is recorded. A regrade runs no pipeline, calls no model, is labeled mode=regrade in its scorecard and manifest, and is never appended to holdout_runs. Pipeline holdout runs keep every guard (--confirm-holdout, Phase 6 passed, a second run needs approval).",
+      "source": "Peter's choice 'Allow regrades of saved results' on the project card 'How should the independent holdout verification work?', and his message of 2026-11-25T12:17:32Z: 'I approved recording hold out re-grade in building state approvals' (relayed by the project assistant); confirmed directly to the build session in his message 'I approve' at 2026-11-25T13:33:35Z",
+      "decision_record": "D-027"
+    }
+  ],
+  "holdout_runs": [
+    {
+      "run_id": "holdout-rc1",
+      "split": "holdout",
+      "code_commit": "c86b2c2cf0ca5da4433163074e25ab85f9887d3a",
+      "code_dirty": false,
+      "date_utc": "2026-11-25T06:15:35+00:00",
+      "dataset_sha256": "61e7a0e6a822fdad71bd8a573f60bb4b09a74a40cfc2ec71e9b8890ede1e8896",
+      "n_cases": 18,
+      "gates": {
+        "PASS": 6,
+        "FAIL": 0,
+        "SKIPPED": 0
+      },
+      "false_auto_clear": 0,
+      "cost_usd": 0.0974,
+      "extraction_cost_usd": 0.0303,
+      "narrative_cost_usd": 0.0671,
+      "note": "single holdout run for release candidate 1 (Phase 7), narratives on; a second run needs Peter's approval"
+    }
+  ],
   "tooling_notes": {
     "claude_code_docs_checked": "2026-11-25",
     "sources": [
