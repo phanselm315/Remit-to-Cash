@@ -22,6 +22,7 @@ Each entry: decision, rationale, who decided, reversibility. **Open** entries ne
 | D-016 | Python 3.12, pydantic v2, no database, JSON/CSV files, `Decimal` money. | Smallest dependency surface for a 3-day build. | Claude | Yes |
 | D-018 | Public README refers to the current firm generically ("an Office of the CFO skill suite I helped design at my current consulting firm, mostly in production"); no firm name, no client detail. | Accuracy without exposing employer or client information. | Peter, 2026-11-24 | Yes |
 | D-019 | The model reads paper remits only; 835s are parsed deterministically. | An LLM on structured X12 adds risk and no evidence. | Peter, 2026-11-24 | Yes |
+| D-020 | README carries a generated version-over-version comparison table (baseline, each targeted change, holdout), measured numbers only, by tag, with numerators and denominators. | Shows the iteration loop as evidence, which is the idea from the original healthcare draft, without its placeholder figures. | Peter, 2026-11-24 | Yes |
 | D-017 | Synthetic identifiers deliberately invalid (NPIs fail the check digit, unassigned TIN prefix, no patient names). | Makes accidental resemblance to a real entity detectable by a test. | Claude | Yes |
 
 ## Resolved questions

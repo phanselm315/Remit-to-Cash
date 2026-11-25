@@ -187,7 +187,7 @@ Command: `r2c eval --split dev|holdout --run-id <id>`. Writes `runs/<id>/` with 
 
 **No target accuracy numbers are set.** The README reports what the harness produced, including negative results.
 
-**Iteration loop:** baseline on dev → failure taxonomy → at most two targeted changes, each tied to a named failure and shipped with a regression case that fails without it → re-run dev → single holdout run at Phase 7. Holdout is run once per release candidate; a second holdout run requires approval and is reported.
+**Iteration loop:** baseline on dev → failure taxonomy → at most two targeted changes, each tied to a named failure and shipped with a regression case that fails without it → re-run dev → single holdout run at Phase 7. Each run is kept under `runs/` so the README comparison table (§14) can be regenerated from scorecards. Holdout is run once per release candidate; a second holdout run requires approval and is reported.
 
 ## 10. Architecture and repository
 
@@ -282,7 +282,8 @@ Each approval request states the decision, why it matters, options, a recommenda
 
 ## 14. Portfolio deliverables
 
-- **README:** Problem; users and workflow; approach and architecture; key decisions; evaluation method; measured results; failure analysis and iteration; controls and review boundaries; limitations and what was not tested; lessons, including negative results; reproduce in five commands.
+- **README:** Problem; users and workflow; approach and architecture; key decisions; evaluation method; measured results; a version-over-version comparison table (below); failure analysis and iteration; controls and review boundaries; limitations and what was not tested; lessons, including negative results; reproduce in five commands.
+- **Version comparison table (README, required):** one row per run in order: v1 baseline, then one row per targeted change (v2, v3), then the holdout run. Each row names the change and the failure it targeted, and links its regression case. Columns: false AUTO_CLEARs (count, dollars); material-exception recall (found / expected); missed dollars; remit-to-claim and remit-to-deposit match precision and recall (n / d); exception precision and recall (n / d); field accuracy (n / d); cost and latency per document. A second table breaks field accuracy and exception recall out by difficulty tag for each version, as n / d. Rules: every cell is generated from that run's `scorecard.json` (`r2c report --compare <run-ids>`), never typed; every rate shows its numerator and denominator; dev and holdout rows are labeled and never averaged together; a metric that got worse stays in the table and is discussed. If a version made no difference, the table says so.
 - **CASE_STUDY.md:** one page on the product decisions: why remit-to-cash, why these three edge cases, what the model is not allowed to do, what the numbers do and do not show.
 - **Interview lines (use only after the build supports each):** "I scoped a rollup's cash-application problem to one decision, locked the reconciliation rules and ground truth before building, and measured the model only where it does real work: reading paper remits and explaining exceptions. The gates, not the model, decide what can be posted, and the results include what failed."
 - A row in Finance-Engineering's `projects/` linking to this repo, added at release.
