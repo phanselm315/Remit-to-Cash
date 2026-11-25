@@ -586,7 +586,7 @@ def evaluate(
         SCHEMA_VERSION,
         models=_models(),
         prompt_hashes=_prompts(),
-        extra={"pipeline": pipeline_label, "mode": sc["mode"]},
+        extra={"pipeline": pipeline_label, "mode": sc["mode"], "ocr": _ocr_info()},
     )
     sc["code_commit"] = manifest["code"]["commit"]
     sc["code_dirty"] = manifest["code"]["dirty"]
@@ -664,6 +664,15 @@ def _bank_amounts(p: Path) -> dict[str, str]:
 
     with p.open(newline="", encoding="utf-8") as fh:
         return {row["deposit_id"]: row["amount"] for row in csv.DictReader(fh)}
+
+
+def _ocr_info() -> dict:
+    try:
+        from r2c.ingest.ocr import engine_info
+
+        return engine_info()
+    except Exception:
+        return {}
 
 
 def _models() -> dict:

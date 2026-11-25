@@ -45,7 +45,10 @@ def _check_pdf(rel: str, data: bytes) -> None:
             ocr = ocr_pdf(data)
         except OcrUnavailable as e:
             raise InventoryError(f"unparseable PDF: {rel} (no text layer; {e})") from e
-        if not any(t.strip() for t in ocr):
+        import re
+
+        # OCR on a blank or graphics-only page returns specks like "|" or "."; that is not readable text
+        if not any(re.search(r"[A-Za-z0-9]{2,}", t) for t in ocr):
             raise InventoryError(f"unparseable PDF: {rel} (no text layer, and OCR found no text)")
 
 
