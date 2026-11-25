@@ -1,0 +1,2 @@
+deposit_id,bank_account_id,date,amount,description,trace_ref
+DEP-100014,BA-03,2026-10-29,464.19,ACH CREDIT LAKESHORE MUT HCCLAIMPMT TRN 870906046070,870906046070

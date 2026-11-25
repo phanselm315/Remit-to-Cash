@@ -1,0 +1,70 @@
+"""r2c command line. Implemented so far: eval. Others arrive with their phases."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+STATE = ROOT / "BUILD_STATE.json"
+
+
+def _holdout_allowed(confirm: bool) -> tuple[bool, str]:
+    if not confirm:
+        return False, "holdout is frozen until Phase 7; pass --confirm-holdout in Phase 7 only"
+    state = json.loads(STATE.read_text()) if STATE.exists() else {}
+    phases = state.get("phases", {})
+    if phases.get("6", {}).get("status") != "passed":
+        return False, "holdout run requires Phase 6 passed in BUILD_STATE.json"
+    runs = state.get("holdout_runs", [])
+    approvals = [a for a in state.get("approvals", []) if a.get("item") == "second_holdout_run"]
+    if runs and not approvals:
+        return False, "a second holdout run requires a recorded approval (spec section 11)"
+    return True, ""
+
+
+def cmd_eval(a: argparse.Namespace) -> int:
+    from r2c.evaluation import evaluate
+
+    if a.split == "holdout":
+        ok, why = _holdout_allowed(a.confirm_holdout)
+        if not ok:
+            print(f"refused: {why}", file=sys.stderr)
+            return 2
+    sc = evaluate(
+        Path(a.golden).resolve(),
+        a.split,
+        a.run_id,
+        predictions=Path(a.predictions).resolve() if a.predictions else None,
+    )
+    gs = sc["gate_summary"]
+    print(
+        f"run {a.run_id}: {sc['n_cases']} cases; gates PASS {gs['PASS']} FAIL {gs['FAIL']} "
+        f"SKIPPED {gs['SKIPPED']}; false AUTO_CLEAR {sc['false_auto_clear']['count']}; "
+        f"wrote runs/{a.run_id}/"
+    )
+    if a.split == "holdout":
+        state = json.loads(STATE.read_text())
+        state.setdefault("holdout_runs", []).append(a.run_id)
+        STATE.write_text(json.dumps(state, indent=2) + "\n")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="r2c")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    e = sub.add_parser("eval", help="grade a run against the golden set")
+    e.add_argument("--split", choices=["dev", "holdout"], required=True)
+    e.add_argument("--run-id", required=True)
+    e.add_argument("--golden", default=str(ROOT / "golden" / "v1"))
+    e.add_argument("--predictions", help="grade saved RunOutput JSON files (<case_id>.json) instead of running")
+    e.add_argument("--confirm-holdout", action="store_true")
+    e.set_defaults(fn=cmd_eval)
+    a = ap.parse_args(argv)
+    return a.fn(a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
