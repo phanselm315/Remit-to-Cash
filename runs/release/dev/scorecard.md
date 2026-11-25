@@ -1,6 +1,6 @@
 # Scorecard: run `release/dev` (dev split, 30 cases)
 
-Generated from `scorecard.json`. Dataset `8a2f08d1ae4333eb...`, code `8100278148b5`, pipeline: r2c.pipeline.run_bundle.
+Generated from `scorecard.json`. Dataset `8a2f08d1ae4333eb...`, code `0d6457911e10`, pipeline: r2c.pipeline.run_bundle.
 
 ## 1. Gate results: 6 PASS, 0 FAIL, 0 SKIPPED
 

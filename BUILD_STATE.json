@@ -3,14 +3,14 @@
     "path": "BUILD_SPEC.md",
     "version": "0.1.0",
     "sha256_locked": "4c9bbff9692985d3cdafb6415985b4e17c95069c6474d99d79f4069f77834c3b",
-    "locked_at_commit": "adda6b278819b2a23d143e5428dd4e473b327c83",
+    "locked_at_commit": "518949041dc9afdaf5df3bddaa4dff1b7aa0ffdc",
     "locked_by": "PR #1 merged by Peter, 2026-11-24"
   },
   "phases": {
     "0": {
       "status": "passed",
       "checked_utc": "2026-11-25T03:34:27+00:00",
-      "base_commit": "adda6b278819b2a23d143e5428dd4e473b327c83",
+      "base_commit": "518949041dc9afdaf5df3bddaa4dff1b7aa0ffdc",
       "checks": [
         {
           "check": "spec unchanged since approval",
@@ -44,7 +44,7 @@
     "harness": {
       "status": "passed",
       "checked_utc": "2026-11-25T03:47:30+00:00",
-      "base_commit": "7232afcebbe454d7886493c43cf554a9f796a5dc",
+      "base_commit": "dde59360b3334236034d128c0f74e240066f4dca",
       "checks": [
         {
           "check": "eval harness self-tests and gate mutation tests",
@@ -85,7 +85,7 @@
     "1": {
       "status": "passed",
       "checked_utc": "2026-11-25T03:34:54+00:00",
-      "base_commit": "adda6b278819b2a23d143e5428dd4e473b327c83",
+      "base_commit": "518949041dc9afdaf5df3bddaa4dff1b7aa0ffdc",
       "checks": [
         {
           "check": "truth invariants + regeneration matches manifest (dev and holdout)",
@@ -138,7 +138,7 @@
     "2": {
       "status": "passed",
       "checked_utc": "2026-11-25T03:47:33+00:00",
-      "base_commit": "7232afcebbe454d7886493c43cf554a9f796a5dc",
+      "base_commit": "dde59360b3334236034d128c0f74e240066f4dca",
       "checks": [
         {
           "check": "spec unchanged since approval",
@@ -209,7 +209,7 @@
     "3": {
       "status": "passed",
       "checked_utc": "2026-11-25T04:17:59+00:00",
-      "base_commit": "fdb23e27323a76a80bfbbb18479dc98ffa6ea7bc",
+      "base_commit": "3cae8a7016111fb5cc612214761bb27b58cfe6ae",
       "checks": [
         {
           "check": "spec unchanged since approval",
@@ -254,7 +254,7 @@
           "cmd": "python tools/check_all.py --run-complete 001",
           "exit_code": 0,
           "output_tail": [
-            "run 001: 30 dev cases, code 3da4f12bea42, gates PASS 6 FAIL 0 SKIPPED 0, cost $0.0434"
+            "run 001: 30 dev cases, code 887034cb6e2d, gates PASS 6 FAIL 0 SKIPPED 0, cost $0.0434"
           ]
         },
         {
@@ -271,7 +271,7 @@
           "cmd": "python tools/check_all.py --run-complete 002 --require-narratives",
           "exit_code": 0,
           "output_tail": [
-            "run 002: 30 dev cases, code fdb23e27323a, gates PASS 6 FAIL 0 SKIPPED 0, cost $0.1525, narratives kept 30/30"
+            "run 002: 30 dev cases, code 3cae8a701611, gates PASS 6 FAIL 0 SKIPPED 0, cost $0.1525, narratives kept 30/30"
           ]
         },
         {
@@ -295,7 +295,7 @@
     "4": {
       "status": "passed",
       "checked_utc": "2026-11-25T04:59:08+00:00",
-      "base_commit": "26916ba15ae15eccd2cc29956b7fcdb02d2f6234",
+      "base_commit": "2e5cff9d05b1f911d6e4f3890f4cf02af09230e3",
       "checks": [
         {
           "check": "spec unchanged since approval",
@@ -318,10 +318,10 @@
         },
         {
           "check": "fix 1: modifier cites verified on the printed value, whole tokens (D-026): regression test fails before the fix",
-          "cmd": "python tools/check_all.py --fails-before 26916ba15ae15eccd2cc29956b7fcdb02d2f6234 tests/test_regression_modifier_cites.py",
+          "cmd": "python tools/check_all.py --fails-before 2e5cff9d05b1f911d6e4f3890f4cf02af09230e3 tests/test_regression_modifier_cites.py",
           "exit_code": 0,
           "output_tail": [
-            "at 26916ba15ae1^: pytest exit 1: 2 failed, 3 passed in 0.95s",
+            "at 2e5cff9d05b1^: pytest exit 1: 2 failed, 3 passed in 0.95s",
             "regression test fails before the fix: OK"
           ]
         },
@@ -349,7 +349,7 @@
           "cmd": "python tools/check_all.py --run-complete 003 --require-narratives",
           "exit_code": 0,
           "output_tail": [
-            "run 003: 30 dev cases, code 26916ba15ae1, gates PASS 6 FAIL 0 SKIPPED 0, cost $0.1525, narratives kept 30/30"
+            "run 003: 30 dev cases, code 2e5cff9d05b1, gates PASS 6 FAIL 0 SKIPPED 0, cost $0.1525, narratives kept 30/30"
           ]
         },
         {
@@ -373,7 +373,7 @@
     "6": {
       "status": "passed",
       "checked_utc": "2026-11-25T05:05:38+00:00",
-      "base_commit": "464f31f337230f01af288291c2c24b2adb2dfdcb",
+      "base_commit": "415ac1160dd4ffdd4a88d21b278c4292d40502d0",
       "checks": [
         {
           "check": "spec unchanged since approval",
@@ -454,7 +454,7 @@
     "8": {
       "status": "passed",
       "checked_utc": "2026-11-25T14:12:32+00:00",
-      "base_commit": "c9ad115f20b729f87afc5afe5e64149396ad2920",
+      "base_commit": "1354d89e3bf9460d7d715f0402587340ebb9a6df",
       "checks": [
         {
           "check": "release gate (spec section 12) exits 0",
@@ -485,7 +485,7 @@
     {
       "run_id": "holdout-rc1",
       "split": "holdout",
-      "code_commit": "c86b2c2cf0ca5da4433163074e25ab85f9887d3a",
+      "code_commit": "c404c4b7fd7d78d8ecdcf5e3c734ef1689fc5a83",
       "code_dirty": false,
       "date_utc": "2026-11-25T06:15:35+00:00",
       "dataset_sha256": "61e7a0e6a822fdad71bd8a573f60bb4b09a74a40cfc2ec71e9b8890ede1e8896",

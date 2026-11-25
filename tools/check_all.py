@@ -25,7 +25,7 @@ PY = sys.executable
 PHASE4_FIXES = [
     (
         "fix 1: modifier cites verified on the printed value, whole tokens (D-026)",
-        "26916ba15ae15eccd2cc29956b7fcdb02d2f6234",
+        "2e5cff9d05b1f911d6e4f3890f4cf02af09230e3",
         "tests/test_regression_modifier_cites.py",
     ),
 ]

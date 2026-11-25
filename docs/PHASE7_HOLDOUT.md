@@ -1,6 +1,6 @@
 # Phase 7: holdout run and verifier reproduction
 
-Release candidate 1 is commit `c86b2c2` (main after PR #5). The holdout was run once, as `holdout-rc1`, with
+Release candidate 1 is commit `c404c4b` (main after PR #5). The holdout was run once, as `holdout-rc1`, with
 narratives on, on 2026-11-25. It was generated with a separate seed and stayed frozen until this run. A second
 holdout run needs Peter's approval (spec section 11).
 
@@ -8,7 +8,7 @@ holdout run needs Peter's approval (spec section 11).
 Every number below comes from that run's `scorecard.json`. Dev and holdout are reported side by side and never
 averaged together.
 
-| Metric | Dev run 003 (30 cases, `26916ba`) | Holdout rc1 (18 cases, `c86b2c2`) |
+| Metric | Dev run 003 (30 cases, `2e5cff9`) | Holdout rc1 (18 cases, `c404c4b`) |
 |---|---|---|
 | Gates (PASS/FAIL/SKIPPED) | 6/0/0 | 6/0/0 |
 | False AUTO_CLEARs | 0 ($0.00) | 0 ($0.00) |
@@ -46,7 +46,7 @@ printed allowed amount to be absent. Confirming this would mean reading the hold
 did not do. This is the first holdout-only failure class, and Phase 8 should disclose it.
 
 ## Verifier reproduction
-- Fresh clone of the GitHub repo at `c86b2c2` in a temporary folder outside the project, with its own virtual
+- Fresh clone of the GitHub repo at `c404c4b` in a temporary folder outside the project, with its own virtual
   environment built from the pins. The spec hash check passed. The clone had no `.env` and made no API calls.
 - Input: the 18 saved per-case outputs (`runs/holdout-rc1/outputs/*.json`) as `--predictions`.
 - Result: `scorecard.json` matches the original on `n_cases`, `dataset_sha256`, `gates`, `gate_summary`,
@@ -60,7 +60,7 @@ did not do. This is the first holdout-only failure class, and Phase 8 should dis
   that independent pass. The independent pass below closes this caveat.
 
 ## Independent verifier (spec section 11, Phase 7)
-On 2026-11-25 a fresh subagent ran the check. It was given only `BUILD_SPEC.md`, a clean clone at `d2b242e`
+On 2026-11-25 a fresh subagent ran the check. It was given only `BUILD_SPEC.md`, a clean clone at `0955cf5`
 (outside the project folder, no `.env`, no API key in its environment), the saved `holdout-rc1` run files, and the
 documented CLI regrade command. It was not told the build session's conclusions. The regrade path was enabled by
 D-027, under Peter's recorded `holdout_regrade` approval.
@@ -73,7 +73,7 @@ D-027, under Peter's recorded `holdout_regrade` approval.
   material (2/2, $0.00 missed), matching (54/54, 2/2, 19/19), exceptions, dispositions, every field-accuracy leaf,
   and `failures.jsonl` (0 differences).
 - Differences, all expected for a regrade and none of them a correctness measure (18 of about 400 leaves):
-  - run id, pipeline label, `mode`, and code commit (`c86b2c2` vs. `d2b242e`);
+  - run id, pipeline label, `mode`, and code commit (`c404c4b` vs. `0955cf5`);
   - grading-only latency;
   - narratives (SKIPPED in the regrade; recorded 18/18), with their cost removed from the total. Extraction cost
     and tokens match, but they are carried from the saved outputs.
@@ -81,7 +81,7 @@ D-027, under Peter's recorded `holdout_regrade` approval.
   - The recorded `scorecard.md` has the same content as `render_markdown(scorecard.json)`; only the line endings
     differ (CRLF on disk, LF from the function).
   - The recorded dataset hash equals the clone's `golden/v1/manifest.json` holdout hash.
-  - `c86b2c2` is an ancestor of `d2b242e`, and between them `src/r2c` changed only in `cli.py` and
+  - `c404c4b` is an ancestor of `0955cf5`, and between them `src/r2c` changed only in `cli.py` and
     `evaluation.py` (`mode`). Grading logic and prompt hashes are unchanged.
 - Not reproducible from saved outputs: the pipeline itself and the model calls, latency, the 18 narratives and
   their number check, the actual model identities (the manifest reads them from config), and the LLM judge (not

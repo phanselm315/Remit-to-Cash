@@ -21,13 +21,13 @@
   {
     "key": "release_dev",
     "label": "v2 release run",
-    "change": "release candidate pipeline (unchanged since c86b2c2); harness and tooling changes only",
+    "change": "release candidate pipeline (unchanged since c404c4b); harness and tooling changes only",
     "scorecard": "runs/release/dev/scorecard.json"
   },
   {
     "key": "holdout",
     "label": "v2 holdout, single run",
-    "change": "none: the frozen holdout, run once on release candidate c86b2c2",
+    "change": "none: the frozen holdout, run once on release candidate c404c4b",
     "scorecard": "runs/release/holdout/scorecard.json"
   }
 ]

@@ -53,7 +53,7 @@ The system never posts cash, writes off a balance, adds a modifier, rebills or c
   - G4: no value filled where the document has none.
   - G5: every deposit link points at a real deposit.
   - G6: every value the model extracted cites a span that contains it.
-- The holdout stayed frozen until Phase 7 and ran once, on release candidate `c86b2c2`. A separate verifier agent
+- The holdout stayed frozen until Phase 7 and ran once, on release candidate `c404c4b`. A separate verifier agent
   got only the spec, a clean clone and the saved outputs. It reproduced the scorecard with no model calls
   ([`docs/PHASE7_HOLDOUT.md`](./docs/PHASE7_HOLDOUT.md)).
 
@@ -76,8 +76,8 @@ Dev and holdout rows come from separate runs on separate splits. I never average
 | v1 baseline (`001`) | dev | Haiku reads paper remits with code-verified cites; deterministic 835 path, recon and rules | 0 ($0.00) | 3/3 | $0.00 | 78/78 | 78/78 | 28/28 | 28/28 | 35/35 | 35/35 | 2625/2625 | $0.0012 | 8.1s |
 | v1 + narratives (`002`) | dev | review narratives added (not a targeted fix); this run surfaced the modifier-cite false alarms | 0 ($0.00) | 3/3 | $0.00 | 78/78 | 78/78 | 28/28 | 28/28 | 35/37 | 35/35 | 2625/2625 | $0.0044 | 7.7s |
 | v2 (fix 1) (`003`) | dev | modifier cites verified on the printed value, whole tokens (D-026), targeting the false alarms ([regression](tests/test_regression_modifier_cites.py)) | 0 ($0.00) | 3/3 | $0.00 | 78/78 | 78/78 | 28/28 | 28/28 | 35/35 | 35/35 | 2625/2625 | $0.0044 | 7.7s |
-| v2 release run (`release/dev`) | dev | release candidate pipeline (unchanged since c86b2c2); harness and tooling changes only | 0 ($0.00) | 3/3 | $0.00 | 78/78 | 78/78 | 28/28 | 28/28 | 35/35 | 35/35 | 2625/2625 | $0.0044 | 7.6s |
-| v2 holdout, single run (`holdout-rc1`) | holdout | none: the frozen holdout, run once on release candidate c86b2c2 | 0 ($0.00) | 2/2 | $0.00 | 54/54 | 54/54 | 19/19 | 19/19 | 22/23 | 22/22 | 1869/1870 | $0.0046 | 8.9s |
+| v2 release run (`release/dev`) | dev | release candidate pipeline (unchanged since c404c4b); harness and tooling changes only | 0 ($0.00) | 3/3 | $0.00 | 78/78 | 78/78 | 28/28 | 28/28 | 35/35 | 35/35 | 2625/2625 | $0.0044 | 7.6s |
+| v2 holdout, single run (`holdout-rc1`) | holdout | none: the frozen holdout, run once on release candidate c404c4b | 0 ($0.00) | 2/2 | $0.00 | 54/54 | 54/54 | 19/19 | 19/19 | 22/23 | 22/22 | 1869/1870 | $0.0046 | 8.9s |
 <!-- r2c:end versions -->
 
 ### By difficulty tag

@@ -1,6 +1,6 @@
 # Scorecard: run `holdout-rc1` (holdout split, 18 cases)
 
-Generated from `scorecard.json`. Dataset `61e7a0e6a822fdad...`, code `c86b2c2cf0ca`, pipeline: r2c.pipeline.run_bundle.
+Generated from `scorecard.json`. Dataset `61e7a0e6a822fdad...`, code `c404c4b7fd7d`, pipeline: r2c.pipeline.run_bundle.
 
 ## 1. Gate results: 6 PASS, 0 FAIL, 0 SKIPPED
 

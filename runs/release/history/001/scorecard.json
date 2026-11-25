@@ -687,6 +687,6 @@
     "Holdout split: frozen until Phase 7; this run is dev only.",
     "Review narratives (step 7) and the LLM judge: not scored in this run."
   ],
-  "code_commit": "3da4f12bea4213d86e3d43bf7a50bfd60594bd3c",
+  "code_commit": "887034cb6e2d262536f58bcc98be55bec7ebf6af",
   "code_dirty": false
 }

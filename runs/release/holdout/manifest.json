@@ -2,7 +2,7 @@
   "run_id": "holdout-rc1",
   "created_utc": "2026-11-25T06:15:35+00:00",
   "code": {
-    "commit": "c86b2c2cf0ca5da4433163074e25ab85f9887d3a",
+    "commit": "c404c4b7fd7d78d8ecdcf5e3c734ef1689fc5a83",
     "dirty": false
   },
   "dataset": {

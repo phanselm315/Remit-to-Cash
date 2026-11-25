@@ -32,7 +32,7 @@ No field errors, missed exceptions, wrong dollars, matching errors, filled value
 fields in either run. With 1502/1502 paper fields correct twice, dev is not discriminating; the holdout (Phase 7) is
 the real test, and the dev-tuned prompt rule (D-025) should be kept in mind when reading it.
 
-## After fix 1: runs 003 and 004 (same commit 26916ba, dev)
+## After fix 1: runs 003 and 004 (same commit 2e5cff9, dev)
 
 | Run | Gates P/F/S | False AUTO_CLEAR | Material recall | Exception precision | Exception recall | Dispositions agree | Paper fields | Cites valid | Narratives kept | Cost |
 |---|---|---|---|---|---|---|---|---|---|---|

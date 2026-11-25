@@ -692,6 +692,6 @@
     "Queue ranking order and the CFO report are unit-tested, not scored here.",
     "Review narratives (step 7): graded only by the deterministic number check; cause, evidence and next step are not scored (the LLM judge, Phase 5, is on the cut line)."
   ],
-  "code_commit": "c86b2c2cf0ca5da4433163074e25ab85f9887d3a",
+  "code_commit": "c404c4b7fd7d78d8ecdcf5e3c734ef1689fc5a83",
   "code_dirty": false
 }

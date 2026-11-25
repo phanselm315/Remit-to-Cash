@@ -704,6 +704,6 @@
     "Holdout split: frozen until Phase 7; this run is dev only.",
     "Review narratives (step 7): graded only by the deterministic number check; cause, evidence and next step are not scored (the LLM judge, Phase 5, is on the cut line)."
   ],
-  "code_commit": "8100278148b5fd84095112e245df909084bfd85a",
+  "code_commit": "0d6457911e1067cfe1465a6af18df27332c76dc5",
   "code_dirty": false
 }
