@@ -2,7 +2,8 @@
 tail of their output in BUILD_STATE.json. A phase is `passed` only when every command exits 0; a narrative
 "done" never counts (R-13).
 
-Usage: python tools/check_all.py --phase 0|1|harness|2 [--no-record]
+Usage: python tools/check_all.py --phase 0|1|harness|2|3 [--no-record]
+       python tools/check_all.py --run-complete <run_id>   # a recorded full dev run, scorecard rendered from JSON
 """
 
 from __future__ import annotations
@@ -62,7 +63,61 @@ PHASES: dict[str, list[tuple[str, list[str]]]] = {
         ("lint", [PY, "-m", "ruff", "check", "."]),
         ("types", [PY, "-m", "mypy", "src/r2c", "evalkit", "data_gen", "tools"]),
     ],
+    "3": [
+        ("spec unchanged since approval", [PY, "tools/check_all.py", "--spec-hash"]),
+        (
+            "golden set unchanged (regeneration matches manifest)",
+            [PY, "-m", "data_gen.generate", "--verify", "golden/v1"],
+        ),
+        (
+            "paper extraction: cites, EX12, spend cap, API failures (fake model, no network)",
+            [PY, "-m", "pytest", "-q", "tests/test_paper_extract.py"],
+        ),
+        ("full test suite", [PY, "-m", "pytest", "-q"]),
+        (
+            "baseline run 001: full dev run completed on committed code; scorecard.md generated from scorecard.json",
+            [PY, "tools/check_all.py", "--run-complete", "001"],
+        ),
+        ("lint", [PY, "-m", "ruff", "check", "."]),
+        ("types", [PY, "-m", "mypy", "src/r2c", "evalkit", "data_gen", "tools"]),
+    ],
 }
+
+
+def run_complete(run_id: str) -> int:
+    """A dev run counts as complete when every dev case was graded, the run's code was a clean commit in this
+    branch's history, and scorecard.md is exactly what evalkit renders from scorecard.json."""
+    sys.path.insert(0, str(ROOT))
+    from evalkit.scorecard import render_markdown
+
+    d = ROOT / "runs" / run_id
+    problems: list[str] = []
+    need = ("scorecard.json", "scorecard.md", "failures.jsonl", "costs.json", "manifest.json")
+    missing = [f for f in need if not (d / f).exists()]
+    if missing:
+        print(f"run {run_id}: missing {missing}")
+        return 1
+    sc = json.loads((d / "scorecard.json").read_text())
+    n_dev = len(list((ROOT / "golden" / "v1" / "dev").glob("*/case.json")))
+    if sc["split"] != "dev" or sc["n_cases"] != n_dev:
+        problems.append(f"split {sc['split']} with {sc['n_cases']} cases; expected dev with {n_dev}")
+    if not sc.get("pipeline_ran") or sc["pipeline"] != "r2c.pipeline.run_bundle":
+        problems.append("scorecard is not from a pipeline run")
+    commit = sc.get("code_commit")
+    if not commit or sc.get("code_dirty"):
+        problems.append(f"code commit {commit} dirty={sc.get('code_dirty')}")
+    elif subprocess.run(["git", "merge-base", "--is-ancestor", commit, "HEAD"], cwd=ROOT).returncode != 0:
+        problems.append(f"code commit {commit[:12]} is not in this branch's history")
+    if (d / "scorecard.md").read_text() != render_markdown(sc):
+        problems.append("scorecard.md differs from render_markdown(scorecard.json)")
+    gs = sc["gate_summary"]
+    print(
+        f"run {run_id}: {sc['n_cases']} dev cases, code {str(commit)[:12]}, gates PASS {gs['PASS']} FAIL {gs['FAIL']} "
+        f"SKIPPED {gs['SKIPPED']}, cost ${sc['cost_latency']['cost_usd']:.4f}"
+    )
+    for pr in problems:
+        print(f"  PROBLEM: {pr}")
+    return 1 if problems else 0
 
 
 def sha(p: Path) -> str:
@@ -136,7 +191,10 @@ def main() -> int:
     ap.add_argument("--no-record", action="store_true")
     ap.add_argument("--spec-hash", action="store_true")
     ap.add_argument("--deps", action="store_true")
+    ap.add_argument("--run-complete", metavar="RUN_ID")
     a = ap.parse_args()
+    if a.run_complete:
+        return run_complete(a.run_complete)
     if a.spec_hash:
         return spec_hash()
     if a.deps:
