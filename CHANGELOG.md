@@ -9,3 +9,16 @@
 - Schema v1 (`src/r2c/schema`): domain entities with provenance, and the RunOutput contract.
 - Deterministic eval harness: domain-free `evalkit/` plus `r2c eval`; scorecard, failures, costs, manifest per run.
 - Privacy scan (`tools/privacy_scan.py`) with a hashed private deny-list.
+- Phase 2: deterministic core. 835 parser with segment provenance (`src/r2c/ingest`), remit-to-claim matching,
+  reversals, duplicates and invariants R1 to R4 (`src/r2c/recon`), cash reconciliation kept separate (EFT trace,
+  unique exact check shapes, in-transit), exception rules and dispositions (`src/r2c/exceptions`),
+  `r2c.pipeline.run_bundle`. Paper remits raise "extraction not configured" until Phase 3.
+- 835 parser reads the patient account by its `MI` qualifier in NM1*QC rather than by fixed position, because the
+  renderer writes one extra empty element there. Golden data is unchanged.
+- Grader is stricter: exception dollars or disposition mismatches, item-disposition mismatches and in-transit
+  mismatches are now failure rows in `failures.jsonl`, not only ratios on the scorecard. Mutation testing found
+  that a downgraded EX05/EX09 disposition otherwise left no failure row.
+- Tests: unit tests for the core (`tests/test_core_units.py`), golden reproduction on all 15 dev 835 cases and 11
+  mutations, each killed by the graded run or the unit suite (`tests/test_pipeline_835.py`). Phase 2 exit added to
+  `tools/check_all.py`.
+- `.env` stays gitignored; `.env.example` is tracked; the guard hook blocks force-adding `.env`.

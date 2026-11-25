@@ -47,8 +47,14 @@ def test_oracle_scores_perfectly(tmp_path, oracle):
     assert [md.index(h) for h in order] == sorted(md.index(h) for h in order)
 
 
-def test_missing_pipeline_is_never_a_pass(tmp_path):
-    sc = run(tmp_path, None, "null")  # stub pipeline raises NotImplementedError
+def test_missing_pipeline_is_never_a_pass(tmp_path, monkeypatch):
+    import r2c.pipeline
+
+    def stub(inputs_dir):
+        raise NotImplementedError("stub pipeline")
+
+    monkeypatch.setattr(r2c.pipeline, "run_bundle", stub)
+    sc = run(tmp_path, None, "null")
     assert gate(sc, "G1")["status"] == "FAIL"
     assert all(g["status"] == "SKIPPED" for g in sc["gates"][1:])
     assert sc["exceptions"]["overall"]["recall"]["n"] == 0

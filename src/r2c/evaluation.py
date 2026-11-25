@@ -245,6 +245,13 @@ def evaluate(
             failures.append({"case_id": cid, "kind": "case_error", "detail": err, "tags": tags})
             continue
 
+        # in-transit remits (spec 6.3): a disagreement is a failure row, never only a ratio
+        exp_it, pred_it = sorted(exp.get("in_transit", [])), sorted(out.get("in_transit", []))
+        if exp_it != pred_it:
+            failures.append(
+                {"case_id": cid, "kind": "in_transit_mismatch", "expected": exp_it, "predicted": pred_it, "tags": tags}
+            )
+
         # cash kept separate: every predicted deposit link must name a real deposit record
         for x in out["deposit_links"]:
             if x["deposit_id"] not in bank:
@@ -300,6 +307,31 @@ def evaluate(
         sum(_money_eq(ex_exp[k]["dollars_at_risk"], ex_pred[k]["dollars_at_risk"]) for k in found), len(found)
     )
     disp_agree = Ratio(sum(ex_exp[k]["disposition"] == ex_pred[k]["disposition"] for k in found), len(found))
+    for k in found:
+        if not _money_eq(ex_exp[k]["dollars_at_risk"], ex_pred[k]["dollars_at_risk"]):
+            failures.append(
+                {
+                    "case_id": k[0],
+                    "kind": "exception_dollars_mismatch",
+                    "type": k[1],
+                    "entity": k[2],
+                    "expected": ex_exp[k]["dollars_at_risk"],
+                    "predicted": ex_pred[k]["dollars_at_risk"],
+                    "tags": case_tags[k[0]],
+                }
+            )
+        if ex_exp[k]["disposition"] != ex_pred[k]["disposition"]:
+            failures.append(
+                {
+                    "case_id": k[0],
+                    "kind": "exception_disposition_mismatch",
+                    "type": k[1],
+                    "entity": k[2],
+                    "expected": ex_exp[k]["disposition"],
+                    "predicted": ex_pred[k]["disposition"],
+                    "tags": case_tags[k[0]],
+                }
+            )
     missed = [k for k in ex_exp if k not in ex_pred]
     for k in missed:
         failures.append(
@@ -343,6 +375,19 @@ def evaluate(
         for k in sorted(false_ac)
     ]
     failures += [{"kind": "false_auto_clear", **i} for i in fa_items]
+    # every other item-disposition disagreement (including a missing or extra item) is also a failure row
+    for k in sorted(set(items_exp) | set(items_pred)):
+        e, p = items_exp.get(k, "(not an item)"), items_pred.get(k, "(none)")
+        if e != p and k not in false_ac:
+            failures.append(
+                {
+                    "case_id": k[0],
+                    "kind": "item_disposition_mismatch",
+                    "item": f"{k[1]}:{k[2]}",
+                    "expected": e,
+                    "predicted": p,
+                }
+            )
     labels = ("AUTO_CLEAR", "REVIEW", "BLOCK")
     confusion: dict[str, Counter] = defaultdict(Counter)
     for k, e in items_exp.items():
