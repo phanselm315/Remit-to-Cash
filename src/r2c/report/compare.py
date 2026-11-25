@@ -9,8 +9,10 @@ from what this module generates.
 
 from __future__ import annotations
 
+import datetime as dt
 import json
 import re
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -120,10 +122,31 @@ def headline(rows: list[dict], spend: dict) -> str:
             f"{_nd(sc['fields']['provenance']['valid'])}; {narr}."
         )
 
+    return "\n".join([line("Holdout, single run", ho), line("Dev, release run", dev)])
+
+
+def _utc(ts: str) -> dt.datetime:
+    return dt.datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(dt.UTC)
+
+
+def build_facts(root: Path = ROOT) -> dict[str, str]:
+    """Start of the build (author date of the first commit in history) and its end (the recorded Phase 8 exit,
+    the passed release gate), both from tracked records."""
+    first = subprocess.run(
+        ["git", "log", "--reverse", "--format=%aI"], cwd=root, capture_output=True, text=True, check=True
+    ).stdout.split()[0]
+    state = json.loads((root / "BUILD_STATE.json").read_text(encoding="utf-8"))
+    return {"start": first, "end": state["phases"]["8"]["checked_utc"]}
+
+
+def build_block(spend: dict, facts: dict[str, str]) -> str:
+    start, end = _utc(facts["start"]), _utc(facts["end"])
+    hours = (end - start).total_seconds() / 3600
+    fmt = "%Y-%m-%d %H:%M UTC"
     return "\n".join(
         [
-            line("Holdout, single run", ho),
-            line("Dev, release run", dev),
+            f"- **Build time**: {hours:.1f} hours elapsed, from the first commit ({start.strftime(fmt)}) to the passed "
+            f"release gate ({end.strftime(fmt)}). Elapsed time includes waits for approvals.",
             f"- **Model spend for the whole build**: ${spend['total_usd']:.2f} over {spend['calls']} calls "
             f"(extraction ${spend['by_step'].get('extract', 0):.2f}, narratives "
             f"${spend['by_step'].get('narrative', 0):.2f}) against a ${spend['cap_usd']:.0f} cap.",
@@ -131,10 +154,15 @@ def headline(rows: list[dict], spend: dict) -> str:
     )
 
 
-def blocks(versions: Path = VERSIONS, spend_path: Path = SPEND) -> dict[str, str]:
+def blocks(versions: Path = VERSIONS, spend_path: Path = SPEND, facts: dict[str, str] | None = None) -> dict[str, str]:
     rows = load_versions(versions)
     spend = json.loads(spend_path.read_text(encoding="utf-8"))
-    return {"headline": headline(rows, spend), "versions": versions_table(rows), "tags": tags_table(rows)}
+    return {
+        "build": build_block(spend, facts or build_facts()),
+        "headline": headline(rows, spend),
+        "versions": versions_table(rows),
+        "tags": tags_table(rows),
+    }
 
 
 # The body may be empty (a block not yet filled): "begin -->\n<!-- r2c:end".

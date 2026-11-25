@@ -7,7 +7,7 @@ trust. Each section answers one product question from this project's actual arti
 ## 1. How I found the problem
 I started from the question a rollup's CFO and sponsor ask every month: is the cash we were told we were paid actually
 in the bank, and where it isn't, why, and who owns the fix? A PE-backed physical therapy rollup makes that question sharp,
-because every acquired clinic brings its own payers, posting habits and bank accounts. I narrowed it to one recurring
+because every acquired clinic brings its own billing system, payers, cash processes, and bank accounts. I narrowed it to one recurring
 decision, the daily cash-application call, because a narrow decision has a defensible right answer. That let me build
 the ground truth before any model ran. The scenario is synthetic, and the spec says so ([`BUILD_SPEC.md`](./BUILD_SPEC.md)
 section 2).

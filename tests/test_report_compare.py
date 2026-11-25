@@ -36,9 +36,11 @@ def test_blocks_come_from_scorecards_and_fill_round_trips(tmp_path, monkeypatch)
     (tmp_path / "s.json").write_text(
         json.dumps({"total_usd": 0.5, "calls": 9, "by_step": {"extract": 0.2}, "cap_usd": 20})
     )
-    gen = compare.blocks(tmp_path / "v.json", tmp_path / "s.json")
+    facts = {"start": "2026-11-25T02:33:31Z", "end": "2026-11-25T14:12:32+00:00"}
+    gen = compare.blocks(tmp_path / "v.json", tmp_path / "s.json", facts)
     assert "3/4" in gen["versions"] and "$0.0100" in gen["versions"]  # total cost / documents
-    assert "Holdout, single run" in gen["headline"] and "$0.50" in gen["headline"]
+    assert "Holdout, single run" in gen["headline"]
+    assert "11.7 hours elapsed" in gen["build"] and "$0.50 over 9 calls" in gen["build"]
     doc = "intro\n<!-- r2c:begin versions -->\nold\n<!-- r2c:end versions -->\nend\n"
     filled = compare.fill(doc, gen)
     assert compare.read_blocks(filled)["versions"] == gen["versions"]

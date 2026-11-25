@@ -8,6 +8,11 @@ The results below are scores on a frozen synthetic benchmark, and the commands a
 nothing about cash recovered, days in A/R, production use or regulatory status ([`BUILD_SPEC.md`](./BUILD_SPEC.md)
 section 1).
 
+<!-- r2c:begin build -->
+- **Build time**: 11.7 hours elapsed, from the first commit (2026-11-25 02:33 UTC) to the passed release gate (2026-11-25 14:12 UTC). Elapsed time includes waits for approvals.
+- **Model spend for the whole build**: $0.77 over 250 calls (extraction $0.26, narratives $0.51) against a $20 cap.
+<!-- r2c:end build -->
+
 ## What this shows for forward-deployed FS work
 I built it as a worked example of forward-deployed product work in financial services, the kind where a
 reconciliation, close or reporting workflow has to be made safe for an AI agent. It takes one reconciliation workflow from problem statement to a gated release. The model reads paper
@@ -73,7 +78,6 @@ The system never posts cash, writes off a balance, adds a modifier, rebills or c
 <!-- r2c:begin headline -->
 - **Holdout, single run** (`holdout-rc1`, 18 cases): gates 6 PASS / 0 FAIL / 0 SKIPPED; false AUTO_CLEARs 0; material-exception recall 2/2 (missed $0.00); exception precision 22/23, recall 22/22; paper-remit field accuracy 1104/1105; cited values valid 817/817; narratives kept 18/18.
 - **Dev, release run** (`release/dev`, 30 cases): gates 6 PASS / 0 FAIL / 0 SKIPPED; false AUTO_CLEARs 0; material-exception recall 3/3 (missed $0.00); exception precision 35/35, recall 35/35; paper-remit field accuracy 1502/1502; cited values valid 1117/1117; narratives kept 30/30.
-- **Model spend for the whole build**: $0.77 over 250 calls (extraction $0.26, narratives $0.51) against a $20 cap.
 <!-- r2c:end headline -->
 
 ### Version over version
