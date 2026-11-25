@@ -33,5 +33,8 @@
   accuracy 2625/2625 (pdf 1502/1502), provenance 1117/1117, cost $0.0434. Phase 3 exit added to
   `tools/check_all.py` (`--run-complete` checks a full dev run on committed code and that `scorecard.md` is rendered
   from `scorecard.json`).
+- Dev tuning disclosed (D-025): the extraction prompt's blank-column rule (row arithmetic decides which column a
+  printed amount belongs to; never fills the blank) was written after reading a dev PDF. Read holdout results with
+  that in mind. `.gitignore` also covers `**/.env` and `*.key`.
 - `.gitattributes`: hashed artifacts stay byte-identical on Windows checkouts.
 - `.env` stays gitignored; `.env.example` is tracked; the guard hook blocks force-adding `.env`.

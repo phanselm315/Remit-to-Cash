@@ -25,6 +25,8 @@ LONG_PROMPT_TOKENS = 100_000
 LONG_PROMPT_PRICING_USD_PER_MTOK: dict[str, tuple[float, float]] = {"claude-haiku-5-5": (0.50, 2.50)}
 EXTRACTION_EFFORT = "medium"  # output_config.effort; recorded in every usage row
 EXTRACTION_MAX_TOKENS = 32_000
+NARRATIVE_EFFORT = "low"  # short prose from given facts
+NARRATIVE_MAX_TOKENS = 2_000
 
 PROMPT_DIR = Path(__file__).resolve().parent / "prompts"
 

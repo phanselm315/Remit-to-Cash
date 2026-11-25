@@ -99,6 +99,18 @@ def render_markdown(sc: dict) -> str:
         f"Item dispositions agree: {_r(dp['agree'])}. Review burden (share of items routed to REVIEW or BLOCK): "
         f"run {_r(dp['review_burden_run'])}, golden {_r(dp['review_burden_expected'])}."
     )
+    nv = sc.get("narratives")
+    if nv:
+        L.append("")
+        if nv.get("status") == "RAN":
+            L.append(
+                f"Review narratives: kept {_r(nv['kept'])} after the number check; dropped for an unsupported number "
+                f"{nv['dropped_number_check']}, dropped for another reason {nv['dropped_other']}."
+            )
+            for d in nv["dropped"]:
+                L.append(f"- dropped: {d['case_id']} {d['type']} {d['entity']}: {d['reason']}")
+        else:
+            L.append(f"Review narratives: SKIPPED ({nv.get('why', '')}).")
     L.append("")
     labels = ["AUTO_CLEAR", "REVIEW", "BLOCK", "(none)"]
     L += _table(
@@ -135,6 +147,11 @@ def render_markdown(sc: dict) -> str:
         f"(${cl['cost_per_doc']:.4f} per document); tokens in {cl['input_tokens']}, out {cl['output_tokens']}. "
         f"Latency: total {cl['latency_s_total']:.2f}s, mean per case {cl['latency_s_mean']:.2f}s."
     )
+    if cl.get("narrative_cost_usd"):
+        L.append("")
+        L.append(
+            f"Narrative model cost ${cl['narrative_cost_usd']:.4f}; total model cost ${cl['total_cost_usd']:.4f}."
+        )
     L.append("")
 
     L.append("## 7. What was not tested")

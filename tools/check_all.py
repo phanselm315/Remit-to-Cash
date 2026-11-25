@@ -78,13 +78,21 @@ PHASES: dict[str, list[tuple[str, list[str]]]] = {
             "baseline run 001: full dev run completed on committed code; scorecard.md generated from scorecard.json",
             [PY, "tools/check_all.py", "--run-complete", "001"],
         ),
+        (
+            "review narratives: number check drops unsupported numbers, REVIEW only, spend cap (fake model)",
+            [PY, "-m", "pytest", "-q", "tests/test_narratives.py"],
+        ),
+        (
+            "run 002 with narratives: full dev run on committed code; narratives ran and were graded",
+            [PY, "tools/check_all.py", "--run-complete", "002", "--require-narratives"],
+        ),
         ("lint", [PY, "-m", "ruff", "check", "."]),
         ("types", [PY, "-m", "mypy", "src/r2c", "evalkit", "data_gen", "tools"]),
     ],
 }
 
 
-def run_complete(run_id: str) -> int:
+def run_complete(run_id: str, require_narratives: bool = False) -> int:
     """A dev run counts as complete when every dev case was graded, the run's code was a clean commit in this
     branch's history, and scorecard.md is exactly what evalkit renders from scorecard.json."""
     sys.path.insert(0, str(ROOT))
@@ -110,10 +118,17 @@ def run_complete(run_id: str) -> int:
         problems.append(f"code commit {commit[:12]} is not in this branch's history")
     if (d / "scorecard.md").read_text() != render_markdown(sc):
         problems.append("scorecard.md differs from render_markdown(scorecard.json)")
+    nv = sc.get("narratives") or {}
+    if require_narratives:
+        if nv.get("status") != "RAN" or not (d / "narratives.jsonl").exists():
+            problems.append(f"narratives did not run (status {nv.get('status')})")
+        elif len((d / "narratives.jsonl").read_text().splitlines()) != nv["kept"]["d"]:
+            problems.append("narratives.jsonl row count differs from the scorecard")
     gs = sc["gate_summary"]
     print(
         f"run {run_id}: {sc['n_cases']} dev cases, code {str(commit)[:12]}, gates PASS {gs['PASS']} FAIL {gs['FAIL']} "
-        f"SKIPPED {gs['SKIPPED']}, cost ${sc['cost_latency']['cost_usd']:.4f}"
+        f"SKIPPED {gs['SKIPPED']}, cost ${sc['cost_latency'].get('total_cost_usd', sc['cost_latency']['cost_usd']):.4f}"
+        + (f", narratives kept {nv['kept']['n']}/{nv['kept']['d']}" if nv.get("status") == "RAN" else "")
     )
     for pr in problems:
         print(f"  PROBLEM: {pr}")
@@ -192,9 +207,10 @@ def main() -> int:
     ap.add_argument("--spec-hash", action="store_true")
     ap.add_argument("--deps", action="store_true")
     ap.add_argument("--run-complete", metavar="RUN_ID")
+    ap.add_argument("--require-narratives", action="store_true")
     a = ap.parse_args()
     if a.run_complete:
-        return run_complete(a.run_complete)
+        return run_complete(a.run_complete, a.require_narratives)
     if a.spec_hash:
         return spec_hash()
     if a.deps:
