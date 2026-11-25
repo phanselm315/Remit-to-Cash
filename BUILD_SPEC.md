@@ -99,10 +99,15 @@ Rules: `missing` requires `v = None` and creates an open item. `assumed` is allo
 | ClaimPayment | payer_claim_ref, patient_ctrl_no, status (paid/denied/reversal), charge, paid, patient_resp | 1..n LinePayment, matched Claim |
 | LinePayment | cpt, modifiers, units, charge, allowed, paid | 0..n Adjustment (group CO/PR/OA/PI, CARC, amount) |
 | ProviderAdjustment | reason (WO offset, FB forward balance, other), ref_claim, amount | Remittance; links to original Claim when known |
-| Deposit | deposit_id, bank_account_id, date, amount, description, trace_ref | 0..n Remittance |
+| Deposit | deposit_id, bank_account_id, date, amount, description, trace_ref (nullable), payer_hint (nullable, parsed from description only) | 0..n Remittance |
 | Exception | ex_id, type, entity refs, dollars_at_risk, age_days, disposition, evidence[], rule_id | Any of the above |
 
-**Source precedence when documents disagree:** bank deposit > 835 payment (BPR/TRN) > paper remit total > claims ledger. A conflict is never resolved silently: both values are kept, the higher-precedence value drives matching, and the conflict becomes an exception.
+**Source precedence when documents disagree.** Precedence applies only within one reconciliation, never across the two:
+- *What was billed:* claims ledger.
+- *What the payer says it paid (remittance recon):* 835 > paper remit > claims ledger.
+- *What cash arrived (cash recon):* bank deposit only.
+
+A disagreement between a remittance amount and a deposit amount is never settled by precedence. It is EX08, and neither value overwrites the other. Within a reconciliation, both conflicting values are kept, the higher-precedence value drives matching, and the conflict becomes an exception.
 
 ## 6. Reconciliation rules (locked before any results)
 
@@ -116,39 +121,42 @@ Rules: `missing` requires `v = None` and creates an open item. `assumed` is allo
 ### 6.2 Remit to claim matching
 1. Exact on patient_ctrl_no = claim_id.
 2. Else exact on (patient_acct, dos_from, total charge, payer_id).
-3. Else candidate set by (patient_acct, payer_id, dos within ±3 days); one candidate and charge equal is a match tagged `derived` and goes to REVIEW; more than one is EX01.
-4. Reversal (status reversal) pairs with its original payment by payer_claim_ref; a reversal without a correction is an exception.
+3. Else candidate set by (patient_acct, payer_id, dos within ±3 days); one candidate with equal charge is a match tagged `derived` and raises EX01 (fallback match, needs confirmation); zero or more than one candidate is EX01 (unmatched or ambiguous).
+4. Reversal (status reversal) pairs with its original payment by payer_claim_ref; a reversal without a matching corrected payment in the bundle is EX04.
 5. A duplicate remit (same trace number and payment amount already seen) is EX09 and is not counted twice.
 
 ### 6.3 Remit payment to bank deposit matching
-1. EFT: trace_number equals the deposit trace_ref, amounts equal, deposit date within payment_date −1 to +5 business days.
-2. Checks (paper): candidate deposits for the payer within the same window. Allowed shapes: one-to-one; many remits to one deposit (lockbox aggregate) when a subset of open remits sums exactly to the deposit; one remit to many deposits (split) when deposits sum exactly to the remit. Subset search is bounded (max 8 items); beyond the bound the item is REVIEW, not guessed.
-3. A remit with no deposit inside the window is EX06 (cash not received). Inside the period end and the window still open, it is reported as in-transit, not as an exception.
+1. EFT: trace_number equals the deposit trace_ref and the deposit date is within payment_date −1 to +5 business days. Equal amounts make a match; unequal amounts are EX08 (rule 5).
+2. Checks (paper): candidates are unmatched check remits and unmatched deposits without a trace_ref, within the same window, narrowed by payer_hint only when the deposit has one. Allowed shapes: one-to-one; many remits to one deposit (lockbox aggregate) when a subset of open remits sums exactly to the deposit; one remit to many deposits (split) when deposits sum exactly to the remit. A shape is a match only if it is the unique exact solution; two or more exact solutions, or a search past the bound (max 8 items), leave the items unmatched and in REVIEW, not guessed.
+3. A remit with no deposit inside the window is EX06 (cash not received). Each bundle carries an `as_of` date; if the window is still open on `as_of`, the remit is reported as in-transit, not as an exception.
 4. A deposit with no remit is EX07 (unapplied cash).
 5. Amount mismatch on a trace match is EX08 with the residual.
 6. **An 835 payment amount is never treated as proof of a deposit.** Cash reconciliation results come only from deposit records.
+7. Matching metrics count links: each (remit_id, claim_id) or (remit_id, deposit_id) pair is one link, so split and aggregate shapes are scored link by link.
 
 ## 7. Exception taxonomy and dispositions
 
 | Code | Exception | Default disposition | Dollars at risk |
 |---|---|---|---|
-| EX01 | Remit claim not matched to a claim, or ambiguous | REVIEW | claim paid |
-| EX03 | Line or claim denied (non-threshold CARC) | REVIEW | denied charge, or allowed if known |
-| EX04 | Recoupment or offset (provider adjustment) | REVIEW | offset amount |
+| EX01 | Remit claim unmatched, ambiguous, or matched only by fallback rule 6.2.3 | REVIEW | claim paid |
+| EX03 | Line or claim denied (non-threshold CARC) | REVIEW | denied line charge |
+| EX04 | Recoupment, offset (provider adjustment), or uncorrected reversal | REVIEW | offset or reversed amount |
 | EX05 | Balancing failure R1 to R4 | BLOCK | absolute residual |
 | EX06 | Remit with no deposit after the window | REVIEW | payment amount |
 | EX07 | Deposit with no remit (unapplied cash) | REVIEW | deposit amount |
-| EX08 | Remit and deposit amounts differ | BLOCK | absolute residual |
+| EX08 | Trace-matched remit and deposit amounts differ | BLOCK | absolute residual |
 | EX09 | Duplicate remittance | BLOCK | payment amount |
 | EX10 | Threshold denial, KX missing | REVIEW | denied charge |
-| EX12 | Required field missing or extraction cite failed | REVIEW if missing, BLOCK if cite failed | affected amount |
 | EX11 | Underpayment against assumed rate (cut line) | REVIEW | expected − paid |
+| EX12 | Required field missing or extraction cite failed | REVIEW if missing, BLOCK if cite failed | affected amount |
 
-AUTO_CLEAR requires: matched by rule 6.2.1 or 6.2.2, all invariants pass, deposit matched by 6.3.1 or an exact 6.3.2 shape, and no exception on any linked entity. Anything else cannot auto-clear.
+AUTO_CLEAR requires: matched by rule 6.2.1 or 6.2.2, all invariants pass, deposit matched by 6.3.1 or a unique exact 6.3.2 shape, and no exception on any linked entity. Anything else cannot auto-clear.
+
+One line raises at most one denial exception: EX10 takes precedence over EX03.
 
 EX02 (claim unpaid past an aging threshold) is deferred; codes are not renumbered so later additions keep stable IDs.
 
-**Queue ranking (deterministic):** BLOCK before REVIEW; then dollars at risk descending; then age descending; ties by ex_id.
+**Queue ranking (deterministic):** BLOCK before REVIEW; then dollars at risk descending; then age descending (`as_of` minus the earliest payment or deposit date on the linked entities); ties by ex_id.
 
 ## 8. Golden set
 
