@@ -57,4 +57,37 @@ did not do. This is the first holdout-only failure class, and Phase 8 should dis
   (18/18) comes from `runs/holdout-rc1/narratives.jsonl`.
 - Caveat: the spec calls for an independent verifier subagent that receives only the spec, the repo and the release
   command. This reproduction was done by the build session in a clean clone. It reproduces the numbers but is not
-  that independent pass.
+  that independent pass. The independent pass below closes this caveat.
+
+## Independent verifier (spec section 11, Phase 7)
+On 2026-11-25 a fresh subagent ran the check. It was given only `BUILD_SPEC.md`, a clean clone at `d2b242e`
+(outside the project folder, no `.env`, no API key in its environment), the saved `holdout-rc1` run files, and the
+documented CLI regrade command. It was not told the build session's conclusions. The regrade path was enabled by
+D-027, under Peter's recorded `holdout_regrade` approval.
+
+- Command, run in the clone's own venv built from the pins:
+  `env -u ANTHROPIC_API_KEY r2c eval --split holdout --run-id verify-holdout-rc1 --predictions <saved outputs>`.
+  It exited 0 and made no API call. `BUILD_STATE.json` was not modified, so the regrade did not count as a holdout
+  run.
+- **Verdict: reproduced on every correctness measure.** These all match: gates (6/0/0), false AUTO_CLEARs (0),
+  material (2/2, $0.00 missed), matching (54/54, 2/2, 19/19), exceptions, dispositions, every field-accuracy leaf,
+  and `failures.jsonl` (0 differences).
+- Differences, all expected for a regrade and none of them a correctness measure (18 of about 400 leaves):
+  - run id, pipeline label, `mode`, and code commit (`c86b2c2` vs. `d2b242e`);
+  - grading-only latency;
+  - narratives (SKIPPED in the regrade; recorded 18/18), with their cost removed from the total. Extraction cost
+    and tokens match, but they are carried from the saved outputs.
+- Checks:
+  - The recorded `scorecard.md` has the same content as `render_markdown(scorecard.json)`; only the line endings
+    differ (CRLF on disk, LF from the function).
+  - The recorded dataset hash equals the clone's `golden/v1/manifest.json` holdout hash.
+  - `c86b2c2` is an ancestor of `d2b242e`, and between them `src/r2c` changed only in `cli.py` and
+    `evaluation.py` (`mode`). Grading logic and prompt hashes are unchanged.
+- Not reproducible from saved outputs: the pipeline itself and the model calls, latency, the 18 narratives and
+  their number check, the actual model identities (the manifest reads them from config), and the LLM judge (not
+  run).
+- Follow-ups the verifier noted, for Phase 8:
+  - A regrade's `pipeline` label contains an absolute local path, including the Windows username. A release run
+    must not carry it (privacy scan: local paths).
+  - `pipeline_ran` reads True on a regrade; it means "some case produced output".
+  - The regrade does not re-run the narrative number check on the saved `narratives.jsonl`.
