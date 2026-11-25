@@ -1,0 +1,154 @@
+{
+  "spec": {
+    "path": "BUILD_SPEC.md",
+    "version": "0.1.0",
+    "sha256_locked": "4c9bbff9692985d3cdafb6415985b4e17c95069c6474d99d79f4069f77834c3b",
+    "locked_at_commit": "adda6b278819b2a23d143e5428dd4e473b327c83",
+    "locked_by": "PR #1 merged by Peter, 2026-11-24"
+  },
+  "phases": {
+    "0": {
+      "status": "passed",
+      "checked_utc": "2026-11-25T03:34:27+00:00",
+      "base_commit": "adda6b278819b2a23d143e5428dd4e473b327c83",
+      "checks": [
+        {
+          "check": "spec unchanged since approval",
+          "cmd": "python tools/check_all.py --spec-hash",
+          "exit_code": 0,
+          "output_tail": [
+            "BUILD_SPEC.md sha256 4c9bbff9692985d3... locked 4c9bbff9692985d3... OK"
+          ]
+        },
+        {
+          "check": "pinned dependencies installed",
+          "cmd": "python tools/check_all.py --deps",
+          "exit_code": 0,
+          "output_tail": [
+            "reportlab==5.0.1: OK",
+            "pytest==9.1.1: OK",
+            "ruff==0.17.6: OK",
+            "mypy==2.3.1: OK"
+          ]
+        },
+        {
+          "check": "packages import",
+          "cmd": "python -c import r2c, r2c.schema, evalkit, data_gen; print('imports ok')",
+          "exit_code": 0,
+          "output_tail": [
+            "imports ok"
+          ]
+        }
+      ]
+    },
+    "harness": {
+      "status": "passed",
+      "checked_utc": "2026-11-25T03:35:01+00:00",
+      "base_commit": "adda6b278819b2a23d143e5428dd4e473b327c83",
+      "checks": [
+        {
+          "check": "eval harness self-tests and gate mutation tests",
+          "cmd": "python -m pytest -q tests/test_harness.py tests/test_provenance.py",
+          "exit_code": 0,
+          "output_tail": [
+            "..........                                                               [100%]",
+            "10 passed in 6.02s"
+          ]
+        },
+        {
+          "check": "guard hook tests",
+          "cmd": "python -m pytest -q tests/test_hooks.py tests/test_privacy_scan.py",
+          "exit_code": 0,
+          "output_tail": [
+            "......                                                                   [100%]",
+            "6 passed in 0.29s"
+          ]
+        },
+        {
+          "check": "lint",
+          "cmd": "python -m ruff check .",
+          "exit_code": 0,
+          "output_tail": [
+            "All checks passed!"
+          ]
+        },
+        {
+          "check": "types",
+          "cmd": "python -m mypy src/r2c evalkit data_gen tools",
+          "exit_code": 0,
+          "output_tail": [
+            "Success: no issues found in 30 source files"
+          ]
+        }
+      ]
+    },
+    "1": {
+      "status": "passed",
+      "checked_utc": "2026-11-25T03:34:54+00:00",
+      "base_commit": "adda6b278819b2a23d143e5428dd4e473b327c83",
+      "checks": [
+        {
+          "check": "truth invariants + regeneration matches manifest (dev and holdout)",
+          "cmd": "python -m data_gen.generate --verify golden/v1",
+          "exit_code": 0,
+          "output_tail": [
+            "dev: truth invariants and truth-vs-rules cross-check: 0 problem case(s)",
+            "dev: regenerated aggregate hash matches",
+            "holdout: truth invariants and truth-vs-rules cross-check: 0 problem case(s)",
+            "holdout: regenerated aggregate hash matches"
+          ]
+        },
+        {
+          "check": "truth invariant unit tests",
+          "cmd": "python -m pytest -q tests/test_truth.py",
+          "exit_code": 0,
+          "output_tail": [
+            ".....                                                                    [100%]",
+            "5 passed in 0.03s"
+          ]
+        },
+        {
+          "check": "golden set schema valid + coverage",
+          "cmd": "python -m pytest -q tests/test_golden_set.py tests/test_schema.py",
+          "exit_code": 0,
+          "output_tail": [
+            ".........                                                                [100%]",
+            "9 passed in 0.11s"
+          ]
+        },
+        {
+          "check": "import isolation",
+          "cmd": "python -m pytest -q tests/test_import_isolation.py",
+          "exit_code": 0,
+          "output_tail": [
+            ".....                                                                    [100%]",
+            "5 passed in 0.06s"
+          ]
+        },
+        {
+          "check": "privacy scan clean",
+          "cmd": "python tools/privacy_scan.py",
+          "exit_code": 0,
+          "output_tail": [
+            "privacy scan: 0 hit(s). Pattern scans are imperfect; a clean result is not proof of absence."
+          ]
+        }
+      ]
+    }
+  },
+  "approvals": [],
+  "holdout_runs": [],
+  "tooling_notes": {
+    "claude_code_docs_checked": "2026-11-25",
+    "sources": [
+      "https://code.claude.com/docs/en/hooks",
+      "https://code.claude.com/docs/en/sub-agents"
+    ],
+    "hooks_used": "PreToolUse command hook in .claude/settings.json, matcher 'Edit|Write|MultiEdit|NotebookEdit|Read|Grep|Glob|Bash', command uses $CLAUDE_PROJECT_DIR; blocks with exit code 2 and a stderr reason.",
+    "subagents_used": "None yet. The Phase 7 verifier will be a .claude/agents/<name>.md subagent (frontmatter: name, description, tools, model).",
+    "not_documented": "Per-tool tool_input field names are not listed in the hooks reference; guard.py reads file_path, notebook_path, path, pattern, command and is covered by tests/test_hooks.py."
+  },
+  "artifacts": {
+    "golden/v1/manifest.json": "15a98c0bd988d170abef451a876aa134a724ac43b8784d499e7dce3c232c5dfd"
+  }
+}

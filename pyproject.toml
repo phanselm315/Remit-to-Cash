@@ -1,0 +1,42 @@
+[project]
+name = "remit-to-cash"
+version = "0.1.0"
+description = "Governed remittance-to-cash reconciliation and exception workflow on synthetic data, with a golden set and a deterministic eval harness."
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "pydantic==2.13.5",
+  "anthropic==2.14.0",
+  "pdfplumber==0.11.10",
+  "reportlab==5.0.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1", "ruff==0.17.6", "mypy==2.3.1"]
+
+[project.scripts]
+r2c = "r2c.cli:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src", "."]
+include = ["r2c*", "evalkit*", "data_gen*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["golden", "runs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["UP046"]
+
+[tool.mypy]
+python_version = "3.12"
+strict_optional = true
+ignore_missing_imports = true

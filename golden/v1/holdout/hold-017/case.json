@@ -1,0 +1,228 @@
+{
+  "case_id": "hold-017",
+  "split": "holdout",
+  "path": "pdf",
+  "scenario": "p_kx",
+  "tags": [
+    "kx_threshold_denial",
+    "full_denial"
+  ],
+  "rationale": "Simulated therapy threshold: therapy lines without the KX modifier are denied (CARC 119). Each is EX10 'KX missing, rebill candidate' REVIEW; the system never adds the modifier.",
+  "expected_gate_behavior": [
+    "inventory: all inputs accounted for"
+  ],
+  "primary_doc": "hold-017-r1",
+  "input_hashes": {
+    "bank_deposits.csv": "e9d3f4db606a7613d0c15be8c7bcfa537d85680874e00b18730445d05bcc2a57",
+    "bundle.json": "fe26fe5f3dcdcb3dd3c4515dab5ce748be8def5349dab3628f2d1f5db18bf326",
+    "ledger_claims.csv": "41a6fb5c9e97d859ad9188d2528a2ed99e599b42ae72a85217e41b9ee11672ff",
+    "ledger_lines.csv": "5131a9c58efb0adc15ff09b8a4b6ae8bc7c95a3199ec8fa8f20d95be6f774206",
+    "remits/hold-017-r1.pdf": "5432b28b52200a76dd40d26c38509e640f14f6aee00e225e09ad5adb849714ad"
+  },
+  "expected": {
+    "as_of": "2026-11-20",
+    "extraction": [
+      {
+        "doc_id": "hold-017-r1",
+        "format": "pdf",
+        "payer_name": "Silverline Senior Advantage Plan (fictional)",
+        "payee_npi": "1411989394",
+        "payment_method": "CHK",
+        "payment_amount": "79.45",
+        "trace_number": "106929",
+        "payment_date": "2026-10-13",
+        "claims": [
+          {
+            "payer_claim_ref": "PCR00501159",
+            "patient_ctrl_no": "CLM-500053",
+            "patient_acct": "PATIENT-5053",
+            "status": "paid",
+            "charge": "183.00",
+            "paid": "79.45",
+            "patient_resp": "19.86",
+            "dos_from": "2026-09-14",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97161",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "135.00",
+                "allowed": "73.26",
+                "paid": "58.61",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "61.74"
+                  },
+                  {
+                    "group": "PR",
+                    "carc": "2",
+                    "amount": "14.65"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97112",
+                "modifiers": [
+                  "GP",
+                  "KX"
+                ],
+                "units": 1,
+                "charge": "48.00",
+                "allowed": "26.05",
+                "paid": "20.84",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "21.95"
+                  },
+                  {
+                    "group": "PR",
+                    "carc": "2",
+                    "amount": "5.21"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "payer_claim_ref": "PCR00501192",
+            "patient_ctrl_no": "CLM-500054",
+            "patient_acct": "PATIENT-5054",
+            "status": "denied",
+            "charge": "235.00",
+            "paid": "0.00",
+            "patient_resp": "0.00",
+            "dos_from": "2026-09-18",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97112",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "48.00",
+                "allowed": "0.00",
+                "paid": "0.00",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "119",
+                    "amount": "48.00"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97530",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "52.00",
+                "allowed": "0.00",
+                "paid": "0.00",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "119",
+                    "amount": "52.00"
+                  }
+                ]
+              },
+              {
+                "seq": 3,
+                "cpt": "97110",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 3,
+                "charge": "135.00",
+                "allowed": "0.00",
+                "paid": "0.00",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "119",
+                    "amount": "135.00"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "provider_adjustments": []
+      }
+    ],
+    "claim_links": [
+      {
+        "remit_id": "hold-017-r1",
+        "payer_claim_ref": "PCR00501159",
+        "claim_id": "CLM-500053",
+        "rule": "6.2.1"
+      },
+      {
+        "remit_id": "hold-017-r1",
+        "payer_claim_ref": "PCR00501192",
+        "claim_id": "CLM-500054",
+        "rule": "6.2.1"
+      }
+    ],
+    "offset_links": [],
+    "deposit_links": [
+      {
+        "remit_id": "hold-017-r1",
+        "deposit_id": "DEP-500018",
+        "rule": "6.3.2-1:1"
+      }
+    ],
+    "in_transit": [],
+    "exceptions": [
+      {
+        "type": "EX10",
+        "entity": "hold-017-r1|PCR00501192|1",
+        "dollars_at_risk": "48.00",
+        "disposition": "REVIEW",
+        "rule_id": "EX10",
+        "detail": "threshold denial, KX missing, rebill candidate",
+        "age_days": 38
+      },
+      {
+        "type": "EX10",
+        "entity": "hold-017-r1|PCR00501192|2",
+        "dollars_at_risk": "52.00",
+        "disposition": "REVIEW",
+        "rule_id": "EX10",
+        "detail": "threshold denial, KX missing, rebill candidate",
+        "age_days": 38
+      },
+      {
+        "type": "EX10",
+        "entity": "hold-017-r1|PCR00501192|3",
+        "dollars_at_risk": "135.00",
+        "disposition": "REVIEW",
+        "rule_id": "EX10",
+        "detail": "threshold denial, KX missing, rebill candidate",
+        "age_days": 38
+      }
+    ],
+    "dispositions": {
+      "claim_payments": {
+        "hold-017-r1|PCR00501159": "AUTO_CLEAR",
+        "hold-017-r1|PCR00501192": "REVIEW"
+      },
+      "deposits": {
+        "DEP-500018": "AUTO_CLEAR"
+      }
+    }
+  }
+}
