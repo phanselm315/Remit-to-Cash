@@ -33,6 +33,12 @@
   accuracy 2625/2625 (pdf 1502/1502), provenance 1117/1117, cost $0.0434. Phase 3 exit added to
   `tools/check_all.py` (`--run-complete` checks a full dev run on committed code and that `scorecard.md` is rendered
   from `scorecard.json`).
+- Phase 7: single holdout run `holdout-rc1` on release candidate `c86b2c2` (18 cases, narratives on): gates 6/6
+  PASS, 0 false AUTO_CLEARs, material recall 2/2, exception precision 22/23 and recall 22/22, paper fields
+  1104/1105, narratives 18/18, cost $0.0974. One holdout-only failure (hold-013, `ocr_degraded`): a printed allowed
+  amount reported as missing, so EX12 REVIEW instead of AUTO_CLEAR; conservative. A clean-clone regrade from the saved
+  outputs, with no API calls, reproduced the scorecard. Details in `docs/PHASE7_HOLDOUT.md`; recorded in
+  `BUILD_STATE.json` `holdout_runs`.
 - Phase 6 hardening. Inventory now parse-checks every PDF (opens with pdfplumber and requires a text layer), so a
   truncated, non-PDF or scanned-without-OCR file stops the run (exit 2) and never reaches the model. New
   `r2c run --inputs DIR [--out FILE]`: exit 2 for missing, unknown or unparseable input; exit 1 when the model path
