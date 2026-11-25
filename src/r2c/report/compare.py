@@ -157,7 +157,8 @@ def sample_block(queue_csv: Path = QUEUE_SAMPLE) -> str:
             continue
         out.append(
             f"- **Rank {r['rank']}, {r['disposition']}, {r['type']}**, ${r['dollars_at_risk']} at risk, "
-            f"{r['age_days']} days old, payer {r['payer'] or 'none'}. Detail: {r['detail']}. Next step: {r['next_step']}"
+            f"{r['age_days']} days old, payer {r['payer'] or 'none'}. Detail: {r['detail']}. "
+            f"Next step: {r['next_step']}"
         )
         if r["narrative"]:
             out.append(f"  > {r['narrative']}")
