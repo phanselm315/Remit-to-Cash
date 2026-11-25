@@ -6,8 +6,30 @@ extractor sees and what the cite check verifies against."""
 from __future__ import annotations
 
 import io
+import re
 from dataclasses import dataclass
 from pathlib import Path
+
+_WATERMARK_IN_NUMBER = re.compile(r"(?<=\d)[CPYO](?=[\d.,])")  # a "COPY" watermark letter between digits
+_OCR_FIXES = [
+    (re.compile(r"(?<=\d)[CPY](?=[\d.,])"), ""),  # watermark letter read into a number
+    (re.compile(r"(?<=\d)[Oo](?=[\d.,])"), "0"),  # O for zero inside a digit run
+    (re.compile(r"(?<=\d)[Il](?=[\d.,])"), "1"),  # I or l for one inside a digit run
+    (re.compile(r"(?<=[A-Z]{2})O(?=\d{4,})"), "0"),  # PCRO0100712: O between a letter prefix and a digit run
+]
+
+
+def repair_tokens(text: str, ocr: bool) -> str:
+    """Repair numeric tokens before the extractor reads them and the cite check verifies them (D-033, change 2).
+    A text layer only loses watermark letters that sit between digits. OCR text also gets letter-for-digit confusions
+    inside digit runs corrected. Ordinary words next to numbers (`CO-45`, `GP 59`) are untouched."""
+    rules = _OCR_FIXES if ocr else [(_WATERMARK_IN_NUMBER, "")]
+    prev = None
+    while prev != text:  # repeat so runs like "1OO4" are fully repaired
+        prev = text
+        for rx, sub in rules:
+            text = rx.sub(sub, text)
+    return text
 
 
 def page_texts(pdf_path: Path) -> list[str]:
@@ -19,8 +41,8 @@ def page_texts(pdf_path: Path) -> list[str]:
     if texts and not any(t.strip() for t in texts):
         from r2c.ingest.ocr import ocr_pdf
 
-        return ocr_pdf(data)
-    return texts
+        return [repair_tokens(t, ocr=True) for t in ocr_pdf(data)]
+    return [repair_tokens(t, ocr=False) for t in texts]
 
 
 @dataclass(frozen=True)
