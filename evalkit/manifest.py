@@ -15,7 +15,9 @@ def git_commit(root: Path) -> dict:
         except Exception:
             return ""
 
-    return {"commit": run("rev-parse", "HEAD") or None, "dirty": bool(run("status", "--porcelain"))}
+    # The run's own output folder (runs/) is not code: a tracked release run must not mark its own commit dirty.
+    status = run("status", "--porcelain", "--", ".", ":(exclude)runs")
+    return {"commit": run("rev-parse", "HEAD") or None, "dirty": bool(status)}
 
 
 def sha256_file(p: Path) -> str:
