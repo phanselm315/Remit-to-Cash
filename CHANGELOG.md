@@ -33,6 +33,12 @@
   accuracy 2625/2625 (pdf 1502/1502), provenance 1117/1117, cost $0.0434. Phase 3 exit added to
   `tools/check_all.py` (`--run-complete` checks a full dev run on committed code and that `scorecard.md` is rendered
   from `scorecard.json`).
+- Phase 3 review narratives (step 7): one per REVIEW exception from its structured facts only, on the narratives
+  model (D-007); every number must appear in the facts or the narrative is dropped (item stays queued). Run 002 (dev,
+  narratives on): gates 6/6 PASS, 0 false AUTO_CLEARs, narratives kept 30/30, total cost $0.1525 ($0.1085
+  narratives). Extraction varied between runs: in 002 the model cited only "GP" for two "GP 59" modifier fields in
+  dev-029, so the cite check raised EX12-cite (BLOCK) on correct values; two claim payments went to BLOCK instead of
+  REVIEW and exception precision fell to 35/37. A Phase 4 candidate.
 - Dev tuning disclosed (D-025): the extraction prompt's blank-column rule (row arithmetic decides which column a
   printed amount belongs to; never fills the blank) was written after reading a dev PDF. Read holdout results with
   that in mind. `.gitignore` also covers `**/.env` and `*.key`.
