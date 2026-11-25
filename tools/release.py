@@ -74,6 +74,25 @@ def sc(path: Path) -> dict:
     return json.loads((path / "scorecard.json").read_text(encoding="utf-8"))
 
 
+def reports_match(run_dir: Path) -> list[str]:
+    """queue.csv and cfo_report.md must be exactly what `r2c report --queue` generates from the saved outputs."""
+    sys.path.insert(0, str(ROOT / "src"))
+    from r2c.report.queue import cfo_report, load_run, queue_csv, queue_rows
+
+    outputs, narr, missing = load_run(run_dir)
+    rows = queue_rows(outputs, narr)
+    run_id = json.loads((run_dir / "scorecard.json").read_text(encoding="utf-8"))["run_id"]
+    want = {"queue.csv": queue_csv(rows), "cfo_report.md": cfo_report(run_id, outputs, rows, missing)}
+    probs = []
+    for name, text in want.items():
+        f = run_dir / name
+        if not f.exists():
+            probs.append(f"{name} missing")
+        elif f.read_text(encoding="utf-8") != text:
+            probs.append(f"{name} differs from what the saved outputs generate")
+    return probs
+
+
 def same_correctness(a: dict, b: dict) -> list[str]:
     """Fields that differ between a recorded scorecard and its regrade. Narrative results are compared too: the
     regrade re-runs the number check on the saved narratives (status RECHECKED instead of RAN)."""
@@ -139,6 +158,7 @@ def c_dev_eval() -> tuple[str, str]:
     elif diff := same_correctness(s, sc(out)):
         probs.append(f"regrade differs on {diff}")
     shutil.rmtree(ROOT / "runs" / "_release_check", ignore_errors=True)
+    probs += reports_match(d)
     gs = s["gate_summary"]
     info = f"{s['n_cases']} cases, code {s['code_commit'][:12]}, gates {gs['PASS']}/{gs['FAIL']}/{gs['SKIPPED']}"
     return ("FAIL" if probs else "PASS"), info + ("; " + "; ".join(probs) if probs else "; regrade reproduces it")
@@ -165,6 +185,7 @@ def c_holdout() -> tuple[str, str]:
     elif diff := same_correctness(s, sc(out)):
         probs.append(f"regrade differs on {diff}")
     shutil.rmtree(ROOT / "runs" / "_release_check", ignore_errors=True)
+    probs += reports_match(d)
     gs = s["gate_summary"]
     info = (
         f"{s['run_id']} ({s['n_cases']} cases, code {s['code_commit'][:12]}), gates {gs['PASS']}/{gs['FAIL']}/"
