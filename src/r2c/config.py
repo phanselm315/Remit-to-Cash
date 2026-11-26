@@ -25,9 +25,10 @@ PRICING_USD_PER_MTOK: dict[str, tuple[float, float]] = {
 LONG_PROMPT_TOKENS = 100_000
 LONG_PROMPT_PRICING_USD_PER_MTOK: dict[str, tuple[float, float]] = {"claude-haiku-5-5": (0.50, 2.50)}
 # OCR for scanned paper remits (D-032): a word read below the floor is printed as '?' characters. The floor can be
-# overridden for dev-only tuning runs (D-034); every run manifest records the floor it used.
+# overridden for dev-only tuning runs (D-034); every run manifest records the floor it used. 40 was chosen on dev:
+# against 60 it reads 71% of scanned fields instead of 52% with no rise in wrong values (docs/OCR_V2_TUNING.md).
 OCR_DPI = 300
-OCR_CONF_FLOOR = int(os.environ.get("R2C_OCR_CONF_FLOOR", "60"))
+OCR_CONF_FLOOR = int(os.environ.get("R2C_OCR_CONF_FLOOR", "40"))
 EXTRACTION_EFFORT = "medium"  # output_config.effort; recorded in every usage row
 EXTRACTION_MAX_TOKENS = 32_000
 NARRATIVE_EFFORT = "low"  # short prose from given facts
