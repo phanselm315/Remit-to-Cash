@@ -563,6 +563,22 @@
       "scope": "Second finding (confident OCR misreads such as PCRO0100712): fold it into the approved watermark fix as one targeted change that repairs numeric tokens before the cite check: watermark letters inside numbers are removed, and OCR letter-for-digit confusions (O/o for 0, I/l for 1) inside digit runs are corrected.",
       "source": "Peter's message to the build session, 2026-11-25T23:36:13Z: 'Approved the missing value fix. Approved the fix for second finding'",
       "decision_record": "D-033"
+    },
+    {
+      "item": "blank_value_sweep",
+      "by": "Peter",
+      "date": "2026-11-26",
+      "scope": "One sweep covering every path a blank (unreadable) paper value can take after extraction, with a test that blanks each extracted field in turn; fixes keep the item at REVIEW and never auto-clear. Includes the payer-claim-ref claim-link patch. A further blank-value failure after this sweep stops the phase again.",
+      "source": "Peter's message to the build session, 2026-11-26T00:41:19Z: 'Approve one sweep for every blank value path with test, then rerun dev before the holdout tune scan damage and the OCR cutoff on dev only and report.'",
+      "decision_record": "D-034"
+    },
+    {
+      "item": "ocr_tuning_dev_only",
+      "by": "Peter",
+      "date": "2026-11-26",
+      "scope": "Tune the OCR confidence cutoff (OCR_CONF_FLOOR) and the synthetic scan damage using dev only; the v2 holdout stays unopened until v2-7. Expected outputs unchanged. Results reported before and after tuning.",
+      "source": "Peter's message to the build session, 2026-11-26T00:41:19Z: 'Approve one sweep for every blank value path with test, then rerun dev before the holdout tune scan damage and the OCR cutoff on dev only and report.'",
+      "decision_record": "D-034"
     }
   ],
   "holdout_runs": [
