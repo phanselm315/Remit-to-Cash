@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import os
 from pathlib import Path
 from typing import Any
 
@@ -23,9 +24,10 @@ PRICING_USD_PER_MTOK: dict[str, tuple[float, float]] = {
 # Long-prompt rate card (Haiku 5.5 above 100K prompt tokens); extraction prompts stay far below it.
 LONG_PROMPT_TOKENS = 100_000
 LONG_PROMPT_PRICING_USD_PER_MTOK: dict[str, tuple[float, float]] = {"claude-haiku-5-5": (0.50, 2.50)}
-# OCR for scanned paper remits (D-032): a word read below the floor is printed as '?' characters.
+# OCR for scanned paper remits (D-032): a word read below the floor is printed as '?' characters. The floor can be
+# overridden for dev-only tuning runs (D-034); every run manifest records the floor it used.
 OCR_DPI = 300
-OCR_CONF_FLOOR = 60
+OCR_CONF_FLOOR = int(os.environ.get("R2C_OCR_CONF_FLOOR", "60"))
 EXTRACTION_EFFORT = "medium"  # output_config.effort; recorded in every usage row
 EXTRACTION_MAX_TOKENS = 32_000
 NARRATIVE_EFFORT = "low"  # short prose from given facts

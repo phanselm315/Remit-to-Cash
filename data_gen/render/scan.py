@@ -40,9 +40,11 @@ def _damage(img, rng: random.Random, level: str):
     )
     # blur
     img = img.filter(ImageFilter.GaussianBlur({"light": 0.4, "medium": 0.7, "heavy": 0.9}[level]))
-    # speckle noise
+    # speckle noise. Calibrated on dev only (D-034): at the first settings (0.0005 / 0.0015 / 0.003 of pixels) speckle
+    # alone decided the result (removing it raised medium scans from 74% to 97% of printed values read). Now light
+    # reads about as well as an undamaged scan and each level down reads measurably worse (docs/OCR_V2_TUNING.md).
     px = img.load()
-    for _ in range(int(w * h * {"light": 0.0005, "medium": 0.0015, "heavy": 0.003}[level])):
+    for _ in range(int(w * h * {"light": 0.0001, "medium": 0.0005, "heavy": 0.001}[level])):
         px[rng.randrange(w), rng.randrange(h)] = rng.choice((0, 255))
     # finish: fax-style threshold for heavy, JPEG artifacts otherwise
     if level == "heavy":

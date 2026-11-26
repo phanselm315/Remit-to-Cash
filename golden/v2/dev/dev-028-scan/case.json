@@ -19,7 +19,7 @@
     "bundle.json": "b980bf98c7d97018842b3cf9dbd273dd5f4e6654e952ae8e920b78e23f03bd7b",
     "ledger_claims.csv": "19af98fd3e747cd2fc50e95bd709e4f9fa70e730c35f0fccb7e6ca9060853da1",
     "ledger_lines.csv": "ffe7b83448fd3954267bb1980461fb0752c84f3babd60c527e8ecedad7d742a9",
-    "remits/dev-028-r1.pdf": "6adcc2fdc7e25af8aba126417372fc4725d1f805989213972e3b54b239d14a67"
+    "remits/dev-028-r1.pdf": "44a2ead8a2c4c572fb352bd1cd09c76adf6527b929a62c93dae911c93e6639f1"
   },
   "expected": {
     "as_of": "2026-11-20",
