@@ -67,10 +67,23 @@ def denial_rules(live: list[Remittance], payer_of: dict[str, str | None]) -> lis
 
 # Required values on a paper remit (scanned-paper scope, D-032/D-033). A value left blank because the document does not
 # show it, or because OCR could not read it, is EX12 (REVIEW) and keeps its item out of AUTO_CLEAR. The trace number
-# and a line's allowed amount keep their v1 handling below.
-PAPER_REMIT_FIELDS = ("payer_name", "payment_method", "payment_amount", "payment_date")
-PAPER_CLAIM_FIELDS = ("payer_claim_ref", "patient_ctrl_no", "status", "charge", "paid", "patient_resp")
-PAPER_LINE_FIELDS = ("cpt", "units", "charge", "paid")
+# and a line's allowed amount keep their v1 handling below. The blank-value sweep (D-034) added the values a paper
+# remit always prints but that were not listed: payee NPI, patient account, service date, line modifiers (a line with
+# no modifiers reads as an empty list, not a blank), claim-level adjustment amounts, and a provider adjustment's
+# reason and reference.
+PAPER_REMIT_FIELDS = ("payer_name", "payee_npi", "payment_method", "payment_amount", "payment_date")
+PAPER_CLAIM_FIELDS = (
+    "payer_claim_ref",
+    "patient_ctrl_no",
+    "patient_acct",
+    "status",
+    "dos_from",
+    "charge",
+    "paid",
+    "patient_resp",
+)
+PAPER_LINE_FIELDS = ("cpt", "modifiers", "units", "charge", "paid")
+PAPER_PLB_FIELDS = ("reason", "ref_claim", "amount")
 
 
 def _paper_missing(r: Remittance) -> list[Raised]:
@@ -104,6 +117,19 @@ def _paper_missing(r: Remittance) -> list[Raised]:
                         detail=f"claim {f.replace('_', ' ')} missing or unreadable",
                     )
                 )
+        for j, a in enumerate(c.claim_adjustments, start=1):
+            if v(a.amount) is None:
+                out.append(
+                    Raised(
+                        "EX12",
+                        f"{cp_key(r, c)}|adj{j}.amount",
+                        paid,
+                        "EX12-missing",
+                        ("cp", cp_key(r, c)),
+                        [r.remit_id],
+                        detail="claim adjustment amount missing or unreadable",
+                    )
+                )
         for ln in c.lines:
             charge = abs(v(ln.charge) or Decimal(0))
             for f in PAPER_LINE_FIELDS:
@@ -133,18 +159,20 @@ def _paper_missing(r: Remittance) -> list[Raised]:
                         )
                     )
     for i, pa in enumerate(r.provider_adjustments, start=1):
-        if v(pa.amount) is None:
-            out.append(
-                Raised(
-                    "EX12",
-                    f"{r.remit_id}|PLB{i}|amount",
-                    pay,
-                    "EX12-missing",
-                    ("remit", r.remit_id),
-                    [r.remit_id],
-                    detail="provider adjustment amount missing or unreadable",
+        for f in PAPER_PLB_FIELDS:
+            if v(getattr(pa, f)) is None:
+                name = "ref" if f == "ref_claim" else f  # the entity names the field as the document shows it
+                out.append(
+                    Raised(
+                        "EX12",
+                        f"{r.remit_id}|PLB{i}|{name}",
+                        pay,
+                        "EX12-missing",
+                        ("remit", r.remit_id),
+                        [r.remit_id],
+                        detail=f"provider adjustment {name} missing or unreadable",
+                    )
                 )
-            )
     return out
 
 

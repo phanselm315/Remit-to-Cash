@@ -82,14 +82,17 @@ def match_claims(remits: list[Remittance], ledger: dict[str, Claim], payer_of: d
                         Raised("EX01", key, abs(v(c.paid) or ZERO), "6.2.3", ("cp", key), [r.remit_id], detail=why)
                     )
             if hit is not None:
-                rr.claim_links.append(
-                    {
-                        "remit_id": r.remit_id,
-                        "payer_claim_ref": v(c.payer_claim_ref),
-                        "claim_id": hit.claim_id,
-                        "rule": rule,
-                    }
-                )
+                # a claim whose payer claim number could not be read still matches (and is raised as EX12), but has
+                # no reportable link: a link is keyed by that number
+                if v(c.payer_claim_ref) is not None:
+                    rr.claim_links.append(
+                        {
+                            "remit_id": r.remit_id,
+                            "payer_claim_ref": v(c.payer_claim_ref),
+                            "claim_id": hit.claim_id,
+                            "rule": rule,
+                        }
+                    )
                 rr.match_rule[key] = rule
                 rr.matched_claim[key] = hit.claim_id
         for i, p in enumerate(r.provider_adjustments, start=1):
