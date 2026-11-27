@@ -52,6 +52,11 @@ V2_FIXES = [
         "7cdb30d840d94d7cfda32d3b152a7e77c863cbaa",
         "tests/test_regression_code_repair.py",
     ),
+    (
+        "D-036: decimal points misread inside amounts",
+        "6833afe41a49fe0da6eaa8447a962f3c413a6fc9",
+        "tests/test_regression_decimal_repair.py",
+    ),
 ]
 
 PHASES: dict[str, list[tuple[str, list[str]]]] = {
@@ -191,8 +196,8 @@ PHASES: dict[str, list[tuple[str, list[str]]]] = {
         ("lint", [PY, "-m", "ruff", "check", "."]),
         ("types", [PY, "-m", "mypy", "src/r2c", "evalkit", "data_gen", "tools"]),
         (
-            "dev run v2-005 on golden v2: complete on committed code, narratives graded",
-            [PY, "tools/check_all.py", "--run-complete", "v2-005", "--require-narratives"],
+            "dev run v2-006 on golden v2: complete on committed code, narratives graded",
+            [PY, "tools/check_all.py", "--run-complete", "v2-006", "--require-narratives"],
         ),
     ],
     "8": [
