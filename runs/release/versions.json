@@ -35,5 +35,32 @@
     "label": "v2 holdout, single run",
     "change": "none: the frozen holdout, run once on release candidate c404c4b",
     "scorecard": "runs/release/holdout/scorecard.json"
+  },
+  {
+    "key": "ocr_first",
+    "label": "OCR v2, first dev run",
+    "change": "golden v2 adds 15 scanned twins (no text layer, read by Tesseract); blank amounts no longer crash and numeric tokens are repaired (D-033); original scan damage, OCR cutoff 60",
+    "regression": "tests/test_regression_missing_values.py",
+    "scorecard": "runs/release/history/v2-002/scorecard.json"
+  },
+  {
+    "key": "ocr_tuned",
+    "label": "OCR v2, sweep and tuning",
+    "change": "blank-value sweep (D-034); scan damage and OCR cutoff tuned on dev only (D-034, docs/OCR_V2_TUNING.md); dataset changed, so not comparable to the row above",
+    "regression": "tests/test_blank_value_sweep.py",
+    "scorecard": "runs/release/history/v2-004/scorecard.json"
+  },
+  {
+    "key": "ocr_dev",
+    "label": "OCR v2 release candidate 2, dev",
+    "change": "OCR-misread adjustment codes and decimal points repaired (D-035, D-036), targeting blank adjustments and uncited amounts",
+    "regression": "tests/test_regression_decimal_repair.py",
+    "scorecard": "runs/release/v2/dev/scorecard.json"
+  },
+  {
+    "key": "ocr_holdout",
+    "label": "OCR v2 holdout, single run",
+    "change": "none: the v2 holdout (new seed, 9 scanned twins), run once on release candidate 2",
+    "scorecard": "runs/release/v2/holdout/scorecard.json"
   }
 ]

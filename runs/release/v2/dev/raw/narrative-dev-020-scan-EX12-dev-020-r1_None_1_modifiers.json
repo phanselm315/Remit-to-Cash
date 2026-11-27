@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-020-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-020-r1|None|1|modifiers",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "45.00",
+   "age_days": 32
+  },
+  "detail": "line modifiers missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-020-r1",
+   "payer_name": "Harborview Workers Comp Trust (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "724.34",
+   "trace_number": "107501",
+   "payment_date": "2026-10-19"
+  }
+ },
+ "response_text": "{\"narrative\":\"Line modifiers were missing or unreadable on remittance document dev-020-r1 from Harborview Workers Comp Trust (fictional), so exception EX12 (rule EX12-missing) was raised for review. The payment was 724.34 by check, trace number 107501, dated 2026-10-19, and 45.00 is at risk on the affected line (entity dev-020-r1|None|1|modifiers). As of 2026-11-20 the item is 32 days old; the next step is to find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "Line modifiers were missing or unreadable on remittance document dev-020-r1 from Harborview Workers Comp Trust (fictional), so exception EX12 (rule EX12-missing) was raised for review. The payment was 724.34 by check, trace number 107501, dated 2026-10-19, and 45.00 is at risk on the affected line (entity dev-020-r1|None|1|modifiers). As of 2026-11-20 the item is 32 days old; the next step is to find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 896,
+ "output_tokens": 189,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChTg1MwYGsnPdiJK822QR",
+ "message_id": "msg_011ChTg1N2FYSXNuaFWsKzFG",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"Line modifiers were missing or unreadable on remittance document dev-020-r1 from Harborview Workers Comp Trust (fictional), so exception EX12 (rule EX12-missing) was raised for review. The payment was 724.34 by check, trace number 107501, dated 2026-10-19, and 45.00 is at risk on the affected line (entity dev-020-r1|None|1|modifiers). As of 2026-11-20 the item is 32 days old; the next step is to find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

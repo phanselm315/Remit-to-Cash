@@ -274,3 +274,25 @@ The release run cost $0.15. Total build spend is **$0.77** over 250 calls, again
 ### Checks
 - [x] `python tools/release.py`: 8 PASS / 0 FAIL / 0 SKIPPED
 - [x] No `.env`, `.key` or `settings.local.json` tracked
+
+## OCR v2: release candidate 2 (scanned paper), 2026-11-25 to 2026-11-27
+
+Not yet a PR. Plan: [`docs/OCR_V2_PLAN.md`](./OCR_V2_PLAN.md). Results: [`docs/OCR_V2_RESULTS.md`](./OCR_V2_RESULTS.md).
+Tuning record: [`docs/OCR_V2_TUNING.md`](./OCR_V2_TUNING.md).
+
+- **D-032:** Tesseract OCR for PDFs with no text layer, golden set v2 with scanned twins, and a new holdout seed.
+- **D-033:** blank amounts no longer crash the core, and numeric tokens are repaired before the cite check. This
+  covers the v1 holdout watermark miss.
+- **D-034:**
+  - The second blank-value failure stopped the phase. Peter approved one sweep of every blank-value path, with a test.
+  - Scan damage and the OCR cutoff were tuned on dev only. This is disclosed in the README, the case study and the
+    results doc.
+- **D-035, D-036:** code repairs for OCR-misread adjustment codes and decimal points, each with a regression test that
+  fails before the fix.
+- **Phase v2-6:** `check_all.py --phase v2-6` passed 14/14 checks, on dev run v2-006.
+- **Phase v2-7:**
+  - One holdout run, `holdout-rc2`.
+  - An independent verifier regraded it from saved outputs in a clean clone and reproduced it.
+  - The holdout gates are 3 PASS / 3 FAIL (G3, G4, G6), with no false AUTO_CLEARs. Release candidate 2 does not meet
+    the release gate.
+- **Provenance fix:** run manifests now record the code at run start, and a tree changed mid-run marks the run dirty.

@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-024-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-024-r1|PCR00100980|2|units",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "45.00",
+   "age_days": 21
+  },
+  "detail": "line units missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-024-r1",
+   "payer_name": "Harborview Workers Comp Trust (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "359.74",
+   "trace_number": "107651",
+   "payment_date": "2026-10-30"
+  }
+ },
+ "response_text": "{\"narrative\":\"The units value on line 2 for claim PCR00100980 on remittance dev-024-r1 is missing or unreadable (rule EX12-missing), so the required field could not be confirmed. The remittance is from Harborview Workers Comp Trust (fictional), check trace number 107651, payment date 2026-10-30, payment amount 359.74, and this exception has 45.00 at risk and has been open 21 days as of 2026-11-20. Next step: Find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "The units value on line 2 for claim PCR00100980 on remittance dev-024-r1 is missing or unreadable (rule EX12-missing), so the required field could not be confirmed. The remittance is from Harborview Workers Comp Trust (fictional), check trace number 107651, payment date 2026-10-30, payment amount 359.74, and this exception has 45.00 at risk and has been open 21 days as of 2026-11-20. Next step: Find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 895,
+ "output_tokens": 180,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChTgREZh8KBrzYd2dfMfn",
+ "message_id": "msg_011ChTgREdAZRJTkawyAwmdX",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"The units value on line 2 for claim PCR00100980 on remittance dev-024-r1 is missing or unreadable (rule EX12-missing), so the required field could not be confirmed. The remittance is from Harborview Workers Comp Trust (fictional), check trace number 107651, payment date 2026-10-30, payment amount 359.74, and this exception has 45.00 at risk and has been open 21 days as of 2026-11-20. Next step: Find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

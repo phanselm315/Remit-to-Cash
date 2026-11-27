@@ -49,6 +49,10 @@ def test_force_adding_env_is_blocked():
 
 
 def test_v2_holdout_is_unreadable_before_its_phase():
-    assert call("Read", file_path=str(ROOT / "golden/v2/holdout/hold-001/case.json")) == 2
-    assert call("Bash", command="cat golden/v2/holdout/hold-001-scan/case.json") == 2
+    # closed until phase v2-7 is opened in BUILD_STATE.json (the single rc2 holdout run opened it on 2026-11-27)
+    state = json.loads((ROOT / "BUILD_STATE.json").read_text())
+    is_open = state["phases"].get("v2-7", {}).get("status") in ("in_progress", "passed")
+    expected = 0 if is_open else 2
+    assert call("Read", file_path=str(ROOT / "golden/v2/holdout/hold-001/case.json")) == expected
+    assert call("Bash", command="cat golden/v2/holdout/hold-001-scan/case.json") == expected
     assert call("Read", file_path=str(ROOT / "golden/v2/dev/dev-016-scan/case.json")) == 0

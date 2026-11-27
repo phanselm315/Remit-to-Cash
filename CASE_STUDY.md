@@ -43,7 +43,7 @@ deposit assumed because an 835 says it was paid, a threshold denial rebilled wit
 - Narratives explain REVIEW items, using only numbers in the exception's facts. The queue never depends on them.
 
 ## 5. How I measured success
-I set no accuracy targets (D-006). I defined what correct means first: a 48-case golden set with expected outputs
+I set no accuracy targets (D-006). I defined what correct means first: a 48-case golden set (v2 adds a scanned copy of each paper case) with expected outputs
 derived by separate code that cannot import the pipeline, and six gates. The gates cover valid output, no false
 AUTO_CLEAR, every balancing violation surfaced, no filled values, every deposit link real, and every model value
 cited. The scorecard reports false AUTO_CLEARs and missed material exceptions first, then matching, exceptions, field
@@ -77,12 +77,35 @@ part is `evalkit/`, which knows nothing about healthcare. A second workflow, suc
 checklist, would replace the schema, rules, prompts and golden set and keep the harness, the gates and the release
 process. I have not built that second workflow, so the reuse is untested.
 
+## 8. Extending to scanned paper (OCR v2)
+Paper with a text layer was the easy half. Release candidate 2 reads scans: Tesseract turns the page into text, a
+word read below a confidence cutoff is masked so the extractor leaves it blank, and the same cite check runs against
+the OCR text. I kept the change small on purpose. OCR is one new ingest step, and everything after it is the v1
+pipeline.
+
+Three things about how it went matter for judging the result:
+- **The scans are synthetic, and I tuned them.** Each scanned case is a v1 paper case rendered to an image and damaged
+  in code. After the first dev runs I lowered the speckle noise and moved the OCR cutoff, on dev only, before the v2
+  holdout was opened. How hard "light", "medium" and "heavy" are is my choice. `docs/OCR_V2_TUNING.md` has the before
+  and after.
+- **The stop rule changed the fix.** Blank values from OCR crashed the core twice with the same root cause. The build
+  rules stop a phase on that, so instead of a third patch Peter approved one sweep of every blank-value path, with a
+  test that blanks each extracted field in turn. It found failures no run had hit.
+- **Code, not the model, fixed the OCR misreads.** Adjustment codes and decimal points that Tesseract misreads are
+  repaired before the extractor and the cite check, each with a regression test. A low-confidence code stays masked,
+  because repairing it would have read some CARCs wrong.
+
+The outcome is lopsided, and the README's headline shows it. There were no false AUTO_CLEARs on scans in any run, and
+nothing wrong was posted. But most scanned errors are blanks, so most scanned items go to a person, and the v2 gates
+do not all pass. On the holdout the scanned path also filled one value and misread claim numbers in a way dev never
+showed. Release candidate 2 is a measured extension. It does not pass the release gate.
+
 ## What the numbers do not show
-Real remittances, scanned paper and real payer variation are untested. So is narrative quality beyond "contains no
+Real remittances, real payer scans and real payer variation are untested. So is narrative quality beyond "contains no
 unsupported number", because I cut the LLM judge. Dev turned out too easy to separate one version from another. That
 makes the holdout's one conservative miss the most useful result in the project. A watermark letter landed inside a
 printed amount, the model left it blank, and the item went to a person. My first diagnosis was wrong; the saved raw
-response corrected it. The fix I would ship as release candidate 2 strips known watermark characters from numbers in
-code, keeps the cite check strict, adds a dev regression case, and takes one more holdout run with approval. A larger
+response corrected it. Release candidate 2 strips watermark letters from numbers in code and keeps the cite check
+strict, with a regression test. A larger
 extraction model matched the baseline on dev at many times the cost, so dev cannot say whether it would have helped
 here. The README reports all of it.

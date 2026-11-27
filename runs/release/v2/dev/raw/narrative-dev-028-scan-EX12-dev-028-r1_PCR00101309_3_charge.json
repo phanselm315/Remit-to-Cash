@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-028-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-028-r1|PCR00101309|3|charge",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "0.00",
+   "age_days": 22
+  },
+  "detail": "line charge missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-028-r1",
+   "payer_name": null,
+   "payment_method": "CHK",
+   "payment_amount": "139.95",
+   "trace_number": "1077022",
+   "payment_date": "2026-10-29"
+  }
+ },
+ "response_text": "{\"narrative\":\"Exception EX12 (rule EX12-missing) on remittance dev-028-r1 shows that the line charge is missing or unreadable, so a required field is absent or its extraction citation failed. The affected entity is dev-028-r1|PCR00101309|3|charge, the remittance is check payment 1077022 for 139.95 dated 2026-10-29, and the exception has been open 22 days as of 2026-11-20 with dollars at risk of 0.00. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "Exception EX12 (rule EX12-missing) on remittance dev-028-r1 shows that the line charge is missing or unreadable, so a required field is absent or its extraction citation failed. The affected entity is dev-028-r1|PCR00101309|3|charge, the remittance is check payment 1077022 for 139.95 dated 2026-10-29, and the exception has been open 22 days as of 2026-11-20 with dollars at risk of 0.00. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 880,
+ "output_tokens": 187,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChTgwrvZywJSJWyKYCSnu",
+ "message_id": "msg_011ChTgwrz3KMVCyjnNPhTpR",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"Exception EX12 (rule EX12-missing) on remittance dev-028-r1 shows that the line charge is missing or unreadable, so a required field is absent or its extraction citation failed. The affected entity is dev-028-r1|PCR00101309|3|charge, the remittance is check payment 1077022 for 139.95 dated 2026-10-29, and the exception has been open 22 days as of 2026-11-20 with dollars at risk of 0.00. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

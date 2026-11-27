@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-027-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-027-r1|PCR00101106|2|cpt",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "104.00",
+   "age_days": 21
+  },
+  "detail": "line cpt missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-027-r1",
+   "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "2773.90",
+   "trace_number": "-107674",
+   "payment_date": "2026-10-30"
+  }
+ },
+ "response_text": "{\"narrative\":\"The CPT code on line 2 of claim PCR00101106 is missing or unreadable on remittance document dev-027-r1 from Pinecrest Auto Casualty Mutual (fictional), so the required field could not be extracted (rule EX12-missing). The remittance is check payment CHK trace number -107674 for 2773.90 dated 2026-10-30, and 104.00 is at risk; as of 2026-11-20 the exception has been open 21 days and is in REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "The CPT code on line 2 of claim PCR00101106 is missing or unreadable on remittance document dev-027-r1 from Pinecrest Auto Casualty Mutual (fictional), so the required field could not be extracted (rule EX12-missing). The remittance is check payment CHK trace number -107674 for 2773.90 dated 2026-10-30, and 104.00 is at risk; as of 2026-11-20 the exception has been open 21 days and is in REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 905,
+ "output_tokens": 195,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChTgkJQuaAJotaxdNAMAR",
+ "message_id": "msg_011ChTgkJVdBUqZBcNwucz8a",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"The CPT code on line 2 of claim PCR00101106 is missing or unreadable on remittance document dev-027-r1 from Pinecrest Auto Casualty Mutual (fictional), so the required field could not be extracted (rule EX12-missing). The remittance is check payment CHK trace number -107674 for 2773.90 dated 2026-10-30, and 104.00 is at risk; as of 2026-11-20 the exception has been open 21 days and is in REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

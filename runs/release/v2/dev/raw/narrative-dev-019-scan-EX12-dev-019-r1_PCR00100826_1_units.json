@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-019-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-019-r1|PCR00100826|1|units",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "104.00",
+   "age_days": 43
+  },
+  "detail": "line units missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-019-r1",
+   "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "734.75",
+   "trace_number": "-107480",
+   "payment_date": "2026-10-08"
+  }
+ },
+ "response_text": "{\"narrative\":\"A required field is missing on remittance dev-019-r1: the line units are missing or unreadable (entity dev-019-r1|PCR00100826|1|units, rule EX12-missing), or the extraction citation for them failed. The remittance is from Pinecrest Auto Casualty Mutual (fictional), check payment of 734.75 dated 2026-10-08 with trace number -107480, and the exception has 104.00 at risk and is 43 days old as of 2026-11-20, with disposition REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "A required field is missing on remittance dev-019-r1: the line units are missing or unreadable (entity dev-019-r1|PCR00100826|1|units, rule EX12-missing), or the extraction citation for them failed. The remittance is from Pinecrest Auto Casualty Mutual (fictional), check payment of 734.75 dated 2026-10-08 with trace number -107480, and the exception has 104.00 at risk and is 43 days old as of 2026-11-20, with disposition REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 900,
+ "output_tokens": 203,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChTfwLgHEbAg2L7GMQbCW",
+ "message_id": "msg_011ChTfwLjju56cWDyXwLQte",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"A required field is missing on remittance dev-019-r1: the line units are missing or unreadable (entity dev-019-r1|PCR00100826|1|units, rule EX12-missing), or the extraction citation for them failed. The remittance is from Pinecrest Auto Casualty Mutual (fictional), check payment of 734.75 dated 2026-10-08 with trace number -107480, and the exception has 104.00 at risk and is 43 days old as of 2026-11-20, with disposition REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

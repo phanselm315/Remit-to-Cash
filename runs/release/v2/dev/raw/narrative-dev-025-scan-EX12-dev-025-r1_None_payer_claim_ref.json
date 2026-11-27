@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-025-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-025-r1|None|payer_claim_ref",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "154.92",
+   "age_days": 25
+  },
+  "detail": "claim payer claim ref missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-025-r1",
+   "payer_name": "Harborview Workers Comp Trust (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "466.26",
+   "trace_number": null,
+   "payment_date": "2026-10-26"
+  }
+ },
+ "response_text": "{\"narrative\":\"The payer claim reference is missing or unreadable on remittance dev-025-r1 from Harborview Workers Comp Trust (fictional), so a required field is absent or its extraction citation failed (rule EX12-missing). The remittance shows a CHK payment of 466.26 dated 2026-10-26 with no trace number, and the exception has 154.92 at risk and is 25 days old as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "The payer claim reference is missing or unreadable on remittance dev-025-r1 from Harborview Workers Comp Trust (fictional), so a required field is absent or its extraction citation failed (rule EX12-missing). The remittance shows a CHK payment of 466.26 dated 2026-10-26 with no trace number, and the exception has 154.92 at risk and is 25 days old as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 898,
+ "output_tokens": 172,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChTgUPpQawpkaq7jxa5hg",
+ "message_id": "msg_011ChTgUPtcocf7dUbhaPhzx",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"The payer claim reference is missing or unreadable on remittance dev-025-r1 from Harborview Workers Comp Trust (fictional), so a required field is absent or its extraction citation failed (rule EX12-missing). The remittance shows a CHK payment of 466.26 dated 2026-10-26 with no trace number, and the exception has 154.92 at risk and is 25 days old as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

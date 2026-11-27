@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-020-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-020-r1|None|3|modifiers",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "96.00",
+   "age_days": 32
+  },
+  "detail": "line modifiers missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-020-r1",
+   "payer_name": "Harborview Workers Comp Trust (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "724.34",
+   "trace_number": "107501",
+   "payment_date": "2026-10-19"
+  }
+ },
+ "response_text": "{\"narrative\":\"Exception EX12 on remittance dev-020-r1 from Harborview Workers Comp Trust (fictional) is flagged because a required field is missing: the line modifiers are missing or unreadable, or their extraction citation failed (entity dev-020-r1|None|3|modifiers). The remittance is check payment 107501 for 724.34 dated 2026-10-19, and the exception puts 96.00 at risk; as of 2026-11-20 it is 32 days old with disposition REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "Exception EX12 on remittance dev-020-r1 from Harborview Workers Comp Trust (fictional) is flagged because a required field is missing: the line modifiers are missing or unreadable, or their extraction citation failed (entity dev-020-r1|None|3|modifiers). The remittance is check payment 107501 for 724.34 dated 2026-10-19, and the exception puts 96.00 at risk; as of 2026-11-20 it is 32 days old with disposition REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 896,
+ "output_tokens": 200,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChTg2UH4vzr4dHGrm9uit",
+ "message_id": "msg_011ChTg2UMmaKk6P32zxbjvA",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"Exception EX12 on remittance dev-020-r1 from Harborview Workers Comp Trust (fictional) is flagged because a required field is missing: the line modifiers are missing or unreadable, or their extraction citation failed (entity dev-020-r1|None|3|modifiers). The remittance is check payment 107501 for 724.34 dated 2026-10-19, and the exception puts 96.00 at risk; as of 2026-11-20 it is 32 days old with disposition REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

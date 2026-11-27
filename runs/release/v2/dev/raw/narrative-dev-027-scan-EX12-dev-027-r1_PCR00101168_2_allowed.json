@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-027-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-027-r1|PCR00101168|2|allowed",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "104.00",
+   "age_days": 21
+  },
+  "detail": "allowed amount missing",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-027-r1",
+   "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "2773.90",
+   "trace_number": "-107674",
+   "payment_date": "2026-10-30"
+  }
+ },
+ "response_text": "{\"narrative\":\"The allowed amount is missing for this item: the required field is absent on the document, or its extraction citation failed. The exception EX12 (rule EX12-missing) is for entity dev-027-r1|PCR00101168|2|allowed on remittance dev-027-r1 from Pinecrest Auto Casualty Mutual (fictional), paid by CHK on 2026-10-30 for 2773.90 with trace number -107674. It has been open 21 days as of 2026-11-20, with 104.00 at risk and a disposition of REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "The allowed amount is missing for this item: the required field is absent on the document, or its extraction citation failed. The exception EX12 (rule EX12-missing) is for entity dev-027-r1|PCR00101168|2|allowed on remittance dev-027-r1 from Pinecrest Auto Casualty Mutual (fictional), paid by CHK on 2026-10-30 for 2773.90 with trace number -107674. It has been open 21 days as of 2026-11-20, with 104.00 at risk and a disposition of REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 901,
+ "output_tokens": 214,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChTgoER8R2FbVzJpTm3nZ",
+ "message_id": "msg_011ChTgoEUMXQSefB3k3c2mt",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"The allowed amount is missing for this item: the required field is absent on the document, or its extraction citation failed. The exception EX12 (rule EX12-missing) is for entity dev-027-r1|PCR00101168|2|allowed on remittance dev-027-r1 from Pinecrest Auto Casualty Mutual (fictional), paid by CHK on 2026-10-30 for 2773.90 with trace number -107674. It has been open 21 days as of 2026-11-20, with 104.00 at risk and a disposition of REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

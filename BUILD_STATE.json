@@ -609,10 +609,16 @@
       ]
     },
     "v2-7": {
-      "status": "in_progress",
+      "status": "passed",
       "opened_utc": "2026-11-27T15:49:23+00:00",
       "base_commit": "78a26ca3fbeb5e4530350e2bc421eb7786361cc0",
-      "note": "v2 holdout open for the single rc2 run (holdout-rc2) and its predictions-only regrade (D-027)."
+      "note": "v2 holdout open for the single rc2 run (holdout-rc2) and its predictions-only regrade (D-027).",
+      "closed_utc": "2026-11-27T16:10:33+00:00",
+      "evidence": {
+        "holdout_run": "holdout-rc2 (recorded in holdout_runs; single run)",
+        "independent_verifier": "fresh subagent, clean clone at 09ee8fc, no key: predictions-only regrade reproduced every correctness leaf; failures.jsonl byte-identical (docs/OCR_V2_RESULTS.md)",
+        "gates": "holdout 3 PASS / 3 FAIL (G3, G4, G6); G2 no false AUTO_CLEAR PASS. Phase v2-7 is the verify step: the run happened once and reproduces. It does not mean the release gate passes; it does not (spec section 12)."
+      }
     }
   },
   "approvals": [

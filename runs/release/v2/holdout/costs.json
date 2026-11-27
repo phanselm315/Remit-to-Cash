@@ -1,0 +1,973 @@
+{
+  "total_usd": 0.43264179999999997,
+  "rows": [
+    {
+      "case_id": "hold-010",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4075,
+      "output_tokens": 3137,
+      "cost_usd": 0.001976
+    },
+    {
+      "case_id": "hold-010-scan",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4130,
+      "output_tokens": 3983,
+      "cost_usd": 0.0024045
+    },
+    {
+      "case_id": "hold-011",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4361,
+      "output_tokens": 4224,
+      "cost_usd": 0.0025480999999999998
+    },
+    {
+      "case_id": "hold-011-scan",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4646,
+      "output_tokens": 6154,
+      "cost_usd": 0.0035415999999999998
+    },
+    {
+      "case_id": "hold-012",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 3765,
+      "output_tokens": 1830,
+      "cost_usd": 0.0012915
+    },
+    {
+      "case_id": "hold-012",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 3807,
+      "output_tokens": 2043,
+      "cost_usd": 0.0014022000000000001
+    },
+    {
+      "case_id": "hold-012",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 3801,
+      "output_tokens": 1945,
+      "cost_usd": 0.0013525999999999998
+    },
+    {
+      "case_id": "hold-012-scan",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 3787,
+      "output_tokens": 3789,
+      "cost_usd": 0.0022732
+    },
+    {
+      "case_id": "hold-012-scan",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 3840,
+      "output_tokens": 2378,
+      "cost_usd": 0.001573
+    },
+    {
+      "case_id": "hold-012-scan",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 3954,
+      "output_tokens": 2263,
+      "cost_usd": 0.0015269
+    },
+    {
+      "case_id": "hold-013",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4071,
+      "output_tokens": 3081,
+      "cost_usd": 0.0019475999999999999
+    },
+    {
+      "case_id": "hold-013-scan",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4212,
+      "output_tokens": 3896,
+      "cost_usd": 0.0023691999999999997
+    },
+    {
+      "case_id": "hold-014",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4065,
+      "output_tokens": 3432,
+      "cost_usd": 0.0021225
+    },
+    {
+      "case_id": "hold-014-scan",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4095,
+      "output_tokens": 5026,
+      "cost_usd": 0.0029225
+    },
+    {
+      "case_id": "hold-015",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4075,
+      "output_tokens": 3097,
+      "cost_usd": 0.001956
+    },
+    {
+      "case_id": "hold-015-scan",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4247,
+      "output_tokens": 5493,
+      "cost_usd": 0.0031712
+    },
+    {
+      "case_id": "hold-016",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 6643,
+      "output_tokens": 13354,
+      "cost_usd": 0.0073413
+    },
+    {
+      "case_id": "hold-016-scan",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 6853,
+      "output_tokens": 20804,
+      "cost_usd": 0.0110873
+    },
+    {
+      "case_id": "hold-017",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4104,
+      "output_tokens": 4041,
+      "cost_usd": 0.0024309
+    },
+    {
+      "case_id": "hold-017-scan",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4178,
+      "output_tokens": 5288,
+      "cost_usd": 0.0030618000000000004
+    },
+    {
+      "case_id": "hold-018",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4429,
+      "output_tokens": 4760,
+      "cost_usd": 0.0028229
+    },
+    {
+      "case_id": "hold-018-scan",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4495,
+      "output_tokens": 7015,
+      "cost_usd": 0.003957
+    },
+    {
+      "case_id": "hold-003",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 892,
+      "output_tokens": 175,
+      "cost_usd": 0.003534
+    },
+    {
+      "case_id": "hold-003",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 892,
+      "output_tokens": 182,
+      "cost_usd": 0.003604
+    },
+    {
+      "case_id": "hold-004",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 923,
+      "output_tokens": 199,
+      "cost_usd": 0.003836
+    },
+    {
+      "case_id": "hold-005",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 912,
+      "output_tokens": 203,
+      "cost_usd": 0.003854
+    },
+    {
+      "case_id": "hold-005",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 912,
+      "output_tokens": 189,
+      "cost_usd": 0.003714
+    },
+    {
+      "case_id": "hold-005",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 912,
+      "output_tokens": 196,
+      "cost_usd": 0.003784
+    },
+    {
+      "case_id": "hold-008",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 891,
+      "output_tokens": 180,
+      "cost_usd": 0.003582
+    },
+    {
+      "case_id": "hold-008",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 778,
+      "output_tokens": 135,
+      "cost_usd": 0.002906
+    },
+    {
+      "case_id": "hold-009",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 920,
+      "output_tokens": 205,
+      "cost_usd": 0.00389
+    },
+    {
+      "case_id": "hold-009",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 912,
+      "output_tokens": 187,
+      "cost_usd": 0.003694
+    },
+    {
+      "case_id": "hold-010-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 899,
+      "output_tokens": 199,
+      "cost_usd": 0.003788
+    },
+    {
+      "case_id": "hold-010-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 899,
+      "output_tokens": 186,
+      "cost_usd": 0.003658
+    },
+    {
+      "case_id": "hold-011-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 901,
+      "output_tokens": 158,
+      "cost_usd": 0.003382
+    },
+    {
+      "case_id": "hold-011-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 895,
+      "output_tokens": 190,
+      "cost_usd": 0.00369
+    },
+    {
+      "case_id": "hold-011-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 897,
+      "output_tokens": 191,
+      "cost_usd": 0.003704
+    },
+    {
+      "case_id": "hold-011-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 898,
+      "output_tokens": 217,
+      "cost_usd": 0.003966
+    },
+    {
+      "case_id": "hold-011-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 896,
+      "output_tokens": 210,
+      "cost_usd": 0.003892
+    },
+    {
+      "case_id": "hold-011-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 898,
+      "output_tokens": 181,
+      "cost_usd": 0.003606
+    },
+    {
+      "case_id": "hold-011-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 900,
+      "output_tokens": 214,
+      "cost_usd": 0.00394
+    },
+    {
+      "case_id": "hold-011-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 902,
+      "output_tokens": 203,
+      "cost_usd": 0.003834
+    },
+    {
+      "case_id": "hold-011-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 896,
+      "output_tokens": 226,
+      "cost_usd": 0.004052
+    },
+    {
+      "case_id": "hold-011-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 896,
+      "output_tokens": 176,
+      "cost_usd": 0.003552
+    },
+    {
+      "case_id": "hold-011-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 897,
+      "output_tokens": 187,
+      "cost_usd": 0.003664
+    },
+    {
+      "case_id": "hold-012-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 894,
+      "output_tokens": 184,
+      "cost_usd": 0.003628
+    },
+    {
+      "case_id": "hold-012-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 890,
+      "output_tokens": 189,
+      "cost_usd": 0.00367
+    },
+    {
+      "case_id": "hold-012-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 781,
+      "output_tokens": 144,
+      "cost_usd": 0.003002
+    },
+    {
+      "case_id": "hold-012-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 892,
+      "output_tokens": 211,
+      "cost_usd": 0.003894
+    },
+    {
+      "case_id": "hold-012-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 898,
+      "output_tokens": 243,
+      "cost_usd": 0.004226
+    },
+    {
+      "case_id": "hold-012-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 892,
+      "output_tokens": 178,
+      "cost_usd": 0.003564
+    },
+    {
+      "case_id": "hold-012-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 892,
+      "output_tokens": 198,
+      "cost_usd": 0.003764
+    },
+    {
+      "case_id": "hold-012-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 894,
+      "output_tokens": 205,
+      "cost_usd": 0.003838
+    },
+    {
+      "case_id": "hold-012-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 894,
+      "output_tokens": 171,
+      "cost_usd": 0.003498
+    },
+    {
+      "case_id": "hold-012-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 896,
+      "output_tokens": 168,
+      "cost_usd": 0.003472
+    },
+    {
+      "case_id": "hold-012-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 903,
+      "output_tokens": 211,
+      "cost_usd": 0.003916
+    },
+    {
+      "case_id": "hold-012-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 891,
+      "output_tokens": 168,
+      "cost_usd": 0.003462
+    },
+    {
+      "case_id": "hold-012-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 894,
+      "output_tokens": 199,
+      "cost_usd": 0.003778
+    },
+    {
+      "case_id": "hold-012-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 894,
+      "output_tokens": 179,
+      "cost_usd": 0.003578
+    },
+    {
+      "case_id": "hold-012-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 894,
+      "output_tokens": 202,
+      "cost_usd": 0.003808
+    },
+    {
+      "case_id": "hold-012-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 905,
+      "output_tokens": 181,
+      "cost_usd": 0.00362
+    },
+    {
+      "case_id": "hold-012-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 901,
+      "output_tokens": 171,
+      "cost_usd": 0.003512
+    },
+    {
+      "case_id": "hold-013-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 887,
+      "output_tokens": 171,
+      "cost_usd": 0.003484
+    },
+    {
+      "case_id": "hold-013-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 781,
+      "output_tokens": 145,
+      "cost_usd": 0.003012
+    },
+    {
+      "case_id": "hold-013-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 896,
+      "output_tokens": 179,
+      "cost_usd": 0.003582
+    },
+    {
+      "case_id": "hold-013-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 895,
+      "output_tokens": 212,
+      "cost_usd": 0.00391
+    },
+    {
+      "case_id": "hold-013-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 895,
+      "output_tokens": 202,
+      "cost_usd": 0.00381
+    },
+    {
+      "case_id": "hold-013-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 889,
+      "output_tokens": 183,
+      "cost_usd": 0.003608
+    },
+    {
+      "case_id": "hold-014",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 893,
+      "output_tokens": 214,
+      "cost_usd": 0.003926
+    },
+    {
+      "case_id": "hold-014",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 885,
+      "output_tokens": 173,
+      "cost_usd": 0.0035
+    },
+    {
+      "case_id": "hold-014-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 884,
+      "output_tokens": 179,
+      "cost_usd": 0.003558
+    },
+    {
+      "case_id": "hold-014-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 781,
+      "output_tokens": 142,
+      "cost_usd": 0.002982
+    },
+    {
+      "case_id": "hold-014-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 898,
+      "output_tokens": 195,
+      "cost_usd": 0.003746
+    },
+    {
+      "case_id": "hold-014-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 891,
+      "output_tokens": 200,
+      "cost_usd": 0.003782
+    },
+    {
+      "case_id": "hold-014-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 891,
+      "output_tokens": 208,
+      "cost_usd": 0.003862
+    },
+    {
+      "case_id": "hold-014-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 889,
+      "output_tokens": 172,
+      "cost_usd": 0.003498
+    },
+    {
+      "case_id": "hold-014-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 891,
+      "output_tokens": 196,
+      "cost_usd": 0.003742
+    },
+    {
+      "case_id": "hold-014-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 900,
+      "output_tokens": 174,
+      "cost_usd": 0.00354
+    },
+    {
+      "case_id": "hold-014-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 891,
+      "output_tokens": 206,
+      "cost_usd": 0.003842
+    },
+    {
+      "case_id": "hold-014-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 891,
+      "output_tokens": 212,
+      "cost_usd": 0.003902
+    },
+    {
+      "case_id": "hold-014-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 884,
+      "output_tokens": 178,
+      "cost_usd": 0.003548
+    },
+    {
+      "case_id": "hold-014-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 881,
+      "output_tokens": 163,
+      "cost_usd": 0.003392
+    },
+    {
+      "case_id": "hold-015-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 905,
+      "output_tokens": 185,
+      "cost_usd": 0.00366
+    },
+    {
+      "case_id": "hold-015-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 901,
+      "output_tokens": 184,
+      "cost_usd": 0.003642
+    },
+    {
+      "case_id": "hold-015-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 901,
+      "output_tokens": 208,
+      "cost_usd": 0.003882
+    },
+    {
+      "case_id": "hold-015-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 899,
+      "output_tokens": 192,
+      "cost_usd": 0.003718
+    },
+    {
+      "case_id": "hold-016-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 906,
+      "output_tokens": 167,
+      "cost_usd": 0.003482
+    },
+    {
+      "case_id": "hold-016-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 900,
+      "output_tokens": 206,
+      "cost_usd": 0.00386
+    },
+    {
+      "case_id": "hold-016-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 902,
+      "output_tokens": 193,
+      "cost_usd": 0.003734
+    },
+    {
+      "case_id": "hold-016-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 900,
+      "output_tokens": 186,
+      "cost_usd": 0.00366
+    },
+    {
+      "case_id": "hold-016-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 900,
+      "output_tokens": 202,
+      "cost_usd": 0.00382
+    },
+    {
+      "case_id": "hold-016-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 900,
+      "output_tokens": 209,
+      "cost_usd": 0.00389
+    },
+    {
+      "case_id": "hold-016-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 900,
+      "output_tokens": 199,
+      "cost_usd": 0.00379
+    },
+    {
+      "case_id": "hold-016-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 904,
+      "output_tokens": 194,
+      "cost_usd": 0.003748
+    },
+    {
+      "case_id": "hold-016-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 906,
+      "output_tokens": 208,
+      "cost_usd": 0.003892
+    },
+    {
+      "case_id": "hold-016-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 900,
+      "output_tokens": 192,
+      "cost_usd": 0.00372
+    },
+    {
+      "case_id": "hold-016-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 900,
+      "output_tokens": 216,
+      "cost_usd": 0.00396
+    },
+    {
+      "case_id": "hold-016-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 906,
+      "output_tokens": 207,
+      "cost_usd": 0.003882
+    },
+    {
+      "case_id": "hold-016-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 902,
+      "output_tokens": 186,
+      "cost_usd": 0.003664
+    },
+    {
+      "case_id": "hold-016-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 900,
+      "output_tokens": 208,
+      "cost_usd": 0.00388
+    },
+    {
+      "case_id": "hold-016-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 900,
+      "output_tokens": 187,
+      "cost_usd": 0.00367
+    },
+    {
+      "case_id": "hold-016-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 900,
+      "output_tokens": 221,
+      "cost_usd": 0.00401
+    },
+    {
+      "case_id": "hold-016-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 902,
+      "output_tokens": 223,
+      "cost_usd": 0.004034
+    },
+    {
+      "case_id": "hold-016-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 902,
+      "output_tokens": 213,
+      "cost_usd": 0.003934
+    },
+    {
+      "case_id": "hold-016-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 900,
+      "output_tokens": 179,
+      "cost_usd": 0.00359
+    },
+    {
+      "case_id": "hold-016-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 904,
+      "output_tokens": 203,
+      "cost_usd": 0.003838
+    },
+    {
+      "case_id": "hold-016-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 900,
+      "output_tokens": 204,
+      "cost_usd": 0.00384
+    },
+    {
+      "case_id": "hold-017",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 912,
+      "output_tokens": 211,
+      "cost_usd": 0.003934
+    },
+    {
+      "case_id": "hold-017",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 912,
+      "output_tokens": 197,
+      "cost_usd": 0.003794
+    },
+    {
+      "case_id": "hold-017",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 912,
+      "output_tokens": 213,
+      "cost_usd": 0.003954
+    },
+    {
+      "case_id": "hold-017-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 915,
+      "output_tokens": 215,
+      "cost_usd": 0.00398
+    },
+    {
+      "case_id": "hold-017-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 896,
+      "output_tokens": 198,
+      "cost_usd": 0.003772
+    },
+    {
+      "case_id": "hold-017-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 897,
+      "output_tokens": 189,
+      "cost_usd": 0.003684
+    },
+    {
+      "case_id": "hold-018",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 919,
+      "output_tokens": 195,
+      "cost_usd": 0.003788
+    },
+    {
+      "case_id": "hold-018-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 915,
+      "output_tokens": 195,
+      "cost_usd": 0.00378
+    },
+    {
+      "case_id": "hold-018-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 895,
+      "output_tokens": 192,
+      "cost_usd": 0.00371
+    },
+    {
+      "case_id": "hold-018-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 897,
+      "output_tokens": 189,
+      "cost_usd": 0.003684
+    },
+    {
+      "case_id": "hold-018-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 897,
+      "output_tokens": 202,
+      "cost_usd": 0.003814
+    },
+    {
+      "case_id": "hold-018-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 895,
+      "output_tokens": 199,
+      "cost_usd": 0.00378
+    },
+    {
+      "case_id": "hold-018-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 895,
+      "output_tokens": 193,
+      "cost_usd": 0.00372
+    },
+    {
+      "case_id": "hold-018-scan",
+      "step": "narrative",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 898,
+      "output_tokens": 199,
+      "cost_usd": 0.003786
+    }
+  ]
+}

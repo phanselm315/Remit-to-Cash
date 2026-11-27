@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-021-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-021-r3|PCR00100889|3|units",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "135.00",
+   "age_days": 17
+  },
+  "detail": "line units missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-021-r3",
+   "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "317.20",
+   "trace_number": "107572",
+   "payment_date": "2026-11-03"
+  }
+ },
+ "response_text": "{\"narrative\":\"The units value on line 3 of remittance dev-021-r3 (claim PCR00100889) is missing or unreadable, so exception EX12 was raised under rule EX12-missing and is marked REVIEW. The remittance is a check, trace number 107572, from Pinecrest Auto Casualty Mutual (fictional) with payment amount 317.20 dated 2026-11-03; 135.00 is at risk and the exception is 17 days old as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "The units value on line 3 of remittance dev-021-r3 (claim PCR00100889) is missing or unreadable, so exception EX12 was raised under rule EX12-missing and is marked REVIEW. The remittance is a check, trace number 107572, from Pinecrest Auto Casualty Mutual (fictional) with payment amount 317.20 dated 2026-11-03; 135.00 is at risk and the exception is 17 days old as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 899,
+ "output_tokens": 191,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChTgBXotEy4RRy7UYufch",
+ "message_id": "msg_011ChTgBXsMtWZAALBHWyZKD",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"The units value on line 3 of remittance dev-021-r3 (claim PCR00100889) is missing or unreadable, so exception EX12 was raised under rule EX12-missing and is marked REVIEW. The remittance is a check, trace number 107572, from Pinecrest Auto Casualty Mutual (fictional) with payment amount 317.20 dated 2026-11-03; 135.00 is at risk and the exception is 17 days old as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

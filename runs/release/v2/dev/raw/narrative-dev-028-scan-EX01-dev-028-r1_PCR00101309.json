@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-028-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX01",
+   "entity": "dev-028-r1|PCR00101309",
+   "rule_id": "6.2.3",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "0.00",
+   "age_days": 22
+  },
+  "detail": "no ledger claim fits",
+  "meaning": "Remittance claim unmatched, ambiguous, or matched only by the fallback rule (needs confirmation).",
+  "allowed_next_step": "Confirm or correct the claim match against the claims ledger before the payment is posted.",
+  "remittance": {
+   "doc_id": "dev-028-r1",
+   "payer_name": null,
+   "payment_method": "CHK",
+   "payment_amount": "139.95",
+   "trace_number": "1077022",
+   "payment_date": "2026-10-29"
+  }
+ },
+ "response_text": "{\"narrative\":\"Remittance claim PCR00101309 on remittance dev-028-r1 could not be matched: no ledger claim fits. The remittance shows a payment of 139.95 by check (CHK) with trace number 1077022, dated 2026-10-29, and the payer name is not given. The exception is 22 days old as of 2026-11-20 under rule 6.2.3, with 0.00 dollars at risk. Next step: Confirm or correct the claim match against the claims ledger before the payment is posted.\"}",
+ "parsed": {
+  "narrative": "Remittance claim PCR00101309 on remittance dev-028-r1 could not be matched: no ledger claim fits. The remittance shows a payment of 139.95 by check (CHK) with trace number 1077022, dated 2026-10-29, and the payer name is not given. The exception is 22 days old as of 2026-11-20 under rule 6.2.3, with 0.00 dollars at risk. Next step: Confirm or correct the claim match against the claims ledger before the payment is posted."
+ },
+ "input_tokens": 892,
+ "output_tokens": 172,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChTguv7F833WkUbqMW7ej",
+ "message_id": "msg_011ChTguvCDQd3WM1PbyRpWp",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"Remittance claim PCR00101309 on remittance dev-028-r1 could not be matched: no ledger claim fits. The remittance shows a payment of 139.95 by check (CHK) with trace number 1077022, dated 2026-10-29, and the payer name is not given. The exception is 22 days old as of 2026-11-20 under rule 6.2.3, with 0.00 dollars at risk. Next step: Confirm or correct the claim match against the claims ledger before the payment is posted.\"}"
+}

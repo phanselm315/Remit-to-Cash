@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-017-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX06",
+   "entity": "dev-017-r1",
+   "rule_id": "6.3.3",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "0.00",
+   "age_days": 18
+  },
+  "detail": "no deposit inside the window",
+  "meaning": "Remittance payment with no bank deposit after the matching window closed.",
+  "allowed_next_step": "Look for the deposit in the bank records; if it has not arrived, follow up with the payer.",
+  "remittance": {
+   "doc_id": "dev-017-r1",
+   "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": null,
+   "trace_number": "107474",
+   "payment_date": "2026-11-02"
+  }
+ },
+ "response_text": "{\"narrative\":\"Remittance dev-017-r1 from Pinecrest Auto Casualty Mutual (fictional), paid by check with trace number 107474 and payment date 2026-11-02, has no bank deposit after the matching window closed (no deposit inside the window). As of 2026-11-20 the exception is 18 days old under rule 6.3.3 (EX06), the dollars at risk are shown as 0.00, and the payment amount is not given in the facts. Next step: look for the deposit in the bank records; if it has not arrived, follow up with the payer.\"}",
+ "parsed": {
+  "narrative": "Remittance dev-017-r1 from Pinecrest Auto Casualty Mutual (fictional), paid by check with trace number 107474 and payment date 2026-11-02, has no bank deposit after the matching window closed (no deposit inside the window). As of 2026-11-20 the exception is 18 days old under rule 6.3.3 (EX06), the dollars at risk are shown as 0.00, and the payment amount is not given in the facts. Next step: look for the deposit in the bank records; if it has not arrived, follow up with the payer."
+ },
+ "input_tokens": 891,
+ "output_tokens": 189,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChTfnfR9QzkA5jHQx6tHU",
+ "message_id": "msg_011ChTfnfVcGW9oiiJw3tHpu",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"Remittance dev-017-r1 from Pinecrest Auto Casualty Mutual (fictional), paid by check with trace number 107474 and payment date 2026-11-02, has no bank deposit after the matching window closed (no deposit inside the window). As of 2026-11-20 the exception is 18 days old under rule 6.3.3 (EX06), the dollars at risk are shown as 0.00, and the payment amount is not given in the facts. Next step: look for the deposit in the bank records; if it has not arrived, follow up with the payer.\"}"
+}

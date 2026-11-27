@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-024-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-024-r1|PCR00100980|1|allowed",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "84.00",
+   "age_days": 21
+  },
+  "detail": "allowed amount missing",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-024-r1",
+   "payer_name": "Harborview Workers Comp Trust (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "359.74",
+   "trace_number": "107651",
+   "payment_date": "2026-10-30"
+  }
+ },
+ "response_text": "{\"narrative\":\"The allowed amount is missing for this line (entity dev-024-r1|PCR00100980|1|allowed, rule EX12-missing), meaning a required field was absent from the document or its extraction citation failed. The remittance dev-024-r1 from Harborview Workers Comp Trust (fictional) shows a CHK payment of 359.74 dated 2026-10-30 with trace number 107651, and the exception has 84.00 at risk and is 21 days old as of 2026-11-20. Next step: Find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "The allowed amount is missing for this line (entity dev-024-r1|PCR00100980|1|allowed, rule EX12-missing), meaning a required field was absent from the document or its extraction citation failed. The remittance dev-024-r1 from Harborview Workers Comp Trust (fictional) shows a CHK payment of 359.74 dated 2026-10-30 with trace number 107651, and the exception has 84.00 at risk and is 21 days old as of 2026-11-20. Next step: Find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 895,
+ "output_tokens": 197,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChTgQcGPcv8VW3qVw49EW",
+ "message_id": "msg_011ChTgQcLr9wfAmw4aT9X1N",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"The allowed amount is missing for this line (entity dev-024-r1|PCR00100980|1|allowed, rule EX12-missing), meaning a required field was absent from the document or its extraction citation failed. The remittance dev-024-r1 from Harborview Workers Comp Trust (fictional) shows a CHK payment of 359.74 dated 2026-10-30 with trace number 107651, and the exception has 84.00 at risk and is 21 days old as of 2026-11-20. Next step: Find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-022-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-022-r1|PCR00100902|3|modifiers",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "135.00",
+   "age_days": 30
+  },
+  "detail": "line modifiers missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-022-r1",
+   "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "275.09",
+   "trace_number": "1075897",
+   "payment_date": "2026-10-21"
+  }
+ },
+ "response_text": "{\"narrative\":\"A required field is missing on the remittance document, or its extraction citation failed: the line modifiers are missing or unreadable (exception EX12, entity dev-022-r1|PCR00100902|3|modifiers). The remittance dev-022-r1 from Pinecrest Auto Casualty Mutual (fictional) is check 1075897 dated 2026-10-21 for 275.09, and this exception has 135.00 at risk and is 30 days old as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "A required field is missing on the remittance document, or its extraction citation failed: the line modifiers are missing or unreadable (exception EX12, entity dev-022-r1|PCR00100902|3|modifiers). The remittance dev-022-r1 from Pinecrest Auto Casualty Mutual (fictional) is check 1075897 dated 2026-10-21 for 275.09, and this exception has 135.00 at risk and is 30 days old as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 906,
+ "output_tokens": 192,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChTgJdk2ahBrppTSz2py6",
+ "message_id": "msg_011ChTgJdpEqSDWDDjBDmJCC",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"A required field is missing on the remittance document, or its extraction citation failed: the line modifiers are missing or unreadable (exception EX12, entity dev-022-r1|PCR00100902|3|modifiers). The remittance dev-022-r1 from Pinecrest Auto Casualty Mutual (fictional) is check 1075897 dated 2026-10-21 for 275.09, and this exception has 135.00 at risk and is 30 days old as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

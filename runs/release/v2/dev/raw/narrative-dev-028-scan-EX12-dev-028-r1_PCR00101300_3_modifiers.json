@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-028-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-028-r1|PCR00101300|3|modifiers",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "156.00",
+   "age_days": 22
+  },
+  "detail": "line modifiers missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-028-r1",
+   "payer_name": null,
+   "payment_method": "CHK",
+   "payment_amount": "139.95",
+   "trace_number": "1077022",
+   "payment_date": "2026-10-29"
+  }
+ },
+ "response_text": "{\"narrative\":\"Line modifiers are missing or unreadable on remittance document dev-028-r1 (entity dev-028-r1|PCR00101300|3|modifiers), so a required field is absent or its extraction citation failed. The exception EX12 (rule EX12-missing) has been open 22 days as of 2026-11-20 with 156.00 at risk and a disposition of REVIEW. The remittance is a check payment (CHK) of 139.95 dated 2026-10-29, trace number 1077022, and the payer name is not given. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "Line modifiers are missing or unreadable on remittance document dev-028-r1 (entity dev-028-r1|PCR00101300|3|modifiers), so a required field is absent or its extraction citation failed. The exception EX12 (rule EX12-missing) has been open 22 days as of 2026-11-20 with 156.00 at risk and a disposition of REVIEW. The remittance is a check payment (CHK) of 139.95 dated 2026-10-29, trace number 1077022, and the payer name is not given. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 884,
+ "output_tokens": 207,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChTgvbUMta16At7Ld2PgN",
+ "message_id": "msg_011ChTgvbrRDumfW5Nd2Rquz",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"Line modifiers are missing or unreadable on remittance document dev-028-r1 (entity dev-028-r1|PCR00101300|3|modifiers), so a required field is absent or its extraction citation failed. The exception EX12 (rule EX12-missing) has been open 22 days as of 2026-11-20 with 156.00 at risk and a disposition of REVIEW. The remittance is a check payment (CHK) of 139.95 dated 2026-10-29, trace number 1077022, and the payer name is not given. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

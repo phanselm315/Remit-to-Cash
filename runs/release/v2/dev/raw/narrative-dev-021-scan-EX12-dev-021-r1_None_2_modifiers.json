@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-021-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-021-r1|None|2|modifiers",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "2.90",
+   "age_days": 243
+  },
+  "detail": "line modifiers missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-021-r1",
+   "payer_name": "Harborview Workers Comp Trust (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "69.83",
+   "trace_number": "107828",
+   "payment_date": "2026-03-22"
+  }
+ },
+ "response_text": "{\"narrative\":\"Exception EX12 (rule EX12-missing) was raised on remittance dev-021-r1 from Harborview Workers Comp Trust (fictional) because the line modifiers are missing or unreadable, meaning a required field is missing on the document or its extraction citation failed. The entity is dev-021-r1|None|2|modifiers, tied to check trace number 107828 for 69.83 dated 2026-03-22, with 2.90 at risk and an age of 243 days as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting; the item remains in REVIEW for a person to decide.\"}",
+ "parsed": {
+  "narrative": "Exception EX12 (rule EX12-missing) was raised on remittance dev-021-r1 from Harborview Workers Comp Trust (fictional) because the line modifiers are missing or unreadable, meaning a required field is missing on the document or its extraction citation failed. The entity is dev-021-r1|None|2|modifiers, tied to check trace number 107828 for 69.83 dated 2026-03-22, with 2.90 at risk and an age of 243 days as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting; the item remains in REVIEW for a person to decide."
+ },
+ "input_tokens": 896,
+ "output_tokens": 217,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChTg9e3dRAKGkDusx5JMK",
+ "message_id": "msg_011ChTg9e86ANwPoPWLMX52h",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"Exception EX12 (rule EX12-missing) was raised on remittance dev-021-r1 from Harborview Workers Comp Trust (fictional) because the line modifiers are missing or unreadable, meaning a required field is missing on the document or its extraction citation failed. The entity is dev-021-r1|None|2|modifiers, tied to check trace number 107828 for 69.83 dated 2026-03-22, with 2.90 at risk and an age of 243 days as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting; the item remains in REVIEW for a person to decide.\"}"
+}

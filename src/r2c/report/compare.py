@@ -127,7 +127,25 @@ def headline(rows: list[dict], spend: dict) -> str:
             f"{_nd(sc['fields']['provenance']['valid'])}; {narr}."
         )
 
-    return "\n".join([line("Holdout, single run", ho), line("Dev, release run", dev)])
+    def ocr_line(name: str, sc: dict) -> str:
+        # scanned remits are reported apart from text-layer paper and 835s, never blended into one rate
+        by_tag = sc["fields"]["by_tag"]
+        prov = sc["fields"]["provenance"]
+        return (
+            line(name, sc).rstrip(".")
+            + f"; scanned-remit field accuracy {_nd(by_tag.get('scanned'))}, exception recall on scanned cases "
+            f"{_nd(sc['exceptions']['recall_by_tag'].get('scanned'))}; uncited values {prov.get('uncited', 0)}, "
+            f"filled values {sc['fields'].get('fills', 0)}."
+        )
+
+    out = [line("Holdout, single run", ho), line("Dev, release run", dev)]
+    if "ocr_holdout" in by and "ocr_dev" in by:
+        out = [
+            ocr_line("OCR v2 holdout, single run", by["ocr_holdout"]),
+            ocr_line("OCR v2 dev, release candidate 2", by["ocr_dev"]),
+            *[ln.replace("- **", "- **v1 ", 1) for ln in out],
+        ]
+    return "\n".join(out)
 
 
 def build_block(spend: dict) -> str:

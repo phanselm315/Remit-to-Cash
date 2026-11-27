@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-029-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-029-r1|PCR00101400|4|cpt",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "126.00",
+   "age_days": 39
+  },
+  "detail": "line cpt missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-029-r1",
+   "payer_name": "Harborview Workers Comp Trust (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "480.10",
+   "trace_number": "107727",
+   "payment_date": "2026-10-12"
+  }
+ },
+ "response_text": "{\"narrative\":\"The CPT code on line 4 of remittance dev-029-r1 (claim PCR00101400) is missing or unreadable, so the required field could not be extracted or its citation failed. The remittance is from Harborview Workers Comp Trust (fictional), check trace number 107727, payment date 2026-10-12, payment amount 480.10, and the exception has 126.00 at risk and has been open 39 days as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "The CPT code on line 4 of remittance dev-029-r1 (claim PCR00101400) is missing or unreadable, so the required field could not be extracted or its citation failed. The remittance is from Harborview Workers Comp Trust (fictional), check trace number 107727, payment date 2026-10-12, payment amount 480.10, and the exception has 126.00 at risk and has been open 39 days as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 899,
+ "output_tokens": 177,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChTh34gdmBMtLfUY1xRvb",
+ "message_id": "msg_011ChTh34mbVaTiQebK4jvov",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"The CPT code on line 4 of remittance dev-029-r1 (claim PCR00101400) is missing or unreadable, so the required field could not be extracted or its citation failed. The remittance is from Harborview Workers Comp Trust (fictional), check trace number 107727, payment date 2026-10-12, payment amount 480.10, and the exception has 126.00 at risk and has been open 39 days as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

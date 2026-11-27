@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-028-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-028-r1|PCR00101309|patient_ctrl_no",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "0.00",
+   "age_days": 22
+  },
+  "detail": "claim patient ctrl no missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-028-r1",
+   "payer_name": null,
+   "payment_method": "CHK",
+   "payment_amount": "139.95",
+   "trace_number": "1077022",
+   "payment_date": "2026-10-29"
+  }
+ },
+ "response_text": "{\"narrative\":\"The claim patient control number is missing or unreadable on remittance document dev-028-r1 (entity dev-028-r1|PCR00101309|patient_ctrl_no), so this is flagged as exception EX12 under rule EX12-missing, with disposition REVIEW. The remittance is a check (CHK) payment of 139.95 dated 2026-10-29 with trace number 1077022, the exception is 22 days old as of 2026-11-20, and dollars at risk are 0.00. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "The claim patient control number is missing or unreadable on remittance document dev-028-r1 (entity dev-028-r1|PCR00101309|patient_ctrl_no), so this is flagged as exception EX12 under rule EX12-missing, with disposition REVIEW. The remittance is a check (CHK) payment of 139.95 dated 2026-10-29 with trace number 1077022, the exception is 22 days old as of 2026-11-20, and dollars at risk are 0.00. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 891,
+ "output_tokens": 196,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChTgxSVR2G65HDkRVeb26",
+ "message_id": "msg_011ChTgxSc7SbRFZJH9nhN5N",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"The claim patient control number is missing or unreadable on remittance document dev-028-r1 (entity dev-028-r1|PCR00101309|patient_ctrl_no), so this is flagged as exception EX12 under rule EX12-missing, with disposition REVIEW. The remittance is a check (CHK) payment of 139.95 dated 2026-10-29 with trace number 1077022, the exception is 22 days old as of 2026-11-20, and dollars at risk are 0.00. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

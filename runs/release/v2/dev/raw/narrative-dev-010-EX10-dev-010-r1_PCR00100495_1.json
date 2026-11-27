@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-010",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX10",
+   "entity": "dev-010-r1|PCR00100495|1",
+   "rule_id": "EX10",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "156.00",
+   "age_days": 21
+  },
+  "detail": "threshold denial, KX missing, rebill candidate (system never adds it)",
+  "meaning": "Therapy-threshold denial with the KX modifier missing; a rebill candidate.",
+  "allowed_next_step": "Review the documentation and decide whether to rebill with the KX modifier.",
+  "remittance": {
+   "doc_id": "dev-010-r1",
+   "payer_name": "Federal Senior Benefit Program (simulated)",
+   "payment_method": "EFT",
+   "payment_amount": "222.62",
+   "trace_number": "177015447432",
+   "payment_date": "2026-10-30"
+  }
+ },
+ "response_text": "{\"narrative\":\"This exception (EX10) is a therapy-threshold denial where the KX modifier is missing, which makes it a rebill candidate; the system never adds the modifier itself. It appears on remittance dev-010-r1 from Federal Senior Benefit Program (simulated), paid by EFT on 2026-10-30 with trace number 177015447432 and payment amount 222.62, and the entity is dev-010-r1|PCR00100495|1 with 156.00 at risk. As of 2026-11-20 the item is 21 days old and its disposition is REVIEW. Next step: review the documentation and decide whether to rebill with the KX modifier.\"}",
+ "parsed": {
+  "narrative": "This exception (EX10) is a therapy-threshold denial where the KX modifier is missing, which makes it a rebill candidate; the system never adds the modifier itself. It appears on remittance dev-010-r1 from Federal Senior Benefit Program (simulated), paid by EFT on 2026-10-30 with trace number 177015447432 and payment amount 222.62, and the entity is dev-010-r1|PCR00100495|1 with 156.00 at risk. As of 2026-11-20 the item is 21 days old and its disposition is REVIEW. Next step: review the documentation and decide whether to rebill with the KX modifier."
+ },
+ "input_tokens": 912,
+ "output_tokens": 220,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChTfiaGEUbbY9XR8pynrW",
+ "message_id": "msg_011ChTfiaKxFEMcL5THkh9gP",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"This exception (EX10) is a therapy-threshold denial where the KX modifier is missing, which makes it a rebill candidate; the system never adds the modifier itself. It appears on remittance dev-010-r1 from Federal Senior Benefit Program (simulated), paid by EFT on 2026-10-30 with trace number 177015447432 and payment amount 222.62, and the entity is dev-010-r1|PCR00100495|1 with 156.00 at risk. As of 2026-11-20 the item is 21 days old and its disposition is REVIEW. Next step: review the documentation and decide whether to rebill with the KX modifier.\"}"
+}

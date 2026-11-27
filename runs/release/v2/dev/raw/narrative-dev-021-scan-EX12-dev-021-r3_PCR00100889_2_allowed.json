@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-021-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-021-r3|PCR00100889|2|allowed",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "0.00",
+   "age_days": 17
+  },
+  "detail": "allowed amount missing",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-021-r3",
+   "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "317.20",
+   "trace_number": "107572",
+   "payment_date": "2026-11-03"
+  }
+ },
+ "response_text": "{\"narrative\":\"The allowed amount is missing on remittance document dev-021-r3 from Pinecrest Auto Casualty Mutual (fictional), or its extraction citation failed, so exception EX12-missing was raised for entity dev-021-r3|PCR00100889|2|allowed. The remittance shows a payment of 317.20 by check (CHK) dated 2026-11-03 with trace number 107572, and as of 2026-11-20 the exception is 17 days old with dollars at risk of 0.00 and a disposition of REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "The allowed amount is missing on remittance document dev-021-r3 from Pinecrest Auto Casualty Mutual (fictional), or its extraction citation failed, so exception EX12-missing was raised for entity dev-021-r3|PCR00100889|2|allowed. The remittance shows a payment of 317.20 by check (CHK) dated 2026-11-03 with trace number 107572, and as of 2026-11-20 the exception is 17 days old with dollars at risk of 0.00 and a disposition of REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 899,
+ "output_tokens": 212,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChTgB2Nb3NNtfPdnMpr3x",
+ "message_id": "msg_011ChTgB2RoMwWS359vW9FuX",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"The allowed amount is missing on remittance document dev-021-r3 from Pinecrest Auto Casualty Mutual (fictional), or its extraction citation failed, so exception EX12-missing was raised for entity dev-021-r3|PCR00100889|2|allowed. The remittance shows a payment of 317.20 by check (CHK) dated 2026-11-03 with trace number 107572, and as of 2026-11-20 the exception is 17 days old with dollars at risk of 0.00 and a disposition of REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}
