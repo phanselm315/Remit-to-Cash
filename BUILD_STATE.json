@@ -607,6 +607,12 @@
           ]
         }
       ]
+    },
+    "v2-7": {
+      "status": "in_progress",
+      "opened_utc": "2026-11-27T15:49:23+00:00",
+      "base_commit": "78a26ca3fbeb5e4530350e2bc421eb7786361cc0",
+      "note": "v2 holdout open for the single rc2 run (holdout-rc2) and its predictions-only regrade (D-027)."
     }
   },
   "approvals": [
@@ -772,6 +778,15 @@
       "scope": "OCR text only: a decimal point misread as ',', '-' or ':' inside an amount (a whole word of 1-7 digits, separator, exactly two digits) is printed as '.', before the extractor and the cite check read the text. Regression test fails first. Proposed in the explanation of the 12 uncited values (v2-004).",
       "source": "Peter's message to the build session, 2026-11-27T15:19:08Z: 'Add Decimal repair'",
       "decision_record": "D-036"
+    },
+    {
+      "item": "second_holdout_run",
+      "by": "Peter",
+      "date": "2026-11-27",
+      "status": "approved",
+      "scope": "The single holdout run for release candidate 2, on the v2 holdout (golden/v2, separate seed, never run before): run id holdout-rc2. The CLI counts holdout runs across golden versions, so this record is what lets the rc2 run through; it covers exactly one run. Approved as holdout_run_rc2 (D-032) and confirmed after the dev rerun.",
+      "source": "Peter's messages to the build session: 2026-11-25T22:29:40Z ('5, yes', holdout_run_rc2) and 2026-11-27T15:08:06Z ('A. ... then the CO-45 repair, dev rerun, and holdout.')",
+      "decision_record": "D-032"
     }
   ],
   "holdout_runs": [
