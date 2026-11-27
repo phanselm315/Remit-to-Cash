@@ -808,6 +808,32 @@
       "extraction_cost_usd": 0.0303,
       "narrative_cost_usd": 0.0671,
       "note": "single holdout run for release candidate 1 (Phase 7), narratives on; a second run needs Peter's approval"
+    },
+    {
+      "run_id": "holdout-rc2",
+      "split": "holdout",
+      "golden": "golden/v2",
+      "code_commit": "17546451de7eac47d7b7f97714c0c34eedde5bb0",
+      "code_dirty": false,
+      "date_utc": "2026-11-27T16:00:31+00:00",
+      "dataset_sha256": "5740e72d4c796abf7f58883a91e3e74d01a54c2c3909e7e47af9d4c90357a1ec",
+      "n_cases": 27,
+      "gates": {
+        "PASS": 3,
+        "FAIL": 3,
+        "SKIPPED": 0
+      },
+      "false_auto_clear": 0,
+      "ocr": {
+        "engine": "tesseract",
+        "version": "5.4.0.20240606",
+        "dpi": 300,
+        "conf_floor": 40
+      },
+      "cost_usd": 0.4326,
+      "extraction_cost_usd": 0.0651,
+      "narrative_cost_usd": 0.3676,
+      "note": "single holdout run for release candidate 2 on the v2 holdout (scanned twins), narratives on; approved as holdout_run_rc2 / second_holdout_run"
     }
   ],
   "tooling_notes": {
