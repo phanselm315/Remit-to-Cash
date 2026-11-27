@@ -17,7 +17,7 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from evalkit.gates import Gate, summarize
-from evalkit.manifest import build_manifest
+from evalkit.manifest import build_manifest, git_commit
 from evalkit.metrics import FieldResult, Ratio, accuracy_by, compare_records, exact, precision_recall
 from evalkit.provenance import check_cite
 from evalkit.scorecard import render_markdown
@@ -152,6 +152,7 @@ def evaluate(
 ) -> dict:
     """narrate: step 7 callable (RunOutput dict -> (narrative rows, usage rows)). When the pipeline runs and none is
     given, the configured narrator is used if ANTHROPIC_API_KEY is set; graded saved predictions get none."""
+    code_at_start = git_commit(ROOT)  # the code that runs; a tree changed mid-run marks the run dirty
     out_root = out_root or ROOT / "runs"
     run_dir = out_root / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -587,6 +588,7 @@ def evaluate(
         models=_models(),
         prompt_hashes=_prompts(),
         extra={"pipeline": pipeline_label, "mode": sc["mode"], "ocr": _ocr_info()},
+        code_at_start=code_at_start,
     )
     sc["code_commit"] = manifest["code"]["commit"]
     sc["code_dirty"] = manifest["code"]["dirty"]

@@ -32,11 +32,18 @@ def build_manifest(
     models: dict,
     prompt_hashes: dict,
     extra: dict | None = None,
+    code_at_start: dict | None = None,
 ) -> dict:
+    """code_at_start: the git state taken when the run began. The manifest records that state, since it is the code
+    that ran; if the tree changed during the run, the run is marked dirty and both states are kept."""
+    end = git_commit(root)
+    code = dict(code_at_start or end)
+    if code_at_start is not None and end != code_at_start:
+        code = {**code, "dirty": True, "changed_during_run": end}
     return {
         "run_id": run_id,
         "created_utc": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
-        "code": git_commit(root),
+        "code": code,
         "dataset": dataset,
         "schema_version": schema_version,
         "models": models,

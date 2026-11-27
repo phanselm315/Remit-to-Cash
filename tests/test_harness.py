@@ -125,3 +125,16 @@ def test_wrong_money_value_counts_as_field_error(tmp_path, oracle):
         sc["fields"]["by_field"]["remit.payment_amount"]["n"]
         == sc["fields"]["by_field"]["remit.payment_amount"]["d"] - 1
     )
+
+
+def test_manifest_records_the_code_at_run_start_and_flags_a_mid_run_change(tmp_path, monkeypatch):
+    import evalkit.manifest as m
+
+    start = {"commit": "a" * 40, "dirty": False}
+    monkeypatch.setattr(m, "git_commit", lambda root: {"commit": "b" * 40, "dirty": False})
+    man = m.build_manifest("r", tmp_path, {}, "v1", {}, {}, code_at_start=start)
+    assert man["code"]["commit"] == "a" * 40
+    assert man["code"]["dirty"] is True
+    assert man["code"]["changed_during_run"]["commit"] == "b" * 40
+    monkeypatch.setattr(m, "git_commit", lambda root: dict(start))
+    assert m.build_manifest("r", tmp_path, {}, "v1", {}, {}, code_at_start=start)["code"] == start
