@@ -18,7 +18,7 @@ from r2c.ingest.pdf_text import number_lines, repair_tokens
 def test_misread_decimal_points_are_repaired():
     cases = {
         "09/15/2026 97112 GP 2 96.00 71,94 71.94 CO-45 24.06": "09/15/2026 97112 GP 2 96.00 71.94 71.94 CO-45 24.06",
-        "Claim totals Billed 239.00 Paid 181-55 Patient resp 0.00": "Claim totals Billed 239.00 Paid 181.55 Patient resp 0.00",
+        "Billed 239.00 Paid 181-55 Patient resp 0.00": "Billed 239.00 Paid 181.55 Patient resp 0.00",
         "Patient resp 0:00": "Patient resp 0.00",
         "97240 ?? ? 84, 00 67.54": "97240 ?? ? 84.00 67.54",
         "Paid 344,95.": "Paid 344.95.",

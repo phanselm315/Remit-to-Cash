@@ -23,6 +23,10 @@ _OCR_FIXES = [
 # digits as a whole word. Masked words (`??-??`) contain no letters and never match. (D-035)
 _OCR_CODE = re.compile(r"(?<!\S)([^\W\d_]{1,6})-(\d{1,3})(?=[^\w-]|$)")
 _GROUP_CODES = {"co": "CO", "pr": "PR", "oa": "OA", "pi": "PI"}
+# A decimal point read as a comma, hyphen or colon inside an amount: 181-55, 71,94, 0:00, "84, 00". The whole word is
+# 1 to 7 digits, the separator, exactly two digits; trailing punctuation is allowed. 1,234.56, dates, CO-45 and
+# PATIENT-0035 do not match. (D-036)
+_OCR_DECIMAL = re.compile(r"(?<!\S)(\$?\d{1,7})(?:[,:-]|, )(\d{2})(?=[.,;:]?(?:\s|$))")
 
 
 def _group_code(m: re.Match[str]) -> str:
@@ -34,15 +38,17 @@ def _group_code(m: re.Match[str]) -> str:
 def repair_tokens(text: str, ocr: bool) -> str:
     """Repair numeric tokens before the extractor reads them and the cite check verifies them (D-033, change 2).
     A text layer only loses watermark letters that sit between digits. OCR text also gets letter-for-digit confusions
-    inside digit runs corrected, and adjustment group codes normalized (D-035). Ordinary words next to numbers
-    (`GP 59`, `PATIENT-0035`) are untouched."""
+    inside digit runs corrected, adjustment group codes normalized (D-035), and misread decimal points in amounts
+    restored (D-036). Ordinary words next to numbers (`GP 59`, `PATIENT-0035`) are untouched."""
     rules = _OCR_FIXES if ocr else [(_WATERMARK_IN_NUMBER, "")]
     prev = None
     while prev != text:  # repeat so runs like "1OO4" are fully repaired
         prev = text
         for rx, sub in rules:
             text = rx.sub(sub, text)
-    return _OCR_CODE.sub(_group_code, text) if ocr else text
+    if not ocr:
+        return text
+    return _OCR_DECIMAL.sub(r"\1.\2", _OCR_CODE.sub(_group_code, text))
 
 
 def page_texts(pdf_path: Path) -> list[str]:
