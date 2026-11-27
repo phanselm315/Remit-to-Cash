@@ -30,6 +30,30 @@ PHASE4_FIXES = [
     ),
 ]
 
+# OCR v2 targeted changes (D-033 to D-035), each with its regression test.
+V2_FIXES = [
+    (
+        "D-033 change 1: blank amounts do not crash the core",
+        "318debdb2c421a8be7d42bfe1c79871eb9fc5cfb",
+        "tests/test_regression_missing_values.py",
+    ),
+    (
+        "D-033 change 2: numeric-token repair before extraction and the cite check",
+        "4b0f8bdb35d73846932d6c2c3d4608c7bf4f84f1",
+        "tests/test_regression_token_repair.py",
+    ),
+    (
+        "D-034: blank-value sweep",
+        "5fd586bc6a54bee009ca175ca3c796980aea9f9f",
+        "tests/test_blank_value_sweep.py",
+    ),
+    (
+        "D-035: OCR-misread adjustment group codes",
+        "7cdb30d840d94d7cfda32d3b152a7e77c863cbaa",
+        "tests/test_regression_code_repair.py",
+    ),
+]
+
 PHASES: dict[str, list[tuple[str, list[str]]]] = {
     "0": [
         ("spec unchanged since approval", [PY, "tools/check_all.py", "--spec-hash"]),
@@ -146,6 +170,31 @@ PHASES: dict[str, list[tuple[str, list[str]]]] = {
         ("lint", [PY, "-m", "ruff", "check", "."]),
         ("types", [PY, "-m", "mypy", "src/r2c", "evalkit", "data_gen", "tools"]),
     ],
+    # OCR v2 (D-032): the Phase 6 exit again, for the scanned path, before the single v2 holdout run (phase v2-7).
+    "v2-6": [
+        ("spec unchanged since approval", [PY, "tools/check_all.py", "--spec-hash"]),
+        ("golden v1 unchanged", [PY, "-m", "data_gen.generate", "--verify", "golden/v1"]),
+        ("golden v2 unchanged", [PY, "-m", "data_gen.generate", "--verify", "golden/v2"]),
+        *[
+            (f"{name}: regression test fails before the fix", [PY, "tools/check_all.py", "--fails-before", c, t])
+            for name, c, t in V2_FIXES
+        ],
+        (
+            "OCR failure modes: no Tesseract, blank scan, masking, scanned bundle inventory",
+            [PY, "-m", "pytest", "-q", "-rA", "tests/test_ocr.py"],
+        ),
+        (
+            "earlier failure modes still hold",
+            [PY, "-m", "pytest", "-q", "tests/test_hardening.py", "tests/test_paper_extract.py"],
+        ),
+        ("full test suite", [PY, "-m", "pytest", "-q"]),
+        ("lint", [PY, "-m", "ruff", "check", "."]),
+        ("types", [PY, "-m", "mypy", "src/r2c", "evalkit", "data_gen", "tools"]),
+        (
+            "dev run v2-005 on golden v2: complete on committed code, narratives graded",
+            [PY, "tools/check_all.py", "--run-complete", "v2-005", "--require-narratives"],
+        ),
+    ],
     "8": [
         ("release gate (spec section 12) exits 0", [PY, "tools/release.py"]),
     ],
@@ -194,7 +243,9 @@ def run_complete(run_id: str, require_narratives: bool = False) -> int:
         print(f"run {run_id}: missing {missing}")
         return 1
     sc = json.loads((d / "scorecard.json").read_text())
-    n_dev = len(list((ROOT / "golden" / "v1" / "dev").glob("*/case.json")))
+    golden = Path(json.loads((d / "manifest.json").read_text()).get("dataset", {}).get("golden") or "golden/v1")
+    golden = golden if golden.is_absolute() else ROOT / golden  # the golden version the run was graded on
+    n_dev = len(list((golden / "dev").glob("*/case.json")))
     if sc["split"] != "dev" or sc["n_cases"] != n_dev:
         problems.append(f"split {sc['split']} with {sc['n_cases']} cases; expected dev with {n_dev}")
     if not sc.get("pipeline_ran") or sc["pipeline"] != "r2c.pipeline.run_bundle":
