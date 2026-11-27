@@ -79,6 +79,16 @@ documented. There is no second holdout run and no tuning after the holdout.
 - **Measure first:** on the dev scans, count amounts read exactly before and after, and amounts read wrong. If wrong
   reads go up, the fix is dropped.
 
+### Also needed: a key for a claim whose number cannot be read
+- **Failure:** two claims on one remit whose payer claim numbers are both unreadable share the key `<remit>|None`.
+  Neither auto-clears, but:
+  - the grader cannot pair them with expected items;
+  - the narrative recheck cannot tell their exceptions apart. That makes `tools/release.py`'s dev regrade differ from
+    the recorded run on narratives: 191 of 195 kept on recheck, against 195 recorded, all 4 on dev-020-scan.
+- **Fix:** give an unreadable claim a positional key (`<remit>|?<n>`, its order on the remit).
+- **Approval:** this changes the item-key convention in `golden/v2/CONVENTIONS.md` terms, so it needs approval. It
+  ships with a test, like the others.
+
 ## Step 3: dev runs and the v3-6 exit
 1. Dev run `v3-001` after the three fixes, with narratives on.
 2. Each remaining failure is diagnosed from saved raw responses.
@@ -106,7 +116,7 @@ documented. There is no second holdout run and no tuning after the holdout.
 
 ## Approvals needed (recorded in BUILD_STATE before each step)
 1. **Golden set v3:** the v2 holdout moves into dev, plus a new holdout seed. This is a golden set change.
-2. **The three fixes**, including Fix 2's prompt change.
+2. **The three fixes**, including Fix 2's prompt change, and the positional key for unreadable claim numbers.
 3. **Spend:** about $2 to $3 against the cap. Spent so far: about $7.35 of $20.
 4. **The single v3 holdout run**, asked for after v3-6 passes.
 
