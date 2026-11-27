@@ -6,6 +6,16 @@ no PHI, and no real payer, provider, patient or client anywhere in it. The resul
 benchmark, and the commands at the end reproduce them. They say nothing about cash recovered, days in A/R, production
 use or regulatory status ([`BUILD_SPEC.md`](./BUILD_SPEC.md) section 1).
 
+> **Status**
+> - **v1 (text-layer paper and 835s) is released** at tag [`v1.0`](../../tree/v1.0). Its release gate passed with
+>   every check green, and its holdout ran once and was reproduced by an independent verifier.
+> - **OCR v2 (scanned paper) is measured and blocked.** Release candidate 2 ran its own holdout once, an independent
+>   verifier reproduced it, and it had no false AUTO_CLEARs. But scanned cases fail three evaluation gates (G3, G4,
+>   G6), so my own release gate blocks it (`python tools/release.py`). Every failure sent its item to a person.
+> - **What clears it:** a v3 round that turns the release candidate 2 failures into dev cases, fixes misread claim
+>   numbers, column placement and lost paid amounts, and runs once on a fresh holdout. It is planned and needs
+>   approval before it starts.
+
 ## Why I built it
 My background is private capital. I picked a healthcare cash problem on purpose. PE-backed physical therapy rollups
 hit it constantly: every clinic they buy brings a different billing system, different payment terms and bills, and a
@@ -79,8 +89,9 @@ Every exception carries its dollars at risk and age. `r2c report --queue` turns 
 review queue (`queue.csv`: BLOCK first, then dollars, then age, with the next step and the narrative for each item)
 and a CFO exception report (`cfo_report.md`: remit-to-cash tie-out by payment month, exceptions by type, payer
 concentration, top of the queue). Both come from saved outputs only, and the release gate checks they still match.
-Holdout examples: [`queue.csv`](./runs/release/holdout/queue.csv),
-[`cfo_report.md`](./runs/release/holdout/cfo_report.md).
+Holdout examples: v1 [`queue.csv`](./runs/release/holdout/queue.csv) and
+[`cfo_report.md`](./runs/release/holdout/cfo_report.md); OCR v2 [`queue.csv`](./runs/release/v2/holdout/queue.csv)
+and [`cfo_report.md`](./runs/release/v2/holdout/cfo_report.md).
 
 ## How it works
 | Step | Who does it | Control |
@@ -303,11 +314,12 @@ also used the scans from before tuning.
 uv venv --python 3.12 .venv && uv pip install -e ".[dev]"
 python tools/check_all.py --spec-hash
 pytest -q
-r2c eval --split dev --run-id my-regrade --predictions runs/release/dev/outputs
+r2c eval --split dev --golden golden/v2 --run-id my-regrade --predictions runs/release/v2/dev/outputs
 python tools/release.py
 ```
-None of these needs an API key. A fresh pipeline run (`r2c eval --split dev --run-id <id>`) needs
-`ANTHROPIC_API_KEY` and costs cents. The private deny-list check in the privacy scan reads its hashes from the file
+None of these needs an API key. `tools/release.py` checks release candidate 2 and reports it blocked on its
+evaluation gates; to see the v1 release pass, check out tag `v1.0` and run it there. Scanned remits need Tesseract
+installed. A fresh pipeline run (`r2c eval --split dev --run-id <id>`) needs `ANTHROPIC_API_KEY` and costs cents. The private deny-list check in the privacy scan reads its hashes from the file
 named in `R2C_PRIVATE_DENYLIST`, which is kept out of the repo. Without it, `tools/release.py` reports that one
 check as SKIPPED and blocks; every other check reproduces. Spec:
 [`BUILD_SPEC.md`](./BUILD_SPEC.md). Decisions: [`DECISIONS.md`](./DECISIONS.md). Case study:

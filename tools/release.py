@@ -4,11 +4,12 @@ Any FAIL, or any SKIPPED on a required check, blocks the release (exit 1).
     python tools/release.py                 # the release gate
     python tools/release.py --snapshot-spend  # write runs/release/spend.json from the spend ledger
 
-The full dev eval is the tracked release run `runs/release/dev` (made with
-`r2c eval --split dev --run-id release/dev`): the gate checks it was a complete pipeline run on code whose pipeline
-is identical to HEAD's, and regrades its saved outputs. The holdout result is the single holdout run holdout-rc1,
-regraded from its saved outputs (D-027); it is valid only while the pipeline code is unchanged since the commit it
-ran on. No check here calls a model or runs the pipeline on the holdout.
+The gate checks the current release candidate. Since OCR v2 that is release candidate 2 on golden v2: the dev
+release run `runs/release/v2/dev` (dev run v2-006) and the single v2 holdout run `runs/release/v2/holdout`
+(holdout-rc2). For each, the gate checks it was a complete pipeline run on code whose pipeline is identical to HEAD's,
+that every evaluation gate passed, and that a regrade of its saved outputs reproduces it (D-027). v1 is released at
+tag `v1.0`; its runs under `runs/release/dev` and `runs/release/holdout` belong to that tag's code and are history
+here. No check here calls a model or runs the pipeline on the holdout.
 """
 
 from __future__ import annotations
@@ -51,6 +52,9 @@ CORRECTNESS = [
     "fields",
 ]
 DOCS = ["README.md", "CASE_STUDY.md"]
+# The release candidate the gate checks (OCR v2, release candidate 2) and the golden version it is graded on.
+CANDIDATE = RELEASE / "v2"
+GOLDEN = "golden/v2"
 
 
 def run(cmd: list[str], cwd: Path = ROOT, env: dict | None = None) -> tuple[int, str]:
@@ -127,20 +131,25 @@ def c_tests() -> tuple[str, str]:
 
 
 def c_truth() -> tuple[str, str]:
-    rc, o = run([PY, "-m", "data_gen.generate", "--verify", "golden/v1"])
-    return ("PASS" if rc == 0 else "FAIL"), tail(o, 4)
+    outs, ok = [], True
+    for g in ("golden/v1", "golden/v2"):
+        rc, o = run([PY, "-m", "data_gen.generate", "--verify", g])
+        ok = ok and rc == 0
+        outs.append(f"{g}: {tail(o, 2)}")
+    return ("PASS" if ok else "FAIL"), " | ".join(outs)
 
 
 def _regrade(cwd: Path, split: str, run_id: str, outputs: Path, env: dict) -> tuple[int, str, Path]:
     cmd = [PY, "-m", "r2c.cli", "eval", "--split", split, "--run-id", run_id, "--predictions", str(outputs)]
+    cmd += ["--golden", str(cwd / GOLDEN)]
     rc, o = run(cmd, cwd=cwd, env=env)
     return rc, o, cwd / "runs" / run_id
 
 
 def c_dev_eval() -> tuple[str, str]:
-    d = RELEASE / "dev"
+    d = CANDIDATE / "dev"
     if not (d / "scorecard.json").exists():
-        return "FAIL", "runs/release/dev missing; make it with `r2c eval --split dev --run-id release/dev`"
+        return "FAIL", f"{d.relative_to(ROOT)} missing"
     s = sc(d)
     probs = []
     if s["split"] != "dev" or s.get("mode") != "run" or not s.get("pipeline_ran"):
@@ -165,9 +174,9 @@ def c_dev_eval() -> tuple[str, str]:
 
 
 def c_holdout() -> tuple[str, str]:
-    d = RELEASE / "holdout"
+    d = CANDIDATE / "holdout"
     if not (d / "scorecard.json").exists():
-        return "FAIL", "runs/release/holdout missing"
+        return "FAIL", f"{d.relative_to(ROOT)} missing"
     s = sc(d)
     state = json.loads((ROOT / "BUILD_STATE.json").read_text())
     recorded = [r for r in state.get("holdout_runs", []) if isinstance(r, dict) and r.get("run_id") == s["run_id"]]
@@ -219,7 +228,7 @@ def c_clean_clone() -> tuple[str, str]:
             return "FAIL", f"clone did not import its own code: {o}"
         probs = []
         for split, sub in (("dev", "dev"), ("holdout", "holdout")):
-            src = clone / "runs" / "release" / sub
+            src = clone / CANDIDATE.relative_to(ROOT) / sub
             rc, o, out = _regrade(clone, split, f"_clone/{sub}", src / "outputs", env)
             if rc != 0:
                 probs.append(f"{split}: {tail(o)}")
