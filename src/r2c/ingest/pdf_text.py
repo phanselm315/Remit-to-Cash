@@ -19,17 +19,30 @@ _OCR_FIXES = [
 ]
 
 
+# An adjustment code read by OCR with stray case or doubled letters (co-45, CcO-45, CoO-45): letters, hyphen, 1 to 3
+# digits as a whole word. Masked words (`??-??`) contain no letters and never match. (D-035)
+_OCR_CODE = re.compile(r"(?<!\S)([^\W\d_]{1,6})-(\d{1,3})(?=[^\w-]|$)")
+_GROUP_CODES = {"co": "CO", "pr": "PR", "oa": "OA", "pi": "PI"}
+
+
+def _group_code(m: re.Match[str]) -> str:
+    letters = re.sub(r"(.)\1+", r"\1", m.group(1).lower())  # CcO -> cco -> co
+    code = _GROUP_CODES.get(letters)
+    return f"{code}-{m.group(2)}" if code else m.group(0)
+
+
 def repair_tokens(text: str, ocr: bool) -> str:
     """Repair numeric tokens before the extractor reads them and the cite check verifies them (D-033, change 2).
     A text layer only loses watermark letters that sit between digits. OCR text also gets letter-for-digit confusions
-    inside digit runs corrected. Ordinary words next to numbers (`CO-45`, `GP 59`) are untouched."""
+    inside digit runs corrected, and adjustment group codes normalized (D-035). Ordinary words next to numbers
+    (`GP 59`, `PATIENT-0035`) are untouched."""
     rules = _OCR_FIXES if ocr else [(_WATERMARK_IN_NUMBER, "")]
     prev = None
     while prev != text:  # repeat so runs like "1OO4" are fully repaired
         prev = text
         for rx, sub in rules:
             text = rx.sub(sub, text)
-    return text
+    return _OCR_CODE.sub(_group_code, text) if ocr else text
 
 
 def page_texts(pdf_path: Path) -> list[str]:

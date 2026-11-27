@@ -3,10 +3,11 @@
 Failure (dev runs v2-tune-floor40 to v2-004, tuned scans): Tesseract reads the printed adjustment code `CO-45` as
 `co-45`, `CcO-45`, `Cco-45`, `CoO-45` and similar, even on light scans. The extractor's cite check requires the code
 on the cited line exactly as `CO-45`, so the adjustment's cite fails, the line is short an adjustment, it does not
-balance, and the item goes to review. On the dev scans 140 codes are printed; 119 are recoverable by normalizing the
-letters. Fix: after the confidence floor, a word shaped like letters-hyphen-1 to 3 digits whose letters collapse to
-a legal group code (CO, PR, OA, PI) is printed as that code. A word read below the floor is still masked and is not
-repaired: the digits in it are as uncertain as the letters.
+balance, and the item goes to review. Of 140 codes printed on the dev scans, 73 were read exactly.
+
+Fix: after the confidence floor, a word shaped like letters-hyphen-1 to 3 digits whose letters collapse to a legal
+group code (CO, PR, OA, PI) is printed as that code. A word read below the floor is still masked and is not
+repaired: the digits in it are as uncertain as the letters. After the fix 91 of 140 are read exactly, none wrong.
 """
 
 from __future__ import annotations
