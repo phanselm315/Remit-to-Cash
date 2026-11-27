@@ -626,6 +626,15 @@
       "scope": "Targeted OCR token repair: adjustment group codes misread by OCR (co-45, CcO-45 and similar) are normalized to CO/PR/OA/PI before the extractor and the cite check see the text, with a regression test that fails first. Then a dev rerun, then the single v2 holdout run (holdout_run_rc2). The write-up discloses the dev-only scan-damage tuning.",
       "source": "Peter's message to the build session, 2026-11-27T15:08:06Z: 'A. Explain the 12 uncited values first, then the CO-45 repair, dev rerun, and holdout. Disclose the scan-damage tuning in the write-up'",
       "decision_record": "D-035"
+    },
+    {
+      "item": "decimal_repair",
+      "by": "Peter",
+      "date": "2026-11-27",
+      "status": "approved",
+      "scope": "OCR text only: a decimal point misread as ',', '-' or ':' inside an amount (a whole word of 1-7 digits, separator, exactly two digits) is printed as '.', before the extractor and the cite check read the text. Regression test fails first. Proposed in the explanation of the 12 uncited values (v2-004).",
+      "source": "Peter's message to the build session, 2026-11-27T15:19:08Z: 'Add Decimal repair'",
+      "decision_record": "D-036"
     }
   ],
   "holdout_runs": [
