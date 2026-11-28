@@ -81,6 +81,11 @@ V3_FIXES = [
         "bfe6b9e202a12031dca6783664f270cd1f67aded",
         "tests/test_regression_reread.py",
     ),
+    (
+        "D-038 option A: identifiers read below the cutoff",
+        "dcb8bc747b913747653b88471955a3d66f9a2622",
+        "tests/test_regression_masked_id.py",
+    ),
 ]
 
 PHASES: dict[str, list[tuple[str, list[str]]]] = {
@@ -242,10 +247,10 @@ PHASES: dict[str, list[tuple[str, list[str]]]] = {
         ("lint", [PY, "-m", "ruff", "check", "."]),
         ("types", [PY, "-m", "mypy", "src/r2c", "evalkit", "data_gen", "tools"]),
         (
-            "dev run v3-001 on golden v3: complete on committed code, narratives graded",
-            [PY, "tools/check_all.py", "--run-complete", "v3-001", "--require-narratives"],
+            "dev run v3-002 on golden v3: complete on committed code, narratives graded",
+            [PY, "tools/check_all.py", "--run-complete", "v3-002", "--require-narratives"],
         ),
-        ("dev run v3-001: every evaluation gate PASS", [PY, "tools/check_all.py", "--gates-pass", "v3-001"]),
+        ("dev run v3-002: every evaluation gate PASS", [PY, "tools/check_all.py", "--gates-pass", "v3-002"]),
     ],
     "8": [
         ("release gate (spec section 12) exits 0", [PY, "tools/release.py"]),
