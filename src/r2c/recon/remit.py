@@ -81,6 +81,33 @@ def match_claims(remits: list[Remittance], ledger: dict[str, Claim], payer_of: d
                     rr.raised.append(
                         Raised("EX01", key, abs(v(c.paid) or ZERO), "6.2.3", ("cp", key), [r.remit_id], detail=why)
                     )
+            repaired = [
+                f
+                for f in ("payer_claim_ref", "patient_ctrl_no", "patient_acct")
+                if getattr(c, f).derivation == "ocr_id_repair"
+            ]
+            if repaired:
+                # Peter's rule (D-037): an identifier OCR misread and code repaired must lead to exactly one ledger
+                # claim, by a unique rule, and agree with it on every repaired ledger field; otherwise BLOCK.
+                why = ""
+                if hit is None or rule not in ("6.2.1", "6.2.2"):
+                    why = "does not match exactly one ledger claim"
+                elif "patient_ctrl_no" in repaired and hit.claim_id != ctrl:
+                    why = f"control number disagrees with the matched ledger claim {hit.claim_id}"
+                elif "patient_acct" in repaired and hit.patient_acct != acct:
+                    why = f"patient account disagrees with the matched ledger claim {hit.claim_id}"
+                if why:
+                    rr.raised.append(
+                        Raised(
+                            "EX12",
+                            f"{key}|id_repair",
+                            abs(v(c.paid) or ZERO),
+                            "EX12-repair",
+                            ("cp", key),
+                            [r.remit_id],
+                            detail=f"repaired {', '.join(f.replace('_', ' ') for f in repaired)} {why}",
+                        )
+                    )
             if hit is not None:
                 # a claim whose payer claim number could not be read still matches (and is raised as EX12), but has
                 # no reportable link: a link is keyed by that number

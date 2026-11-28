@@ -212,7 +212,8 @@ def missing_field_rules(live: list[Remittance]) -> list[Raised]:
 
 def ex_disposition(x: Raised) -> str:
     if x.type == "EX12":
-        return "BLOCK" if x.rule == "EX12-cite" else "REVIEW"  # missing -> REVIEW; failed cite -> BLOCK
+        # missing -> REVIEW; failed cite, or a repaired identifier without exactly one ledger claim (D-037) -> BLOCK
+        return "BLOCK" if x.rule in ("EX12-cite", "EX12-repair") else "REVIEW"
     return DISPOSITION.get(x.type, "REVIEW")  # a rule miss defaults to REVIEW, never AUTO_CLEAR
 
 

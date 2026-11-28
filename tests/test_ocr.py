@@ -33,10 +33,11 @@ def test_scanned_pdf_is_read_through_ocr_with_the_printed_values():
     assert texts and all(isinstance(t, str) for t in texts)
     for printed in ("107465", "226.31", "CLM-100035"):
         assert printed in text, printed
-    # the grader and the extractor read the same text: OCR output after numeric-token repair (D-033)
-    from r2c.ingest.pdf_text import repair_tokens
+    # the grader and the extractor read the same text: OCR output after identifier repair (D-037) and numeric-token
+    # repair (D-033)
+    from r2c.ingest.pdf_text import repair_ids, repair_tokens
 
-    assert texts == [repair_tokens(t, ocr=True) for t in ocr_pdf(pdf.read_bytes())]
+    assert texts == [repair_tokens(repair_ids(t)[0], ocr=True) for t in ocr_pdf(pdf.read_bytes())]
     assert "PCR00100712" in text  # an O-for-zero misread in this scan is repaired
 
 

@@ -29,7 +29,7 @@ from evalkit.provenance import value_in_span
 from r2c import config
 from r2c.extract.raw import save_raw
 from r2c.extract.spend import SpendLedger, call_cost, price
-from r2c.ingest.pdf_text import TextLine, number_lines, page_texts, render_numbered
+from r2c.ingest.pdf_text import TextLine, number_lines, read_pdf, render_numbered
 from r2c.recon.common import Raised
 from r2c.schema.entities import (
     Adjustment,
@@ -236,12 +236,19 @@ class Citer:
 
 
 class _Builder:
-    def __init__(self, citer: Citer, remit_id: str):
+    def __init__(self, citer: Citer, remit_id: str, repaired: frozenset[str] = frozenset()):
         self.citer = citer
         self.rid = remit_id
+        self.repaired = repaired  # identifiers OCR misread and code repaired (D-037)
         self.raised: list[Raised] = []
 
-    def field(
+    def field(self, c: dict | None, kind: str, *args: Any, **kw: Any) -> Sourced:
+        s = self._field(c, kind, *args, **kw)
+        if kind == "str" and s.v is not None and s.v in self.repaired:
+            return s.model_copy(update={"derivation": "ocr_id_repair"})
+        return s
+
+    def _field(
         self,
         c: dict | None,
         kind: str,
@@ -278,10 +285,10 @@ def _num(s: Sourced) -> Decimal:
 
 
 def build_remittance(
-    path: Path, data: dict, pages: list[str], lines: list[TextLine]
+    path: Path, data: dict, pages: list[str], lines: list[TextLine], repaired: frozenset[str] = frozenset()
 ) -> tuple[Remittance, list[Raised]]:
     rid = path.stem
-    b = _Builder(Citer(rid, lines, pages), rid)
+    b = _Builder(Citer(rid, lines, pages), rid, repaired)
     remit_scope = ("remit", rid)
     amount_c = data.get("payment_amount")
     pay_amt = b.field(amount_c, "money", rid, "payment_amount", remit_scope, lambda: Decimal("0"))
@@ -408,7 +415,8 @@ class PaperExtractor:
         self.prompt_sha = prompt_sha256()
 
     def __call__(self, path: Path) -> tuple[Remittance, list[Raised], list[dict]]:
-        pages = page_texts(path)
+        pdf = read_pdf(path)
+        pages = pdf.texts
         lines = number_lines(pages)
         user = f"Document {path.name}, {len(pages)} page(s). Text layer:\n\n{render_numbered(lines)}"
         est_in = (len(self.system) + len(user) + len(json.dumps(self.schema))) // 3 + 500
@@ -451,7 +459,7 @@ class PaperExtractor:
             raise ExtractionError(f"{path.name}: model stopped with {u.get('stop_reason')!r}; no partial result used")
         if u.get("parse_error") or not isinstance(data, dict) or not data:
             raise ExtractionError(f"{path.name}: response was not valid JSON for the schema")
-        remit, raised = build_remittance(path, data, pages, lines)
+        remit, raised = build_remittance(path, data, pages, lines, pdf.repaired_ids)
         # RunOutput.usage carries the fields the harness sums; the full row (prompt hash, effort, latency,
         # request id) is in the ledger, and prompt hashes are in every run manifest.
         out = {k: row[k] for k in ("model", "input_tokens", "output_tokens", "cost_usd")}

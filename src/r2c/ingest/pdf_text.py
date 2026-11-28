@@ -35,6 +35,30 @@ def _group_code(m: re.Match[str]) -> str:
     return f"{code}-{m.group(2)}" if code else m.group(0)
 
 
+# Identifiers read by OCR with look-alike letters in their digits (PCRO0SO0675). Only words that start with a known
+# prefix, and only when the repaired word has exactly that identifier's shape (D-037 fix 1). Same length in and out.
+_ID_CAND = re.compile(r"(?<!\S)(PCR|CLM-|PATIENT-)([0-9OoQDSsIl|BZ]+)(?=[^\w|]|$)")
+_ID_DIGITS = {"PCR": 8, "CLM-": 6, "PATIENT-": 4}
+_LOOK_ALIKE = str.maketrans(
+    {"O": "0", "o": "0", "Q": "0", "D": "0", "S": "5", "s": "5", "I": "1", "l": "1", "|": "1", "B": "8", "Z": "2"}
+)
+
+
+def repair_ids(text: str) -> tuple[str, set[str]]:
+    """Repair identifiers in OCR text. Returns the text and the set of identifiers that were changed, so a value
+    taken from a repaired identifier can be held to the one-ledger-claim rule (D-037)."""
+    fixed: set[str] = set()
+
+    def sub(m: re.Match[str]) -> str:
+        digits = m.group(2).translate(_LOOK_ALIKE)
+        if digits == m.group(2) or not digits.isdigit() or len(digits) != _ID_DIGITS[m.group(1)]:
+            return m.group(0)
+        fixed.add(m.group(1) + digits)
+        return m.group(1) + digits
+
+    return _ID_CAND.sub(sub, text), fixed
+
+
 def repair_tokens(text: str, ocr: bool) -> str:
     """Repair numeric tokens before the extractor reads them and the cite check verifies them (D-033, change 2).
     A text layer only loses watermark letters that sit between digits. OCR text also gets letter-for-digit confusions
@@ -51,7 +75,14 @@ def repair_tokens(text: str, ocr: bool) -> str:
     return _OCR_DECIMAL.sub(r"\1.\2", _OCR_CODE.sub(_group_code, text))
 
 
-def page_texts(pdf_path: Path) -> list[str]:
+@dataclass(frozen=True)
+class PdfText:
+    texts: list[str]  # one string per page: what the extractor sees and the cite check verifies
+    repaired_ids: frozenset[str]  # identifiers changed by repair_ids (OCR only)
+    scanned: bool  # no text layer: read through OCR
+
+
+def read_pdf(pdf_path: Path) -> PdfText:
     import pdfplumber
 
     data = pdf_path.read_bytes()
@@ -60,8 +91,17 @@ def page_texts(pdf_path: Path) -> list[str]:
     if texts and not any(t.strip() for t in texts):
         from r2c.ingest.ocr import ocr_pdf
 
-        return [repair_tokens(t, ocr=True) for t in ocr_pdf(data)]
-    return [repair_tokens(t, ocr=False) for t in texts]
+        out, ids = [], set()
+        for t in ocr_pdf(data):
+            t, fixed = repair_ids(t)
+            ids |= fixed
+            out.append(repair_tokens(t, ocr=True))
+        return PdfText(out, frozenset(ids), True)
+    return PdfText([repair_tokens(t, ocr=False) for t in texts], frozenset(), False)
+
+
+def page_texts(pdf_path: Path) -> list[str]:
+    return read_pdf(pdf_path).texts
 
 
 @dataclass(frozen=True)
