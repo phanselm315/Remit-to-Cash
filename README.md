@@ -11,10 +11,16 @@ use or regulatory status ([`BUILD_SPEC.md`](./BUILD_SPEC.md) section 1).
 >   every check green, and its holdout ran once and was reproduced by an independent verifier.
 > - **OCR v2 (scanned paper) is measured and blocked.** Release candidate 2 ran its own holdout once, an independent
 >   verifier reproduced it, and it had no false AUTO_CLEARs. But scanned cases fail three evaluation gates (G3, G4,
->   G6), so my own release gate blocks it (`python tools/release.py`). Every failure sent its item to a person.
-> - **What clears it:** a v3 round that turns the release candidate 2 failures into dev cases, fixes misread claim
->   numbers, column placement and lost paid amounts, and runs once on a fresh holdout. It is planned and needs
->   approval before it starts.
+>   G6), so my own release gate blocks it (`python tools/release.py`). Every failure sent its item to a person. It is
+>   what this branch holds; results: [`docs/OCR_V2_RESULTS.md`](./docs/OCR_V2_RESULTS.md), also kept on branch
+>   [`ocr-v2`](../../tree/ocr-v2).
+> - **v3 (release candidate 3) is on branch [`v3`](../../tree/v3), blocked by G6 by design, with no holdout run.**
+>   - The v2 holdout failures became dev cases, and five fixes in code addressed them, with the scan settings frozen.
+>     G1 to G5 pass on dev, with no false AUTO_CLEARs.
+>   - G6 fails because a value the cite check rejects stays visible and blocks its item. Blanking those values would
+>     pass the gate, and I chose not to.
+>   - The v3 numbers are dev only. Results:
+>     [`docs/V3_RESULTS.md` on `v3`](../../blob/v3/docs/V3_RESULTS.md).
 
 ## Why I built it
 My background is private capital. I picked a healthcare cash problem on purpose. PE-backed physical therapy rollups

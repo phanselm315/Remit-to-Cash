@@ -1,7 +1,11 @@
 # v3 plan: clear the OCR release gate (release candidate 3)
 
-Status: **proposed, not started.** Nothing in this plan runs until Peter approves it. Written 2026-11-27, after the
-single v2 holdout run (`holdout-rc2`) and its independent reproduction.
+Status: **done on branch [`v3`](../../../tree/v3), stopped before the holdout.** Approved 2026-11-28 (D-037), with
+Peter's one-ledger-claim rule for repaired identifiers. Option A was added, option B declined, and no v3 holdout was
+run (D-038). Results: [`docs/V3_RESULTS.md` on `v3`](../../../blob/v3/docs/V3_RESULTS.md). The text below is the plan
+as approved.
+
+Written 2026-11-27, after the single v2 holdout run (`holdout-rc2`) and its independent reproduction.
 
 ## Goal
 Release candidate 3 passes the release gate (spec section 12) on scanned paper: all six evaluation gates PASS on dev

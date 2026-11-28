@@ -296,3 +296,12 @@ Tuning record: [`docs/OCR_V2_TUNING.md`](./OCR_V2_TUNING.md).
   - The holdout gates are 3 PASS / 3 FAIL (G3, G4, G6), with no false AUTO_CLEARs. Release candidate 2 does not meet
     the release gate.
 - **Provenance fix:** run manifests now record the code at run start, and a tree changed mid-run marks the run dirty.
+
+## Status, 2026-11-28 (docs only)
+- **v1:** released at tag `v1.0`.
+- **OCR v2 (release candidate 2):** in main, merged from PR #1 and kept on branch `ocr-v2`. Measured, and blocked
+  by its own gates.
+- **v3 (release candidate 3):** on branch `v3`, not merged.
+  - Blocked by G6 by design, with no holdout run (D-037, D-038).
+  - Its build-log section, results and decision records are on that branch:
+    [`docs/V3_RESULTS.md`](../../../blob/v3/docs/V3_RESULTS.md).
