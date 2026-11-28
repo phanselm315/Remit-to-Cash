@@ -158,7 +158,25 @@ def _clear_readonly(func, path, exc) -> None:
 def split_seed(split: str, version: str) -> int:
     if split == "dev":
         return config.DEV_SEED
-    return config.HOLDOUT_SEED_V2 if version == "v2" else config.HOLDOUT_SEED
+    return {"v2": config.HOLDOUT_SEED_V2, "v3": config.HOLDOUT_SEED_V3}.get(version, config.HOLDOUT_SEED)
+
+
+def split_groups(split: str, version: str) -> list[list]:
+    """Case groups for a split. Each group keeps its own 835 control-number sequence, so a case moved between golden
+    versions renders byte-identical inputs. v3 dev adds the spent v2 holdout (D-037); the v3 holdout is new."""
+    if version == "v3":
+        if split == "dev":
+            return [build_split("dev", config.DEV_SEED), build_split("holdout", config.HOLDOUT_SEED_V2)]
+        return [
+            build_split(
+                "holdout",
+                config.HOLDOUT_SEED_V3,
+                prefix=config.V3_HOLDOUT_PREFIX,
+                id_base=config.V3_HOLDOUT_ID_BASE,
+                patient_base=config.V3_HOLDOUT_PATIENT_BASE,
+            )
+        ]
+    return [build_split(split, split_seed(split, version))]
 
 
 def scanned_twin(files: dict[str, bytes], twin_id: str) -> tuple[dict[str, bytes], list[str]]:
@@ -177,7 +195,9 @@ def scanned_twin(files: dict[str, bytes], twin_id: str) -> tuple[dict[str, bytes
 
 
 def write_split(split: str, out: Path, quiet: bool, version: str = "v1") -> dict:
-    cases = build_split(split, split_seed(split, version))
+    groups = split_groups(split, version)
+    cases = [c for g in groups for c in g]
+    numbered = [(n, c) for g in groups for n, c in enumerate(g)]
     split_dir = out / split
     if split_dir.exists():
         shutil.rmtree(split_dir, onexc=_clear_readonly)
@@ -185,7 +205,7 @@ def write_split(split: str, out: Path, quiet: bool, version: str = "v1") -> dict
     problems: list[str] = []
     tag_counts: Counter = Counter()
     ex_counts: Counter = Counter()
-    for n, case in enumerate(cases):
+    for n, case in numbered:
         errs = check_case(case)
         expected = derive(case)
         errs += consistency_with_truth(case, expected)
@@ -201,14 +221,17 @@ def write_split(split: str, out: Path, quiet: bool, version: str = "v1") -> dict
                 f"{case.case_id}: {len(errs)} problem(s)" if split == "holdout" and quiet else f"{case.case_id}: {errs}"
             )
         variants = [(case.case_id, files, case.tags, case.rationale)]
-        if version == "v2" and case.path == "pdf":
+        if version in ("v2", "v3") and case.path == "pdf":
             twin_id = f"{case.case_id}-scan"
             twin_files, levels = scanned_twin(files, twin_id)
             variants.append(
                 (
                     twin_id,
                     twin_files,
-                    case.tags + ["scanned"] + [f"scan_{lv}" for lv in levels],
+                    case.tags
+                    + ["scanned"]
+                    + [f"scan_{lv}" for lv in levels]
+                    + (config.RC2_FAILURE_TAGS.get(twin_id, []) if version == "v3" and split == "dev" else []),
                     f"Scanned copy of {case.case_id} (no text layer; read through OCR). {case.rationale}",
                 )
             )
@@ -240,7 +263,7 @@ def write_split(split: str, out: Path, quiet: bool, version: str = "v1") -> dict
             tag_counts.update(tags)
             ex_counts.update(e["type"] for e in expected["exceptions"])
     aggregate = sha256_bytes("\n".join(f"{k} {v}" for k, v in sorted(file_hashes.items())).encode())
-    n_twins = sum(c.path == "pdf" for c in cases) if version == "v2" else 0
+    n_twins = sum(c.path == "pdf" for c in cases) if version in ("v2", "v3") else 0
     return {
         "seed": split_seed(split, version),
         "n_cases": len(cases) + n_twins,
@@ -305,7 +328,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", default="golden/v1")
     ap.add_argument("--split", choices=["dev", "holdout", "all"], default="all")
     ap.add_argument("--verify", metavar="GOLDEN_DIR")
-    ap.add_argument("--version", choices=["v1", "v2"], default="v1")
+    ap.add_argument("--version", choices=["v1", "v2", "v3"], default="v1")
     a = ap.parse_args(argv)
     if a.verify:
         return verify(Path(a.verify))

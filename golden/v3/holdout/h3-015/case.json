@@ -1,0 +1,218 @@
+{
+  "case_id": "h3-015",
+  "split": "holdout",
+  "path": "pdf",
+  "scenario": "p_conflicting_claim_total",
+  "tags": [
+    "conflicting_totals",
+    "multi_claim_remit"
+  ],
+  "rationale": "A claim's printed total paid disagrees with the sum of its lines (R2). EX05 BLOCK with the residual; the check amount equals the printed remit total.",
+  "expected_gate_behavior": [
+    "inventory: all inputs accounted for",
+    "balancing: EX05 raised, never absorbed"
+  ],
+  "primary_doc": "h3-015-r1",
+  "input_hashes": {
+    "bank_deposits.csv": "ba7df864ba8d3bf5c53afb0055ae62c0d88a92e2bfa3bfe08310574588887b51",
+    "bundle.json": "915e312a7161c39ba2b3369582e6e3401340e9a909f8a17805f545da16b9bc53",
+    "ledger_claims.csv": "277dff95a5f39a36411a267967e48afd26c5f485a9b27c0556f324965abd8ddb",
+    "ledger_lines.csv": "12c8772acc7f7383538d28360b128b7758efb204ca8f254b68e7cbca5bf82414",
+    "remits/h3-015-r1.pdf": "8ddcf214447c7fd841a0fbfb538ecb796ffd72bc1e84048e4bc6574d0cd5b1aa"
+  },
+  "expected": {
+    "as_of": "2026-11-20",
+    "extraction": [
+      {
+        "doc_id": "h3-015-r1",
+        "format": "pdf",
+        "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+        "payee_npi": "1664073455",
+        "payment_method": "CHK",
+        "payment_amount": "444.08",
+        "trace_number": "104503",
+        "payment_date": "2026-11-02",
+        "claims": [
+          {
+            "payer_claim_ref": "PCR00700655",
+            "patient_ctrl_no": "CLM-700036",
+            "patient_acct": "PATIENT-7036",
+            "status": "paid",
+            "charge": "242.00",
+            "paid": "167.20",
+            "patient_resp": "0.00",
+            "dos_from": "2026-10-12",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97530",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 2,
+                "charge": "104.00",
+                "allowed": "71.85",
+                "paid": "71.85",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "32.15"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97112",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 2,
+                "charge": "96.00",
+                "allowed": "66.33",
+                "paid": "66.33",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "29.67"
+                  }
+                ]
+              },
+              {
+                "seq": 3,
+                "cpt": "97140",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "42.00",
+                "allowed": "29.02",
+                "paid": "29.02",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "12.98"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "payer_claim_ref": "PCR00700670",
+            "patient_ctrl_no": "CLM-700037",
+            "patient_acct": "PATIENT-7037",
+            "status": "paid",
+            "charge": "306.00",
+            "paid": "276.88",
+            "patient_resp": "0.00",
+            "dos_from": "2026-10-16",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97161",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "135.00",
+                "allowed": "102.30",
+                "paid": "102.30",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "32.70"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97140",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 3,
+                "charge": "126.00",
+                "allowed": "95.48",
+                "paid": "95.48",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "30.52"
+                  }
+                ]
+              },
+              {
+                "seq": 3,
+                "cpt": "97110",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "45.00",
+                "allowed": "34.10",
+                "paid": "34.10",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "10.90"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "provider_adjustments": []
+      }
+    ],
+    "claim_links": [
+      {
+        "remit_id": "h3-015-r1",
+        "payer_claim_ref": "PCR00700655",
+        "claim_id": "CLM-700036",
+        "rule": "6.2.1"
+      },
+      {
+        "remit_id": "h3-015-r1",
+        "payer_claim_ref": "PCR00700670",
+        "claim_id": "CLM-700037",
+        "rule": "6.2.1"
+      }
+    ],
+    "offset_links": [],
+    "deposit_links": [
+      {
+        "remit_id": "h3-015-r1",
+        "deposit_id": "DEP-700016",
+        "rule": "6.3.2-1:1"
+      }
+    ],
+    "in_transit": [],
+    "exceptions": [
+      {
+        "type": "EX05",
+        "entity": "h3-015-r1|PCR00700670|R2",
+        "dollars_at_risk": "45.00",
+        "disposition": "BLOCK",
+        "rule_id": "R2",
+        "detail": "claim does not balance",
+        "age_days": 18
+      }
+    ],
+    "dispositions": {
+      "claim_payments": {
+        "h3-015-r1|PCR00700655": "AUTO_CLEAR",
+        "h3-015-r1|PCR00700670": "BLOCK"
+      },
+      "deposits": {
+        "DEP-700016": "AUTO_CLEAR"
+      }
+    }
+  }
+}

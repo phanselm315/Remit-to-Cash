@@ -1,0 +1,2 @@
+deposit_id,bank_account_id,date,amount,description,trace_ref
+DEP-700005,BA-01,2026-11-03,104.45,ACH CREDIT FED SR BENEFIT HCCLAIMPMT TRN 427628223233,427628223233

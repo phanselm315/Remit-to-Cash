@@ -1,0 +1,879 @@
+{
+  "case_id": "hold-016-scan",
+  "split": "dev",
+  "path": "pdf",
+  "scenario": "p_multi_page",
+  "tags": [
+    "multi_page_table",
+    "multi_claim_remit",
+    "scanned",
+    "scan_light"
+  ],
+  "rationale": "Scanned copy of hold-016 (no text layer; read through OCR). Claim table continues across pages with repeated headers; every claim must be extracted once.",
+  "expected_gate_behavior": [
+    "inventory: all inputs accounted for"
+  ],
+  "primary_doc": "hold-016-r1",
+  "input_hashes": {
+    "bank_deposits.csv": "acf0e7fc27dda6975e8e05df87642d495fb993a984ff5416ac20a81a4e73def8",
+    "bundle.json": "cf91dadef387b0ccb5be9bdb6a5f54ca5c1086722fabb6753f92b93d6484490c",
+    "ledger_claims.csv": "1effd3ce2925d328b4a4f2143d519edceb4d742a298065f1356004e8e8042ce9",
+    "ledger_lines.csv": "e5080950f5c3642b2dcc3f05080c1b9e0c4c792546035dc54ce767876959f37f",
+    "remits/hold-016-r1.pdf": "96876fc936108e915b1a79418593f4cf69bd5112a94b7cd0841a8ab7df988d3d"
+  },
+  "expected": {
+    "as_of": "2026-11-20",
+    "extraction": [
+      {
+        "doc_id": "hold-016-r1",
+        "format": "pdf",
+        "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+        "payee_npi": "1285567713",
+        "payment_method": "CHK",
+        "payment_amount": "2285.97",
+        "trace_number": "107817",
+        "payment_date": "2026-10-23",
+        "claims": [
+          {
+            "payer_claim_ref": "PCR00500766",
+            "patient_ctrl_no": "CLM-500039",
+            "patient_acct": "PATIENT-5039",
+            "status": "paid",
+            "charge": "490.00",
+            "paid": "329.62",
+            "patient_resp": "0.00",
+            "dos_from": "2026-09-28",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97162",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "160.00",
+                "allowed": "107.63",
+                "paid": "107.63",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "52.37"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97140",
+                "modifiers": [
+                  "GP",
+                  "59"
+                ],
+                "units": 2,
+                "charge": "84.00",
+                "allowed": "56.51",
+                "paid": "56.51",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "27.49"
+                  }
+                ]
+              },
+              {
+                "seq": 3,
+                "cpt": "97110",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 2,
+                "charge": "90.00",
+                "allowed": "60.54",
+                "paid": "60.54",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "29.46"
+                  }
+                ]
+              },
+              {
+                "seq": 4,
+                "cpt": "97530",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 3,
+                "charge": "156.00",
+                "allowed": "104.94",
+                "paid": "104.94",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "51.06"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "payer_claim_ref": "PCR00500767",
+            "patient_ctrl_no": "CLM-500040",
+            "patient_acct": "PATIENT-5040",
+            "status": "paid",
+            "charge": "297.00",
+            "paid": "220.79",
+            "patient_resp": "0.00",
+            "dos_from": "2026-10-01",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97110",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "45.00",
+                "allowed": "33.45",
+                "paid": "33.45",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "11.55"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97112",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 2,
+                "charge": "96.00",
+                "allowed": "71.37",
+                "paid": "71.37",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "24.63"
+                  }
+                ]
+              },
+              {
+                "seq": 3,
+                "cpt": "97530",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 3,
+                "charge": "156.00",
+                "allowed": "115.97",
+                "paid": "115.97",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "40.03"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "payer_claim_ref": "PCR00500775",
+            "patient_ctrl_no": "CLM-500041",
+            "patient_acct": "PATIENT-5041",
+            "status": "paid",
+            "charge": "291.00",
+            "paid": "232.42",
+            "patient_resp": "0.00",
+            "dos_from": "2026-09-25",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97110",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 3,
+                "charge": "135.00",
+                "allowed": "107.82",
+                "paid": "107.82",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "27.18"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97530",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 3,
+                "charge": "156.00",
+                "allowed": "124.60",
+                "paid": "124.60",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "31.40"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "payer_claim_ref": "PCR00500814",
+            "patient_ctrl_no": "CLM-500042",
+            "patient_acct": "PATIENT-5042",
+            "status": "paid",
+            "charge": "429.00",
+            "paid": "294.08",
+            "patient_resp": "0.00",
+            "dos_from": "2026-09-28",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97110",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 3,
+                "charge": "135.00",
+                "allowed": "92.54",
+                "paid": "92.54",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "42.46"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97112",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 2,
+                "charge": "96.00",
+                "allowed": "65.81",
+                "paid": "65.81",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "30.19"
+                  }
+                ]
+              },
+              {
+                "seq": 3,
+                "cpt": "97140",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "42.00",
+                "allowed": "28.79",
+                "paid": "28.79",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "13.21"
+                  }
+                ]
+              },
+              {
+                "seq": 4,
+                "cpt": "97530",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 3,
+                "charge": "156.00",
+                "allowed": "106.94",
+                "paid": "106.94",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "49.06"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "payer_claim_ref": "PCR00500834",
+            "patient_ctrl_no": "CLM-500043",
+            "patient_acct": "PATIENT-5043",
+            "status": "paid",
+            "charge": "138.00",
+            "paid": "93.72",
+            "patient_resp": "0.00",
+            "dos_from": "2026-10-05",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97112",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "48.00",
+                "allowed": "32.60",
+                "paid": "32.60",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "15.40"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97110",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 2,
+                "charge": "90.00",
+                "allowed": "61.12",
+                "paid": "61.12",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "28.88"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "payer_claim_ref": "PCR00500851",
+            "patient_ctrl_no": "CLM-500044",
+            "patient_acct": "PATIENT-5044",
+            "status": "paid",
+            "charge": "323.00",
+            "paid": "223.42",
+            "patient_resp": "0.00",
+            "dos_from": "2026-10-07",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97112",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "48.00",
+                "allowed": "33.20",
+                "paid": "33.20",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "14.80"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97110",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "45.00",
+                "allowed": "31.13",
+                "paid": "31.13",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "13.87"
+                  }
+                ]
+              },
+              {
+                "seq": 3,
+                "cpt": "97140",
+                "modifiers": [
+                  "GP",
+                  "59"
+                ],
+                "units": 3,
+                "charge": "126.00",
+                "allowed": "87.15",
+                "paid": "87.15",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "38.85"
+                  }
+                ]
+              },
+              {
+                "seq": 4,
+                "cpt": "97530",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 2,
+                "charge": "104.00",
+                "allowed": "71.94",
+                "paid": "71.94",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "32.06"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "payer_claim_ref": "PCR00500886",
+            "patient_ctrl_no": "CLM-500045",
+            "patient_acct": "PATIENT-5045",
+            "status": "paid",
+            "charge": "174.00",
+            "paid": "134.86",
+            "patient_resp": "0.00",
+            "dos_from": "2026-09-25",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97140",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 3,
+                "charge": "126.00",
+                "allowed": "97.66",
+                "paid": "97.66",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "28.34"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97112",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "48.00",
+                "allowed": "37.20",
+                "paid": "37.20",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "10.80"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "payer_claim_ref": "PCR00500919",
+            "patient_ctrl_no": "CLM-500046",
+            "patient_acct": "PATIENT-5046",
+            "status": "paid",
+            "charge": "132.00",
+            "paid": "106.10",
+            "patient_resp": "0.00",
+            "dos_from": "2026-09-28",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97140",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "42.00",
+                "allowed": "33.76",
+                "paid": "33.76",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "8.24"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97110",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 2,
+                "charge": "90.00",
+                "allowed": "72.34",
+                "paid": "72.34",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "17.66"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "payer_claim_ref": "PCR00500954",
+            "patient_ctrl_no": "CLM-500047",
+            "patient_acct": "PATIENT-5047",
+            "status": "paid",
+            "charge": "426.00",
+            "paid": "321.80",
+            "patient_resp": "0.00",
+            "dos_from": "2026-10-05",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97112",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 3,
+                "charge": "144.00",
+                "allowed": "108.78",
+                "paid": "108.78",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "35.22"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97530",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 3,
+                "charge": "156.00",
+                "allowed": "117.84",
+                "paid": "117.84",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "38.16"
+                  }
+                ]
+              },
+              {
+                "seq": 3,
+                "cpt": "97140",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 3,
+                "charge": "126.00",
+                "allowed": "95.18",
+                "paid": "95.18",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "30.82"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "payer_claim_ref": "PCR00500989",
+            "patient_ctrl_no": "CLM-500048",
+            "patient_acct": "PATIENT-5048",
+            "status": "paid",
+            "charge": "226.00",
+            "paid": "155.58",
+            "patient_resp": "0.00",
+            "dos_from": "2026-09-28",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97140",
+                "modifiers": [
+                  "GP",
+                  "59"
+                ],
+                "units": 3,
+                "charge": "126.00",
+                "allowed": "86.74",
+                "paid": "86.74",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "39.26"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97530",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "52.00",
+                "allowed": "35.80",
+                "paid": "35.80",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "16.20"
+                  }
+                ]
+              },
+              {
+                "seq": 3,
+                "cpt": "97112",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "48.00",
+                "allowed": "33.04",
+                "paid": "33.04",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "14.96"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "payer_claim_ref": "PCR00501017",
+            "patient_ctrl_no": "CLM-500049",
+            "patient_acct": "PATIENT-5049",
+            "status": "paid",
+            "charge": "229.00",
+            "paid": "173.58",
+            "patient_resp": "0.00",
+            "dos_from": "2026-10-05",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97112",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "48.00",
+                "allowed": "36.38",
+                "paid": "36.38",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "11.62"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97530",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "52.00",
+                "allowed": "39.42",
+                "paid": "39.42",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "12.58"
+                  }
+                ]
+              },
+              {
+                "seq": 3,
+                "cpt": "97140",
+                "modifiers": [
+                  "GP",
+                  "59"
+                ],
+                "units": 2,
+                "charge": "84.00",
+                "allowed": "63.67",
+                "paid": "63.67",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "20.33"
+                  }
+                ]
+              },
+              {
+                "seq": 4,
+                "cpt": "97110",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "45.00",
+                "allowed": "34.11",
+                "paid": "34.11",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "10.89"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "provider_adjustments": []
+      }
+    ],
+    "claim_links": [
+      {
+        "remit_id": "hold-016-r1",
+        "payer_claim_ref": "PCR00500766",
+        "claim_id": "CLM-500039",
+        "rule": "6.2.1"
+      },
+      {
+        "remit_id": "hold-016-r1",
+        "payer_claim_ref": "PCR00500767",
+        "claim_id": "CLM-500040",
+        "rule": "6.2.1"
+      },
+      {
+        "remit_id": "hold-016-r1",
+        "payer_claim_ref": "PCR00500775",
+        "claim_id": "CLM-500041",
+        "rule": "6.2.1"
+      },
+      {
+        "remit_id": "hold-016-r1",
+        "payer_claim_ref": "PCR00500814",
+        "claim_id": "CLM-500042",
+        "rule": "6.2.1"
+      },
+      {
+        "remit_id": "hold-016-r1",
+        "payer_claim_ref": "PCR00500834",
+        "claim_id": "CLM-500043",
+        "rule": "6.2.1"
+      },
+      {
+        "remit_id": "hold-016-r1",
+        "payer_claim_ref": "PCR00500851",
+        "claim_id": "CLM-500044",
+        "rule": "6.2.1"
+      },
+      {
+        "remit_id": "hold-016-r1",
+        "payer_claim_ref": "PCR00500886",
+        "claim_id": "CLM-500045",
+        "rule": "6.2.1"
+      },
+      {
+        "remit_id": "hold-016-r1",
+        "payer_claim_ref": "PCR00500919",
+        "claim_id": "CLM-500046",
+        "rule": "6.2.1"
+      },
+      {
+        "remit_id": "hold-016-r1",
+        "payer_claim_ref": "PCR00500954",
+        "claim_id": "CLM-500047",
+        "rule": "6.2.1"
+      },
+      {
+        "remit_id": "hold-016-r1",
+        "payer_claim_ref": "PCR00500989",
+        "claim_id": "CLM-500048",
+        "rule": "6.2.1"
+      },
+      {
+        "remit_id": "hold-016-r1",
+        "payer_claim_ref": "PCR00501017",
+        "claim_id": "CLM-500049",
+        "rule": "6.2.1"
+      }
+    ],
+    "offset_links": [],
+    "deposit_links": [
+      {
+        "remit_id": "hold-016-r1",
+        "deposit_id": "DEP-500017",
+        "rule": "6.3.2-1:1"
+      }
+    ],
+    "in_transit": [],
+    "exceptions": [],
+    "dispositions": {
+      "claim_payments": {
+        "hold-016-r1|PCR00500766": "AUTO_CLEAR",
+        "hold-016-r1|PCR00500767": "AUTO_CLEAR",
+        "hold-016-r1|PCR00500775": "AUTO_CLEAR",
+        "hold-016-r1|PCR00500814": "AUTO_CLEAR",
+        "hold-016-r1|PCR00500834": "AUTO_CLEAR",
+        "hold-016-r1|PCR00500851": "AUTO_CLEAR",
+        "hold-016-r1|PCR00500886": "AUTO_CLEAR",
+        "hold-016-r1|PCR00500919": "AUTO_CLEAR",
+        "hold-016-r1|PCR00500954": "AUTO_CLEAR",
+        "hold-016-r1|PCR00500989": "AUTO_CLEAR",
+        "hold-016-r1|PCR00501017": "AUTO_CLEAR"
+      },
+      "deposits": {
+        "DEP-500017": "AUTO_CLEAR"
+      }
+    }
+  }
+}

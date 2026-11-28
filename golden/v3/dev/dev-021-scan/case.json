@@ -1,0 +1,306 @@
+{
+  "case_id": "dev-021-scan",
+  "split": "dev",
+  "path": "pdf",
+  "scenario": "p_lockbox",
+  "tags": [
+    "lockbox_aggregate",
+    "multi_claim_remit",
+    "scanned",
+    "scan_heavy",
+    "scan_light",
+    "scan_medium"
+  ],
+  "rationale": "Scanned copy of dev-021 (no text layer; read through OCR). Three paper checks from different payers deposited as one lockbox line with no payer hint; only the full set sums to the deposit (many-to-one shape).",
+  "expected_gate_behavior": [
+    "inventory: all inputs accounted for"
+  ],
+  "primary_doc": "dev-021-r1",
+  "input_hashes": {
+    "bank_deposits.csv": "72567243df0f4800b43fc033cea9dab247c16f3a9b7d041ece8a72e20738ed38",
+    "bundle.json": "fa1d8d370d91e1bf059c0b00d0e7eaeb439aee6949d984f9d0208f85d0298ba1",
+    "ledger_claims.csv": "1985600b6d2092146b6aa56366740b37d63e6cddf6ef4e02680a2c1f475f2de8",
+    "ledger_lines.csv": "9311d05ceb0330e20706eab4758f976b7ebb90fe5c9cec249800c998ff2c4731",
+    "remits/dev-021-r1.pdf": "7a94f7872dd5c0816cdaf1ffe16621cdd5f8e0039ed460af34d5244597497a35",
+    "remits/dev-021-r2.pdf": "6f647a0d1e86c4655dc79b3413a2f368234df2370778cf64fe469b4204df0b1f",
+    "remits/dev-021-r3.pdf": "fc1c6a91dfe92c526af90fa94bf9de9bd9316b324c31c6463e0dbce6bb5a0ed7"
+  },
+  "expected": {
+    "as_of": "2026-11-20",
+    "extraction": [
+      {
+        "doc_id": "dev-021-r1",
+        "format": "pdf",
+        "payer_name": "Harborview Workers Comp Trust (fictional)",
+        "payee_npi": "1094929139",
+        "payment_method": "CHK",
+        "payment_amount": "69.83",
+        "trace_number": "107528",
+        "payment_date": "2026-11-03",
+        "claims": [
+          {
+            "payer_claim_ref": "PCR00100872",
+            "patient_ctrl_no": "CLM-100047",
+            "patient_acct": "PATIENT-0047",
+            "status": "paid",
+            "charge": "97.00",
+            "paid": "69.83",
+            "patient_resp": "0.00",
+            "dos_from": "2026-10-05",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97110",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "45.00",
+                "allowed": "32.40",
+                "paid": "32.40",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "12.60"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97530",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "52.00",
+                "allowed": "37.43",
+                "paid": "37.43",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "14.57"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "provider_adjustments": []
+      },
+      {
+        "doc_id": "dev-021-r2",
+        "format": "pdf",
+        "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+        "payee_npi": "1094929139",
+        "payment_method": "CHK",
+        "payment_amount": "289.21",
+        "trace_number": "107554",
+        "payment_date": "2026-11-03",
+        "claims": [
+          {
+            "payer_claim_ref": "PCR00100884",
+            "patient_ctrl_no": "CLM-100048",
+            "patient_acct": "PATIENT-0048",
+            "status": "paid",
+            "charge": "426.00",
+            "paid": "289.21",
+            "patient_resp": "0.00",
+            "dos_from": "2026-10-19",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97140",
+                "modifiers": [
+                  "GP",
+                  "59"
+                ],
+                "units": 3,
+                "charge": "126.00",
+                "allowed": "85.54",
+                "paid": "85.54",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "40.46"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97112",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 3,
+                "charge": "144.00",
+                "allowed": "97.76",
+                "paid": "97.76",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "46.24"
+                  }
+                ]
+              },
+              {
+                "seq": 3,
+                "cpt": "97530",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 3,
+                "charge": "156.00",
+                "allowed": "105.91",
+                "paid": "105.91",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "50.09"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "provider_adjustments": []
+      },
+      {
+        "doc_id": "dev-021-r3",
+        "format": "pdf",
+        "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+        "payee_npi": "1094929139",
+        "payment_method": "CHK",
+        "payment_amount": "317.20",
+        "trace_number": "107572",
+        "payment_date": "2026-11-03",
+        "claims": [
+          {
+            "payer_claim_ref": "PCR00100889",
+            "patient_ctrl_no": "CLM-100049",
+            "patient_acct": "PATIENT-0049",
+            "status": "paid",
+            "charge": "435.00",
+            "paid": "317.20",
+            "patient_resp": "0.00",
+            "dos_from": "2026-10-05",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97112",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 3,
+                "charge": "144.00",
+                "allowed": "105.00",
+                "paid": "105.00",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "39.00"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97530",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 3,
+                "charge": "156.00",
+                "allowed": "113.76",
+                "paid": "113.76",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "42.24"
+                  }
+                ]
+              },
+              {
+                "seq": 3,
+                "cpt": "97110",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 3,
+                "charge": "135.00",
+                "allowed": "98.44",
+                "paid": "98.44",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "36.56"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "provider_adjustments": []
+      }
+    ],
+    "claim_links": [
+      {
+        "remit_id": "dev-021-r1",
+        "payer_claim_ref": "PCR00100872",
+        "claim_id": "CLM-100047",
+        "rule": "6.2.1"
+      },
+      {
+        "remit_id": "dev-021-r2",
+        "payer_claim_ref": "PCR00100884",
+        "claim_id": "CLM-100048",
+        "rule": "6.2.1"
+      },
+      {
+        "remit_id": "dev-021-r3",
+        "payer_claim_ref": "PCR00100889",
+        "claim_id": "CLM-100049",
+        "rule": "6.2.1"
+      }
+    ],
+    "offset_links": [],
+    "deposit_links": [
+      {
+        "remit_id": "dev-021-r1",
+        "deposit_id": "DEP-100021",
+        "rule": "6.3.2-n:1"
+      },
+      {
+        "remit_id": "dev-021-r2",
+        "deposit_id": "DEP-100021",
+        "rule": "6.3.2-n:1"
+      },
+      {
+        "remit_id": "dev-021-r3",
+        "deposit_id": "DEP-100021",
+        "rule": "6.3.2-n:1"
+      }
+    ],
+    "in_transit": [],
+    "exceptions": [],
+    "dispositions": {
+      "claim_payments": {
+        "dev-021-r1|PCR00100872": "AUTO_CLEAR",
+        "dev-021-r2|PCR00100884": "AUTO_CLEAR",
+        "dev-021-r3|PCR00100889": "AUTO_CLEAR"
+      },
+      "deposits": {
+        "DEP-100021": "AUTO_CLEAR"
+      }
+    }
+  }
+}

@@ -31,13 +31,13 @@ AS_OF = dt.date(2026, 11, 20)
 
 
 class WorldBuilder:
-    def __init__(self, seed: int, split: str):
+    def __init__(self, seed: int, split: str, id_base: int | None = None, patient_base: int | None = None):
         self.rng = random.Random(seed)
         self.split = split
-        base = 100000 if split == "dev" else 500000
+        base = id_base if id_base is not None else (100000 if split == "dev" else 500000)
         self._claim_n = base
         self._ref_n = base
-        self._patient_n = 1 if split == "dev" else 5001
+        self._patient_n = patient_base if patient_base is not None else (1 if split == "dev" else 5001)
         self._deposit_n = base
         self._check_n = self.rng.randint(104000, 108000)
         self.clinic_npi = {cid: invalid_npi(self.rng) for cid in config.CLINICS}
@@ -1020,10 +1020,16 @@ def p_unapplied_and_not_received(b: WorldBuilder, cid: str) -> Case:
 SCENARIOS = {name: fn for name, fn in globals().items() if name.startswith(("e_", "p_")) and callable(fn)}
 
 
-def build_split(split: str, seed: int | None = None) -> list[Case]:
+def build_split(
+    split: str,
+    seed: int | None = None,
+    prefix: str | None = None,
+    id_base: int | None = None,
+    patient_base: int | None = None,
+) -> list[Case]:
     if seed is None:
         seed = config.DEV_SEED if split == "dev" else config.HOLDOUT_SEED
     plan = config.DEV_PLAN if split == "dev" else config.HOLDOUT_PLAN
-    b = WorldBuilder(seed, split)
-    prefix = "dev" if split == "dev" else "hold"
+    b = WorldBuilder(seed, split, id_base, patient_base)
+    prefix = prefix or ("dev" if split == "dev" else "hold")
     return [build_case(b, f"{prefix}-{i:03d}", scen) for i, scen in enumerate(plan, start=1)]

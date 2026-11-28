@@ -1,0 +1,2 @@
+claim_id,patient_acct,clinic_id,payer_id,dos_from,dos_to,total_billed,prior_paid,prior_payer_claim_ref
+CLM-700025,PATIENT-7025,C02,P05,2026-10-09,2026-10-09,280.00,0.00,

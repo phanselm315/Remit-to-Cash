@@ -1,0 +1,306 @@
+{
+  "case_id": "dev-022",
+  "split": "dev",
+  "path": "pdf",
+  "scenario": "p_lockbox_ambiguous",
+  "tags": [
+    "lockbox_aggregate",
+    "multi_claim_remit"
+  ],
+  "rationale": "Adversarial lockbox: two different subsets of open check remits sum exactly to the deposit, so nothing is matched or guessed; all items stay in REVIEW.",
+  "expected_gate_behavior": [
+    "inventory: all inputs accounted for"
+  ],
+  "primary_doc": "dev-022-r1",
+  "input_hashes": {
+    "bank_deposits.csv": "d6e681c8fe9a8bf3f445d39d0faeb40530ecee7ea99ccf8a326ada7110cffa45",
+    "bundle.json": "70cf7e0c56ac7cb223cbd58683ee9e281df18c914517f53a141f02514e8124e7",
+    "ledger_claims.csv": "c9f73a795d7422d0c466ee574466c5ec0b6cd8595376a463aadf89506845ad9b",
+    "ledger_lines.csv": "390e2837d39b7d81bdd8190e1f5fc142ba58cc02184dca5b1833561e7d6b5783",
+    "remits/dev-022-r1.pdf": "1f5039e18b5d71a424d387c1a722d57deadef0a0616049f3d76b5a2a9b94f943",
+    "remits/dev-022-r2.pdf": "85ee2500d6df3e8b3bf0133a86a101f43e301d1711b6cd4e44be8756510cc6e3",
+    "remits/dev-022-r3.pdf": "29c84abcfa7f91399fc95c59640cc7542a966551faefd366935ff1fa8ed664b7"
+  },
+  "expected": {
+    "as_of": "2026-11-20",
+    "extraction": [
+      {
+        "doc_id": "dev-022-r1",
+        "format": "pdf",
+        "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+        "payee_npi": "1094929139",
+        "payment_method": "CHK",
+        "payment_amount": "275.09",
+        "trace_number": "107597",
+        "payment_date": "2026-10-21",
+        "claims": [
+          {
+            "payer_claim_ref": "PCR00100902",
+            "patient_ctrl_no": "CLM-100050",
+            "patient_acct": "PATIENT-0050",
+            "status": "paid",
+            "charge": "339.00",
+            "paid": "275.09",
+            "patient_resp": "0.00",
+            "dos_from": "2026-10-06",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97112",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "48.00",
+                "allowed": "38.95",
+                "paid": "38.95",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "9.05"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97530",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 3,
+                "charge": "156.00",
+                "allowed": "126.59",
+                "paid": "126.59",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "29.41"
+                  }
+                ]
+              },
+              {
+                "seq": 3,
+                "cpt": "97110",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 3,
+                "charge": "135.00",
+                "allowed": "109.55",
+                "paid": "109.55",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "25.45"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "provider_adjustments": []
+      },
+      {
+        "doc_id": "dev-022-r2",
+        "format": "pdf",
+        "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+        "payee_npi": "1094929139",
+        "payment_method": "CHK",
+        "payment_amount": "168.66",
+        "trace_number": "107604",
+        "payment_date": "2026-10-21",
+        "claims": [
+          {
+            "payer_claim_ref": "PCR00100920",
+            "patient_ctrl_no": "CLM-100051",
+            "patient_acct": "PATIENT-0051",
+            "status": "paid",
+            "charge": "230.00",
+            "paid": "168.66",
+            "patient_resp": "0.00",
+            "dos_from": "2026-09-21",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97140",
+                "modifiers": [
+                  "GP",
+                  "59"
+                ],
+                "units": 3,
+                "charge": "126.00",
+                "allowed": "92.40",
+                "paid": "92.40",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "33.60"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97530",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 2,
+                "charge": "104.00",
+                "allowed": "76.26",
+                "paid": "76.26",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "27.74"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "provider_adjustments": []
+      },
+      {
+        "doc_id": "dev-022-r3",
+        "format": "pdf",
+        "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+        "payee_npi": "1094929139",
+        "payment_method": "CHK",
+        "payment_amount": "168.66",
+        "trace_number": "107618",
+        "payment_date": "2026-10-21",
+        "claims": [
+          {
+            "payer_claim_ref": "PCR00100957",
+            "patient_ctrl_no": "CLM-100053",
+            "patient_acct": "PATIENT-0053",
+            "status": "paid",
+            "charge": "230.00",
+            "paid": "168.66",
+            "patient_resp": "0.00",
+            "dos_from": "2026-09-21",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97140",
+                "modifiers": [
+                  "GP",
+                  "59"
+                ],
+                "units": 3,
+                "charge": "126.00",
+                "allowed": "92.40",
+                "paid": "92.40",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "33.60"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97530",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 2,
+                "charge": "104.00",
+                "allowed": "76.26",
+                "paid": "76.26",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "27.74"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "provider_adjustments": []
+      }
+    ],
+    "claim_links": [
+      {
+        "remit_id": "dev-022-r1",
+        "payer_claim_ref": "PCR00100902",
+        "claim_id": "CLM-100050",
+        "rule": "6.2.1"
+      },
+      {
+        "remit_id": "dev-022-r2",
+        "payer_claim_ref": "PCR00100920",
+        "claim_id": "CLM-100051",
+        "rule": "6.2.1"
+      },
+      {
+        "remit_id": "dev-022-r3",
+        "payer_claim_ref": "PCR00100957",
+        "claim_id": "CLM-100053",
+        "rule": "6.2.1"
+      }
+    ],
+    "offset_links": [],
+    "deposit_links": [],
+    "in_transit": [],
+    "exceptions": [
+      {
+        "type": "EX06",
+        "entity": "dev-022-r1",
+        "dollars_at_risk": "275.09",
+        "disposition": "REVIEW",
+        "rule_id": "6.3.3",
+        "detail": "no deposit inside the window",
+        "age_days": 30
+      },
+      {
+        "type": "EX06",
+        "entity": "dev-022-r2",
+        "dollars_at_risk": "168.66",
+        "disposition": "REVIEW",
+        "rule_id": "6.3.3",
+        "detail": "no deposit inside the window",
+        "age_days": 30
+      },
+      {
+        "type": "EX06",
+        "entity": "dev-022-r3",
+        "dollars_at_risk": "168.66",
+        "disposition": "REVIEW",
+        "rule_id": "6.3.3",
+        "detail": "no deposit inside the window",
+        "age_days": 30
+      },
+      {
+        "type": "EX07",
+        "entity": "DEP-100022",
+        "dollars_at_risk": "443.75",
+        "disposition": "REVIEW",
+        "rule_id": "6.3.4",
+        "detail": "deposit with no remittance",
+        "age_days": 28
+      }
+    ],
+    "dispositions": {
+      "claim_payments": {
+        "dev-022-r1|PCR00100902": "REVIEW",
+        "dev-022-r2|PCR00100920": "REVIEW",
+        "dev-022-r3|PCR00100957": "REVIEW"
+      },
+      "deposits": {
+        "DEP-100022": "REVIEW"
+      }
+    }
+  }
+}

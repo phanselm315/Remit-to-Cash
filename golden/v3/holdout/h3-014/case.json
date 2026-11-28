@@ -1,0 +1,226 @@
+{
+  "case_id": "h3-014",
+  "split": "holdout",
+  "path": "pdf",
+  "scenario": "p_missing_fields",
+  "tags": [
+    "missing_field",
+    "multi_claim_remit"
+  ],
+  "rationale": "Check number and one line's allowed amount are not printed. Both stay null (EX12 REVIEW); nothing is filled. Cash still matches on amount.",
+  "expected_gate_behavior": [
+    "inventory: all inputs accounted for"
+  ],
+  "primary_doc": "h3-014-r1",
+  "input_hashes": {
+    "bank_deposits.csv": "0b43451f2b40bb2c41170fe6ee69ccc7eb0999b45f8d9339008a70ab377a030a",
+    "bundle.json": "abb7436d62f0908543abbfeb7c7866242fd4f74dfbf491865417a183b316818b",
+    "ledger_claims.csv": "04390e0063d31bfa380462fff2f001dfcaa42a04e4e37538669fe4d56dd6d0be",
+    "ledger_lines.csv": "a72f4b6c6468c3e0299d90ac0027385126df6c3d7befb0fd26db8eea83ea1b54",
+    "remits/h3-014-r1.pdf": "4896213204c6abaf6a3e782dccae24b19505a78e1210e346c4bdee3a0175ab37"
+  },
+  "expected": {
+    "as_of": "2026-11-20",
+    "extraction": [
+      {
+        "doc_id": "h3-014-r1",
+        "format": "pdf",
+        "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+        "payee_npi": "1856318090",
+        "payment_method": "CHK",
+        "payment_amount": "438.07",
+        "trace_number": null,
+        "payment_date": "2026-10-12",
+        "claims": [
+          {
+            "payer_claim_ref": "PCR00700631",
+            "patient_ctrl_no": "CLM-700034",
+            "patient_acct": "PATIENT-7034",
+            "status": "paid",
+            "charge": "315.00",
+            "paid": "224.12",
+            "patient_resp": "0.00",
+            "dos_from": "2026-09-14",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97140",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 2,
+                "charge": "84.00",
+                "allowed": "59.77",
+                "paid": "59.77",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "24.23"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97112",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 2,
+                "charge": "96.00",
+                "allowed": null,
+                "paid": "68.30",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "27.70"
+                  }
+                ]
+              },
+              {
+                "seq": 3,
+                "cpt": "97110",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 3,
+                "charge": "135.00",
+                "allowed": "96.05",
+                "paid": "96.05",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "38.95"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "payer_claim_ref": "PCR00700641",
+            "patient_ctrl_no": "CLM-700035",
+            "patient_acct": "PATIENT-7035",
+            "status": "paid",
+            "charge": "267.00",
+            "paid": "213.95",
+            "patient_resp": "0.00",
+            "dos_from": "2026-09-23",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97112",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "48.00",
+                "allowed": "38.46",
+                "paid": "38.46",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "9.54"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97140",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 2,
+                "charge": "84.00",
+                "allowed": "67.31",
+                "paid": "67.31",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "16.69"
+                  }
+                ]
+              },
+              {
+                "seq": 3,
+                "cpt": "97110",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 3,
+                "charge": "135.00",
+                "allowed": "108.18",
+                "paid": "108.18",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "26.82"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "provider_adjustments": []
+      }
+    ],
+    "claim_links": [
+      {
+        "remit_id": "h3-014-r1",
+        "payer_claim_ref": "PCR00700631",
+        "claim_id": "CLM-700034",
+        "rule": "6.2.1"
+      },
+      {
+        "remit_id": "h3-014-r1",
+        "payer_claim_ref": "PCR00700641",
+        "claim_id": "CLM-700035",
+        "rule": "6.2.1"
+      }
+    ],
+    "offset_links": [],
+    "deposit_links": [
+      {
+        "remit_id": "h3-014-r1",
+        "deposit_id": "DEP-700015",
+        "rule": "6.3.2-1:1"
+      }
+    ],
+    "in_transit": [],
+    "exceptions": [
+      {
+        "type": "EX12",
+        "entity": "h3-014-r1|PCR00700631|2|allowed",
+        "dollars_at_risk": "96.00",
+        "disposition": "REVIEW",
+        "rule_id": "EX12-missing",
+        "detail": "allowed amount missing",
+        "age_days": 39
+      },
+      {
+        "type": "EX12",
+        "entity": "h3-014-r1|trace_number",
+        "dollars_at_risk": "438.07",
+        "disposition": "REVIEW",
+        "rule_id": "EX12-missing",
+        "detail": "check/trace number missing",
+        "age_days": 39
+      }
+    ],
+    "dispositions": {
+      "claim_payments": {
+        "h3-014-r1|PCR00700631": "REVIEW",
+        "h3-014-r1|PCR00700641": "REVIEW"
+      },
+      "deposits": {
+        "DEP-700015": "REVIEW"
+      }
+    }
+  }
+}

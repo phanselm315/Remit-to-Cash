@@ -1,0 +1,277 @@
+{
+  "case_id": "dev-028",
+  "split": "dev",
+  "path": "pdf",
+  "scenario": "p_kx",
+  "tags": [
+    "kx_threshold_denial",
+    "full_denial"
+  ],
+  "rationale": "Simulated therapy threshold: therapy lines without the KX modifier are denied (CARC 119). Each is EX10 'KX missing, rebill candidate' REVIEW; the system never adds the modifier.",
+  "expected_gate_behavior": [
+    "inventory: all inputs accounted for"
+  ],
+  "primary_doc": "dev-028-r1",
+  "input_hashes": {
+    "bank_deposits.csv": "5ec600982844d3225cbd19a7cd197cc3a32b11d178ef8dd8ba00e22ba267c425",
+    "bundle.json": "88f54f7fffd2e81fe8cebd148c1899204d73eda23c1eae3d459a081bf9bff20c",
+    "ledger_claims.csv": "19af98fd3e747cd2fc50e95bd709e4f9fa70e730c35f0fccb7e6ca9060853da1",
+    "ledger_lines.csv": "ffe7b83448fd3954267bb1980461fb0752c84f3babd60c527e8ecedad7d742a9",
+    "remits/dev-028-r1.pdf": "312955426a68c97a8a3ebb7a9444e43a48f107555ff2b104b8c771121051f922"
+  },
+  "expected": {
+    "as_of": "2026-11-20",
+    "extraction": [
+      {
+        "doc_id": "dev-028-r1",
+        "format": "pdf",
+        "payer_name": "Silverline Senior Advantage Plan (fictional)",
+        "payee_npi": "1714970949",
+        "payment_method": "CHK",
+        "payment_amount": "139.95",
+        "trace_number": "107702",
+        "payment_date": "2026-10-29",
+        "claims": [
+          {
+            "payer_claim_ref": "PCR00101300",
+            "patient_ctrl_no": "CLM-100075",
+            "patient_acct": "PATIENT-0075",
+            "status": "paid",
+            "charge": "339.00",
+            "paid": "139.95",
+            "patient_resp": "34.98",
+            "dos_from": "2026-10-12",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97110",
+                "modifiers": [
+                  "GP",
+                  "KX"
+                ],
+                "units": 1,
+                "charge": "45.00",
+                "allowed": "23.22",
+                "paid": "18.58",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "21.78"
+                  },
+                  {
+                    "group": "PR",
+                    "carc": "2",
+                    "amount": "4.64"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97112",
+                "modifiers": [
+                  "GP",
+                  "KX"
+                ],
+                "units": 2,
+                "charge": "96.00",
+                "allowed": "49.54",
+                "paid": "39.63",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "46.46"
+                  },
+                  {
+                    "group": "PR",
+                    "carc": "2",
+                    "amount": "9.91"
+                  }
+                ]
+              },
+              {
+                "seq": 3,
+                "cpt": "97530",
+                "modifiers": [
+                  "GP",
+                  "KX"
+                ],
+                "units": 3,
+                "charge": "156.00",
+                "allowed": "80.50",
+                "paid": "64.40",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "75.50"
+                  },
+                  {
+                    "group": "PR",
+                    "carc": "2",
+                    "amount": "16.10"
+                  }
+                ]
+              },
+              {
+                "seq": 4,
+                "cpt": "97140",
+                "modifiers": [
+                  "GP",
+                  "KX"
+                ],
+                "units": 1,
+                "charge": "42.00",
+                "allowed": "21.67",
+                "paid": "17.34",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "20.33"
+                  },
+                  {
+                    "group": "PR",
+                    "carc": "2",
+                    "amount": "4.33"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "payer_claim_ref": "PCR00101309",
+            "patient_ctrl_no": "CLM-100076",
+            "patient_acct": "PATIENT-0076",
+            "status": "denied",
+            "charge": "278.00",
+            "paid": "0.00",
+            "patient_resp": "0.00",
+            "dos_from": "2026-10-12",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97140",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 3,
+                "charge": "126.00",
+                "allowed": "0.00",
+                "paid": "0.00",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "119",
+                    "amount": "126.00"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97112",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "48.00",
+                "allowed": "0.00",
+                "paid": "0.00",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "119",
+                    "amount": "48.00"
+                  }
+                ]
+              },
+              {
+                "seq": 3,
+                "cpt": "97530",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 2,
+                "charge": "104.00",
+                "allowed": "0.00",
+                "paid": "0.00",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "119",
+                    "amount": "104.00"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "provider_adjustments": []
+      }
+    ],
+    "claim_links": [
+      {
+        "remit_id": "dev-028-r1",
+        "payer_claim_ref": "PCR00101300",
+        "claim_id": "CLM-100075",
+        "rule": "6.2.1"
+      },
+      {
+        "remit_id": "dev-028-r1",
+        "payer_claim_ref": "PCR00101309",
+        "claim_id": "CLM-100076",
+        "rule": "6.2.1"
+      }
+    ],
+    "offset_links": [],
+    "deposit_links": [
+      {
+        "remit_id": "dev-028-r1",
+        "deposit_id": "DEP-100028",
+        "rule": "6.3.2-1:1"
+      }
+    ],
+    "in_transit": [],
+    "exceptions": [
+      {
+        "type": "EX10",
+        "entity": "dev-028-r1|PCR00101309|1",
+        "dollars_at_risk": "126.00",
+        "disposition": "REVIEW",
+        "rule_id": "EX10",
+        "detail": "threshold denial, KX missing, rebill candidate",
+        "age_days": 22
+      },
+      {
+        "type": "EX10",
+        "entity": "dev-028-r1|PCR00101309|2",
+        "dollars_at_risk": "48.00",
+        "disposition": "REVIEW",
+        "rule_id": "EX10",
+        "detail": "threshold denial, KX missing, rebill candidate",
+        "age_days": 22
+      },
+      {
+        "type": "EX10",
+        "entity": "dev-028-r1|PCR00101309|3",
+        "dollars_at_risk": "104.00",
+        "disposition": "REVIEW",
+        "rule_id": "EX10",
+        "detail": "threshold denial, KX missing, rebill candidate",
+        "age_days": 22
+      }
+    ],
+    "dispositions": {
+      "claim_payments": {
+        "dev-028-r1|PCR00101300": "AUTO_CLEAR",
+        "dev-028-r1|PCR00101309": "REVIEW"
+      },
+      "deposits": {
+        "DEP-100028": "AUTO_CLEAR"
+      }
+    }
+  }
+}

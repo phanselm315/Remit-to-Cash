@@ -1,0 +1,211 @@
+{
+  "case_id": "h3-013-scan",
+  "split": "holdout",
+  "path": "pdf",
+  "scenario": "p_ocr_degraded",
+  "tags": [
+    "ocr_degraded",
+    "multi_claim_remit",
+    "scanned",
+    "scan_light"
+  ],
+  "rationale": "Scanned copy of h3-013 (no text layer; read through OCR). Degraded layout: varied labels, date formats, spacing noise and a watermark; values are unchanged and must still be extracted exactly.",
+  "expected_gate_behavior": [
+    "inventory: all inputs accounted for"
+  ],
+  "primary_doc": "h3-013-r1",
+  "input_hashes": {
+    "bank_deposits.csv": "7f4a9b71014a49bfe9ef63d764b54cbc1915e8e042d4b9d3a843168a6781afaf",
+    "bundle.json": "d51d725bf6733b33f13dbf0c494f169aaca9f9ee50284bc4fe21f4704282121b",
+    "ledger_claims.csv": "818f112a6cba2fba990cc02311d870df181e0449becea3ad1d7c5a5a09818d8c",
+    "ledger_lines.csv": "2fc0dc60b7d6bb368f26bbccd1c251c7b44b8be66b1ec3a918515cff518fc45a",
+    "remits/h3-013-r1.pdf": "f9025114e25e8450c69b89f5bdf31e9d493bbe43bf100f82ec0c5fa3110acd53"
+  },
+  "expected": {
+    "as_of": "2026-11-20",
+    "extraction": [
+      {
+        "doc_id": "h3-013-r1",
+        "format": "pdf",
+        "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+        "payee_npi": "1856318090",
+        "payment_method": "CHK",
+        "payment_amount": "422.00",
+        "trace_number": "104472",
+        "payment_date": "2026-10-20",
+        "claims": [
+          {
+            "payer_claim_ref": "PCR00700597",
+            "patient_ctrl_no": "CLM-700032",
+            "patient_acct": "PATIENT-7032",
+            "status": "paid",
+            "charge": "287.00",
+            "paid": "217.26",
+            "patient_resp": "0.00",
+            "dos_from": "2026-09-28",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97112",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 2,
+                "charge": "96.00",
+                "allowed": "72.67",
+                "paid": "72.67",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "23.33"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97110",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "45.00",
+                "allowed": "34.07",
+                "paid": "34.07",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "10.93"
+                  }
+                ]
+              },
+              {
+                "seq": 3,
+                "cpt": "97140",
+                "modifiers": [
+                  "GP",
+                  "59"
+                ],
+                "units": 1,
+                "charge": "42.00",
+                "allowed": "31.79",
+                "paid": "31.79",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "10.21"
+                  }
+                ]
+              },
+              {
+                "seq": 4,
+                "cpt": "97530",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 2,
+                "charge": "104.00",
+                "allowed": "78.73",
+                "paid": "78.73",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "25.27"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "payer_claim_ref": "PCR00700614",
+            "patient_ctrl_no": "CLM-700033",
+            "patient_acct": "PATIENT-7033",
+            "status": "paid",
+            "charge": "282.00",
+            "paid": "204.74",
+            "patient_resp": "0.00",
+            "dos_from": "2026-10-05",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97140",
+                "modifiers": [
+                  "GP",
+                  "59"
+                ],
+                "units": 3,
+                "charge": "126.00",
+                "allowed": "91.48",
+                "paid": "91.48",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "34.52"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97530",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 3,
+                "charge": "156.00",
+                "allowed": "113.26",
+                "paid": "113.26",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "42.74"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "provider_adjustments": []
+      }
+    ],
+    "claim_links": [
+      {
+        "remit_id": "h3-013-r1",
+        "payer_claim_ref": "PCR00700597",
+        "claim_id": "CLM-700032",
+        "rule": "6.2.1"
+      },
+      {
+        "remit_id": "h3-013-r1",
+        "payer_claim_ref": "PCR00700614",
+        "claim_id": "CLM-700033",
+        "rule": "6.2.1"
+      }
+    ],
+    "offset_links": [],
+    "deposit_links": [
+      {
+        "remit_id": "h3-013-r1",
+        "deposit_id": "DEP-700014",
+        "rule": "6.3.2-1:1"
+      }
+    ],
+    "in_transit": [],
+    "exceptions": [],
+    "dispositions": {
+      "claim_payments": {
+        "h3-013-r1|PCR00700597": "AUTO_CLEAR",
+        "h3-013-r1|PCR00700614": "AUTO_CLEAR"
+      },
+      "deposits": {
+        "DEP-700014": "AUTO_CLEAR"
+      }
+    }
+  }
+}

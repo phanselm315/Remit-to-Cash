@@ -1,0 +1,231 @@
+{
+  "case_id": "h3-008",
+  "split": "holdout",
+  "path": "835",
+  "scenario": "e_cash_not_received_and_unapplied",
+  "tags": [
+    "cash_not_received",
+    "unapplied_cash",
+    "multi_claim_remit"
+  ],
+  "rationale": "The 835 says it paid but no deposit arrived inside the window (EX06); separately an ACH credit arrived with no remittance (EX07). The 835 is not proof of cash.",
+  "expected_gate_behavior": [
+    "inventory: all inputs accounted for"
+  ],
+  "primary_doc": "h3-008-r1",
+  "input_hashes": {
+    "bank_deposits.csv": "dd7e4a2f39ccdb1878d006ead97a17941e5ee0ac34e2a0823500be36227be170",
+    "bundle.json": "0fec33e802fb768dfe03b894034aa710fde636197eda1f5eab3fa5964a0248d3",
+    "ledger_claims.csv": "6aa1224a2a52e8ff4599531a3a935e9c7f8faad2ff817085493200f7a03f6118",
+    "ledger_lines.csv": "1cd5020aa1c29e668c149fe9982b832b029865dd5b46b8ee1beb9433d953971f",
+    "remits/h3-008-r1.835": "a2111962b85a70de32dbc2aa30f81f30b6d1c010cabd0596edaf56a53745deae"
+  },
+  "expected": {
+    "as_of": "2026-11-20",
+    "extraction": [
+      {
+        "doc_id": "h3-008-r1",
+        "format": "835",
+        "payer_name": "Lakeshore Mutual Health Plan (fictional)",
+        "payee_npi": "1200567911",
+        "payment_method": "EFT",
+        "payment_amount": "341.09",
+        "trace_number": "148979391508",
+        "payment_date": "2026-10-27",
+        "claims": [
+          {
+            "payer_claim_ref": "PCR00700438",
+            "patient_ctrl_no": "CLM-700019",
+            "patient_acct": "PATIENT-7020",
+            "status": "paid",
+            "charge": "291.00",
+            "paid": "189.81",
+            "patient_resp": "25.00",
+            "dos_from": "2026-09-28",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97110",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "45.00",
+                "allowed": "33.22",
+                "paid": "8.22",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "11.78"
+                  },
+                  {
+                    "group": "PR",
+                    "carc": "3",
+                    "amount": "25.00"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97530",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 3,
+                "charge": "156.00",
+                "allowed": "115.16",
+                "paid": "115.16",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "40.84"
+                  }
+                ]
+              },
+              {
+                "seq": 3,
+                "cpt": "97140",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "42.00",
+                "allowed": "31.00",
+                "paid": "31.00",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "11.00"
+                  }
+                ]
+              },
+              {
+                "seq": 4,
+                "cpt": "97112",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "48.00",
+                "allowed": "35.43",
+                "paid": "35.43",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "12.57"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "payer_claim_ref": "PCR00700458",
+            "patient_ctrl_no": "CLM-700020",
+            "patient_acct": "PATIENT-7021",
+            "status": "paid",
+            "charge": "291.00",
+            "paid": "151.28",
+            "patient_resp": "40.00",
+            "dos_from": "2026-10-01",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97161",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "135.00",
+                "allowed": "88.74",
+                "paid": "48.74",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "46.26"
+                  },
+                  {
+                    "group": "PR",
+                    "carc": "3",
+                    "amount": "40.00"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97530",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 3,
+                "charge": "156.00",
+                "allowed": "102.54",
+                "paid": "102.54",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "53.46"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "provider_adjustments": []
+      }
+    ],
+    "claim_links": [
+      {
+        "remit_id": "h3-008-r1",
+        "payer_claim_ref": "PCR00700438",
+        "claim_id": "CLM-700019",
+        "rule": "6.2.1"
+      },
+      {
+        "remit_id": "h3-008-r1",
+        "payer_claim_ref": "PCR00700458",
+        "claim_id": "CLM-700020",
+        "rule": "6.2.1"
+      }
+    ],
+    "offset_links": [],
+    "deposit_links": [],
+    "in_transit": [],
+    "exceptions": [
+      {
+        "type": "EX06",
+        "entity": "h3-008-r1",
+        "dollars_at_risk": "341.09",
+        "disposition": "REVIEW",
+        "rule_id": "6.3.3",
+        "detail": "no deposit inside the window",
+        "age_days": 24
+      },
+      {
+        "type": "EX07",
+        "entity": "DEP-700008",
+        "dollars_at_risk": "1104.37",
+        "disposition": "REVIEW",
+        "rule_id": "6.3.4",
+        "detail": "deposit with no remittance",
+        "age_days": 22
+      }
+    ],
+    "dispositions": {
+      "claim_payments": {
+        "h3-008-r1|PCR00700438": "REVIEW",
+        "h3-008-r1|PCR00700458": "REVIEW"
+      },
+      "deposits": {
+        "DEP-700008": "REVIEW"
+      }
+    }
+  }
+}

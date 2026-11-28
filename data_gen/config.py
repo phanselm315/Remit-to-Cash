@@ -13,6 +13,20 @@ DEV_SEED = 20261125
 HOLDOUT_SEED = 77031991  # separate seed (spec section 8); holdout is never opened before Phase 7
 # Golden set v2 (OCR, D-032): dev reuses DEV_SEED; the v1 holdout is spent, so v2 draws a fresh one.
 HOLDOUT_SEED_V2 = 52119077
+# v3 (D-037): the v2 holdout is spent and moves into dev; the v3 holdout gets its own seed and its own id range
+# (case ids h3-NNN, claims from CLM-700001, patients from PATIENT-7002) so nothing collides with the moved cases.
+HOLDOUT_SEED_V3 = 30886417
+V3_HOLDOUT_PREFIX = "h3"
+V3_HOLDOUT_ID_BASE = 700000
+V3_HOLDOUT_PATIENT_BASE = 7001
+# rc2 holdout failure classes, tagged on the moved cases so the scorecard reports each on its own (D-037)
+RC2_FAILURE_TAGS = {
+    "hold-011-scan": ["id_misread"],
+    "hold-012-scan": ["scan_date_misread"],
+    "hold-013-scan": ["id_misread"],
+    "hold-014-scan": ["id_misread", "column_gap"],
+    "hold-015-scan": ["lost_amount"],
+}
 
 CLINICS: dict[str, dict[str, Any]] = {
     "C01": {"name": "Northwind Motion PT - Alder Street (fictional)", "bank_account_id": "BA-01"},

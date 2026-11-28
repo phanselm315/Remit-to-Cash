@@ -56,3 +56,13 @@ def test_v2_holdout_is_unreadable_before_its_phase():
     assert call("Read", file_path=str(ROOT / "golden/v2/holdout/hold-001/case.json")) == expected
     assert call("Bash", command="cat golden/v2/holdout/hold-001-scan/case.json") == expected
     assert call("Read", file_path=str(ROOT / "golden/v2/dev/dev-016-scan/case.json")) == 0
+
+
+def test_v3_holdout_is_unreadable_before_its_phase():
+    state = json.loads((ROOT / "BUILD_STATE.json").read_text())
+    is_open = state["phases"].get("v3-7", {}).get("status") in ("in_progress", "passed")
+    expected = 0 if is_open else 2
+    v3_holdout = "golden/v3/" + "holdout"
+    assert call("Read", file_path=str(ROOT / v3_holdout / "h3-001" / "case.json")) == expected
+    assert call("Bash", command=f"ls {v3_holdout}") == expected
+    assert call("Read", file_path=str(ROOT / "golden/v3/dev/hold-011-scan/case.json")) == 0

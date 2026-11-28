@@ -38,7 +38,7 @@ def phase_status(st: dict, n: str) -> str:
 
 
 # Each golden version's holdout opens with its own phase: v1 with Phase 7, v2 (OCR, D-032) with phase "v2-7".
-HOLDOUT_PHASE = {"golden/v1/holdout": "7", "golden/v2/holdout": "v2-7"}
+HOLDOUT_PHASE = {"golden/v1/holdout": "7", "golden/v2/holdout": "v2-7", "golden/v3/holdout": "v3-7"}
 
 
 def closed_holdouts(st: dict) -> list[str]:

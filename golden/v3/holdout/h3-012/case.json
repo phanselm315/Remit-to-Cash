@@ -1,0 +1,283 @@
+{
+  "case_id": "h3-012",
+  "split": "holdout",
+  "path": "pdf",
+  "scenario": "p_lockbox",
+  "tags": [
+    "lockbox_aggregate",
+    "multi_claim_remit"
+  ],
+  "rationale": "Three paper checks from different payers deposited as one lockbox line with no payer hint; only the full set sums to the deposit (many-to-one shape).",
+  "expected_gate_behavior": [
+    "inventory: all inputs accounted for"
+  ],
+  "primary_doc": "h3-012-r1",
+  "input_hashes": {
+    "bank_deposits.csv": "62f7fd0c16f0f4f314aa0866a0c04b90480cf55f854b441b9edf9936290f8998",
+    "bundle.json": "83befe1700efbdb743df9b820223aa84fc856e8f530e33773992bd41e982f3e2",
+    "ledger_claims.csv": "58c9be2cf5c5634e06a356e9f7505a3a07ef27df67024e2d5ba5567a7d36fc1e",
+    "ledger_lines.csv": "ccc3c8a6082bd3ac29767d35e1eda983c487673ac3c2a1ca96cecd9bc88696e0",
+    "remits/h3-012-r1.pdf": "ea002b3a86914f3bd0ca322c2c3be6441a3ea3fc5c09133dcff31ee22cf6d9ba",
+    "remits/h3-012-r2.pdf": "1ffb1dc60b2d7baa8225c1fab3b801ca9d1a699cb160ee135b29c6cc87804165",
+    "remits/h3-012-r3.pdf": "9347655fbd764ceea3e5d211e05973c50feed378120f85db716f090198af9ba3"
+  },
+  "expected": {
+    "as_of": "2026-11-20",
+    "extraction": [
+      {
+        "doc_id": "h3-012-r1",
+        "format": "pdf",
+        "payer_name": "Harborview Workers Comp Trust (fictional)",
+        "payee_npi": "1200567911",
+        "payment_method": "CHK",
+        "payment_amount": "171.68",
+        "trace_number": "104447",
+        "payment_date": "2026-10-12",
+        "claims": [
+          {
+            "payer_claim_ref": "PCR00700581",
+            "patient_ctrl_no": "CLM-700029",
+            "patient_acct": "PATIENT-7029",
+            "status": "paid",
+            "charge": "233.00",
+            "paid": "171.68",
+            "patient_resp": "0.00",
+            "dos_from": "2026-09-14",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97110",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "45.00",
+                "allowed": "33.16",
+                "paid": "33.16",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "11.84"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97530",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 2,
+                "charge": "104.00",
+                "allowed": "76.63",
+                "paid": "76.63",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "27.37"
+                  }
+                ]
+              },
+              {
+                "seq": 3,
+                "cpt": "97140",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 2,
+                "charge": "84.00",
+                "allowed": "61.89",
+                "paid": "61.89",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "22.11"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "provider_adjustments": []
+      },
+      {
+        "doc_id": "h3-012-r2",
+        "format": "pdf",
+        "payer_name": "Harborview Workers Comp Trust (fictional)",
+        "payee_npi": "1200567911",
+        "payment_method": "CHK",
+        "payment_amount": "241.53",
+        "trace_number": "104453",
+        "payment_date": "2026-10-13",
+        "claims": [
+          {
+            "payer_claim_ref": "PCR00700582",
+            "patient_ctrl_no": "CLM-700030",
+            "patient_acct": "PATIENT-7030",
+            "status": "paid",
+            "charge": "286.00",
+            "paid": "241.53",
+            "patient_resp": "0.00",
+            "dos_from": "2026-09-22",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97162",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "160.00",
+                "allowed": "135.12",
+                "paid": "135.12",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "24.88"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97140",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 3,
+                "charge": "126.00",
+                "allowed": "106.41",
+                "paid": "106.41",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "19.59"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "provider_adjustments": []
+      },
+      {
+        "doc_id": "h3-012-r3",
+        "format": "pdf",
+        "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+        "payee_npi": "1200567911",
+        "payment_method": "CHK",
+        "payment_amount": "199.45",
+        "trace_number": "104458",
+        "payment_date": "2026-10-12",
+        "claims": [
+          {
+            "payer_claim_ref": "PCR00700593",
+            "patient_ctrl_no": "CLM-700031",
+            "patient_acct": "PATIENT-7031",
+            "status": "paid",
+            "charge": "264.00",
+            "paid": "199.45",
+            "patient_resp": "0.00",
+            "dos_from": "2026-09-14",
+            "claim_adjustments": [],
+            "lines": [
+              {
+                "seq": 1,
+                "cpt": "97162",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 1,
+                "charge": "160.00",
+                "allowed": "120.88",
+                "paid": "120.88",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "39.12"
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "cpt": "97530",
+                "modifiers": [
+                  "GP"
+                ],
+                "units": 2,
+                "charge": "104.00",
+                "allowed": "78.57",
+                "paid": "78.57",
+                "adjustments": [
+                  {
+                    "group": "CO",
+                    "carc": "45",
+                    "amount": "25.43"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "provider_adjustments": []
+      }
+    ],
+    "claim_links": [
+      {
+        "remit_id": "h3-012-r1",
+        "payer_claim_ref": "PCR00700581",
+        "claim_id": "CLM-700029",
+        "rule": "6.2.1"
+      },
+      {
+        "remit_id": "h3-012-r2",
+        "payer_claim_ref": "PCR00700582",
+        "claim_id": "CLM-700030",
+        "rule": "6.2.1"
+      },
+      {
+        "remit_id": "h3-012-r3",
+        "payer_claim_ref": "PCR00700593",
+        "claim_id": "CLM-700031",
+        "rule": "6.2.1"
+      }
+    ],
+    "offset_links": [],
+    "deposit_links": [
+      {
+        "remit_id": "h3-012-r1",
+        "deposit_id": "DEP-700013",
+        "rule": "6.3.2-n:1"
+      },
+      {
+        "remit_id": "h3-012-r2",
+        "deposit_id": "DEP-700013",
+        "rule": "6.3.2-n:1"
+      },
+      {
+        "remit_id": "h3-012-r3",
+        "deposit_id": "DEP-700013",
+        "rule": "6.3.2-n:1"
+      }
+    ],
+    "in_transit": [],
+    "exceptions": [],
+    "dispositions": {
+      "claim_payments": {
+        "h3-012-r1|PCR00700581": "AUTO_CLEAR",
+        "h3-012-r2|PCR00700582": "AUTO_CLEAR",
+        "h3-012-r3|PCR00700593": "AUTO_CLEAR"
+      },
+      "deposits": {
+        "DEP-700013": "AUTO_CLEAR"
+      }
+    }
+  }
+}
