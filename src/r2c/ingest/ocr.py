@@ -122,6 +122,26 @@ def _reread(img, box: tuple[int, int, int, int]) -> tuple[str, float]:
     return re.sub(r"(?<=\d),(?=\d{2}$)", ".", text), conf
 
 
+_ID_PREFIX = re.compile(r"^(pcr|clm-|patient-)(.+)$", re.IGNORECASE)
+
+
+def unmask_id(word: str) -> str | None:
+    """An identifier read below the cutoff (D-038): recovered only when its sole problem is look-alike letters, which
+    the identifier repair turns into exactly the identifier's shape. A word that already has the full shape stays
+    masked, because then the uncertain characters are digits. The caller marks the result as repaired, so the
+    one-ledger-claim rule applies (D-037)."""
+    from r2c.ingest.pdf_text import repair_ids
+
+    m = _ID_PREFIX.match(word.rstrip(".,;:_"))
+    if not m:
+        return None
+    candidate = m.group(1).upper() + m.group(2)
+    repaired, fixed = repair_ids(candidate)
+    if len(fixed) != 1 or repaired not in fixed:
+        return None
+    return repaired
+
+
 def _page_text(img, page: int = 1, log: list[dict] | None = None) -> str:
     import pytesseract
 
@@ -151,6 +171,20 @@ def _page_text(img, page: int = 1, log: list[dict] | None = None) -> str:
                 )
             if accepted:
                 text = second
+        elif conf < OCR_CONF_FLOOR and (recovered := unmask_id(word)) is not None:
+            if log is not None:
+                log.append(
+                    {
+                        "page": page,
+                        "kind": "id",
+                        "first_read": word,
+                        "first_conf": conf,
+                        "text": recovered,
+                        "conf": conf,
+                        "accepted": True,
+                    }
+                )
+            text = recovered
         lines.setdefault(key, []).append((text, int(data["left"][i]), int(data["width"][i])))
     rows = mark_column_gaps([ws for _, ws in sorted(lines.items())])
     return "\n".join(" ".join(ws) for ws in rows)

@@ -89,13 +89,15 @@ def read_pdf(pdf_path: Path) -> PdfText:
     with pdfplumber.open(io.BytesIO(data)) as doc:
         texts = [p.extract_text() or "" for p in doc.pages]
     if texts and not any(t.strip() for t in texts):
-        from r2c.ingest.ocr import ocr_pdf
+        from r2c.ingest.ocr import ocr_pdf, ocr_rereads
 
         out, ids = [], set()
         for t in ocr_pdf(data):
             t, fixed = repair_ids(t)
             ids |= fixed
             out.append(repair_tokens(t, ocr=True))
+        # identifiers recovered from below the cutoff are repaired identifiers too (D-038)
+        ids |= {r["text"] for r in ocr_rereads(data) if r.get("kind") == "id" and r["accepted"]}
         return PdfText(out, frozenset(ids), True)
     return PdfText([repair_tokens(t, ocr=False) for t in texts], frozenset(), False)
 
