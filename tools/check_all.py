@@ -59,6 +59,30 @@ V2_FIXES = [
     ),
 ]
 
+# v3 changes (D-037), each with its regression test.
+V3_FIXES = [
+    (
+        "fix 1: OCR-misread identifiers, one ledger claim or BLOCK",
+        "e34f13a5e7964daf34d9ba251779d0b60ce69260",
+        "tests/test_regression_id_repair.py",
+    ),
+    (
+        "fix 4: positional key for unreadable payer claim numbers",
+        "b9e4867d8ff65b1ba1000d1f4eddd61c36f0ec4c",
+        "tests/test_regression_unreadable_ref_key.py",
+    ),
+    (
+        "fix 2: blank amount column marked from word positions",
+        "a45a86bab049c51d4daa2fb2a27917d39eae898f",
+        "tests/test_regression_column_gap.py",
+    ),
+    (
+        "fix 3: second read of masked amounts",
+        "bfe6b9e202a12031dca6783664f270cd1f67aded",
+        "tests/test_regression_reread.py",
+    ),
+]
+
 PHASES: dict[str, list[tuple[str, list[str]]]] = {
     "0": [
         ("spec unchanged since approval", [PY, "tools/check_all.py", "--spec-hash"]),
@@ -200,6 +224,29 @@ PHASES: dict[str, list[tuple[str, list[str]]]] = {
             [PY, "tools/check_all.py", "--run-complete", "v2-006", "--require-narratives"],
         ),
     ],
+    # v3 (D-037): the scanned-path exit again before the single v3 holdout (phase v3-7); all six gates must pass on dev.
+    "v3-6": [
+        ("spec unchanged since approval", [PY, "tools/check_all.py", "--spec-hash"]),
+        ("golden v1 unchanged", [PY, "-m", "data_gen.generate", "--verify", "golden/v1"]),
+        ("golden v2 unchanged", [PY, "-m", "data_gen.generate", "--verify", "golden/v2"]),
+        ("golden v3 unchanged", [PY, "-m", "data_gen.generate", "--verify", "golden/v3"]),
+        *[
+            (f"{name}: regression test fails before the fix", [PY, "tools/check_all.py", "--fails-before", c, t])
+            for name, c, t in V2_FIXES + V3_FIXES
+        ],
+        (
+            "OCR failure modes and earlier failure modes",
+            [PY, "-m", "pytest", "-q", "tests/test_ocr.py", "tests/test_hardening.py", "tests/test_paper_extract.py"],
+        ),
+        ("full test suite", [PY, "-m", "pytest", "-q"]),
+        ("lint", [PY, "-m", "ruff", "check", "."]),
+        ("types", [PY, "-m", "mypy", "src/r2c", "evalkit", "data_gen", "tools"]),
+        (
+            "dev run v3-001 on golden v3: complete on committed code, narratives graded",
+            [PY, "tools/check_all.py", "--run-complete", "v3-001", "--require-narratives"],
+        ),
+        ("dev run v3-001: every evaluation gate PASS", [PY, "tools/check_all.py", "--gates-pass", "v3-001"]),
+    ],
     "8": [
         ("release gate (spec section 12) exits 0", [PY, "tools/release.py"]),
     ],
@@ -232,6 +279,14 @@ def fails_before(fix_commit: str, test_file: str) -> int:
         return 1
     finally:
         subprocess.run(["git", "worktree", "remove", "--force", str(tmp)], cwd=ROOT, capture_output=True)
+
+
+def gates_pass(run_id: str) -> int:
+    """Every evaluation gate in the run's scorecard is PASS (none FAIL, none SKIPPED)."""
+    sc = json.loads((ROOT / "runs" / run_id / "scorecard.json").read_text())
+    bad = [f"{g['gate_id']}={g['status']}" for g in sc["gates"] if g["status"] != "PASS"]
+    print(f"run {run_id}: gates {sc['gate_summary']}" + (f"; not PASS: {bad}" if bad else ""))
+    return 1 if bad else 0
 
 
 def run_complete(run_id: str, require_narratives: bool = False) -> int:
@@ -353,7 +408,10 @@ def main() -> int:
     ap.add_argument("--run-complete", metavar="RUN_ID")
     ap.add_argument("--require-narratives", action="store_true")
     ap.add_argument("--fails-before", nargs=2, metavar=("FIX_COMMIT", "TEST_FILE"))
+    ap.add_argument("--gates-pass", metavar="RUN_ID")
     a = ap.parse_args()
+    if a.gates_pass:
+        return gates_pass(a.gates_pass)
     if a.run_complete:
         return run_complete(a.run_complete, a.require_narratives)
     if a.fails_before:
