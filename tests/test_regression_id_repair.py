@@ -18,20 +18,22 @@ from __future__ import annotations
 from builders import S, claim_pay, ledger_claim, remit
 
 from r2c.exceptions.rules import ex_disposition
-from r2c.ingest.pdf_text import repair_ids
+from r2c.ingest import pdf_text
 from r2c.recon.remit import match_claims
 
 
 def test_identifiers_with_look_alike_letters_are_repaired():
-    text, fixed = repair_ids("Payer claim no: PCRO0SO0675 Patient control no: CLM-1OO035 Patient account: PATIENT-OO35")
+    text, fixed = pdf_text.repair_ids(
+        "Payer claim no: PCRO0SO0675 Patient control no: CLM-1OO035 Patient account: PATIENT-OO35"
+    )
     assert text == "Payer claim no: PCR00500675 Patient control no: CLM-100035 Patient account: PATIENT-0035"
     assert fixed == {"PCR00500675", "CLM-100035", "PATIENT-0035"}
-    assert repair_ids("PCROOS00568.")[0] == "PCR00500568."
+    assert pdf_text.repair_ids("PCROOS00568.")[0] == "PCR00500568."
 
 
 def test_other_words_are_untouched():
     line = "PCR00500675 PCR0050067 PCR???????? PATIENT-0035 CLM-10003 PCRAB00675 CO-45 97110"
-    assert repair_ids(line) == (line, set())
+    assert pdf_text.repair_ids(line) == (line, set())
 
 
 def _repaired(value):
