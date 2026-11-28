@@ -29,6 +29,7 @@ from evalkit.provenance import value_in_span
 from r2c import config
 from r2c.extract.raw import save_raw
 from r2c.extract.spend import SpendLedger, call_cost, price
+from r2c.ingest.ocr import ocr_rereads
 from r2c.ingest.pdf_text import TextLine, number_lines, read_pdf, render_numbered
 from r2c.recon.common import Raised
 from r2c.schema.entities import (
@@ -453,7 +454,13 @@ class PaperExtractor:
         self.ledger.record(row)  # spent money is recorded even when the response is unusable
         save_raw(
             f"extract-{path.stem}",
-            {**row, "input_text": user, "response_text": u.get("raw_text"), "parsed": data},
+            {
+                **row,
+                "input_text": user,
+                "response_text": u.get("raw_text"),
+                "parsed": data,
+                **({"ocr_rereads": ocr_rereads(path.read_bytes())} if pdf.scanned else {}),
+            },
         )
         if u.get("stop_reason") != "end_turn":
             raise ExtractionError(f"{path.name}: model stopped with {u.get('stop_reason')!r}; no partial result used")

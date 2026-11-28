@@ -24,9 +24,10 @@ PDF = ROOT / "golden" / "v3" / "dev" / "hold-015-scan" / "inputs" / "remits" / "
 
 
 def test_masked_paid_amounts_are_recovered_by_the_second_read():
+    # each row prints allowed and paid; the paid amount was the masked one
     text = "\n".join(page_texts(PDF))
-    assert "104.80" in text
-    assert "64.49" in text
+    assert "104.80 104.80" in text
+    assert "64.49 64.49" in text
 
 
 def test_every_accepted_second_read_is_logged_with_its_confidence():

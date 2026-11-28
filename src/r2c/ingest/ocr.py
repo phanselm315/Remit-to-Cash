@@ -11,6 +11,7 @@ to a person (EX12, REVIEW). The pipeline never guesses through an uncertain read
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import re
 import shutil
@@ -53,6 +54,7 @@ def engine_info() -> dict:
         "dpi": OCR_DPI,
         "conf_floor": OCR_CONF_FLOOR,
         "column_gaps": GAP,
+        "reread": REREAD,
     }
 
 
@@ -93,7 +95,34 @@ def mark_column_gaps(lines: list[list[Word]]) -> list[list[str]]:
     return out
 
 
-def _page_text(img) -> str:
+# Second read of a word read below the cutoff that is shaped like an amount (D-037 fix 3): crop its box with a margin,
+# enlarge it, read it as one word with digits and separators only, and keep it only if it parses as an amount at or
+# above the same cutoff.
+_AMOUNT_SHAPED = re.compile(r"^\$?[\d.,:\-]{3,}$")
+_AMOUNT = re.compile(r"^\d{1,7}\.\d{2}$")
+_REREAD_MARGIN_PX = 6
+_REREAD_SCALE = 3.0
+_REREAD_CHARS = "0123456789.,"
+REREAD = {"margin_px": _REREAD_MARGIN_PX, "scale": _REREAD_SCALE, "chars": _REREAD_CHARS}  # recorded in manifests
+
+
+def _reread(img, box: tuple[int, int, int, int]) -> tuple[str, float]:
+    import pytesseract
+
+    left, top, w, h = box
+    m = _REREAD_MARGIN_PX
+    crop = img.crop((max(0, left - m), max(0, top - m), left + w + m, top + h + m))
+    crop = crop.resize((int(crop.width * _REREAD_SCALE), int(crop.height * _REREAD_SCALE)))
+    cfg = f"--psm 7 -c tessedit_char_whitelist={_REREAD_CHARS}"
+    d = pytesseract.image_to_data(crop, config=cfg, output_type=pytesseract.Output.DICT)
+    words = [(d["text"][i].strip(), float(d["conf"][i])) for i in range(len(d["text"])) if d["text"][i].strip()]
+    if len(words) != 1:
+        return "", -1.0
+    text, conf = words[0]
+    return re.sub(r"(?<=\d),(?=\d{2}$)", ".", text), conf
+
+
+def _page_text(img, page: int = 1, log: list[dict] | None = None) -> str:
     import pytesseract
 
     data = pytesseract.image_to_data(img, config="--psm 6", output_type=pytesseract.Output.DICT)
@@ -105,13 +134,30 @@ def _page_text(img) -> str:
         conf = float(data["conf"][i])
         key = (data["block_num"][i], data["par_num"][i], data["line_num"][i])
         text = word if conf >= OCR_CONF_FLOOR else _mask(word)
+        if conf < OCR_CONF_FLOOR and _AMOUNT_SHAPED.match(word) and sum(ch.isdigit() for ch in word) >= 2:
+            box = (int(data["left"][i]), int(data["top"][i]), int(data["width"][i]), int(data["height"][i]))
+            second, conf2 = _reread(img, box)
+            accepted = bool(_AMOUNT.match(second)) and conf2 >= OCR_CONF_FLOOR
+            if log is not None:
+                log.append(
+                    {
+                        "page": page,
+                        "first_read": word,
+                        "first_conf": conf,
+                        "text": second,
+                        "conf": conf2,
+                        "accepted": accepted,
+                    }
+                )
+            if accepted:
+                text = second
         lines.setdefault(key, []).append((text, int(data["left"][i]), int(data["width"][i])))
     rows = mark_column_gaps([ws for _, ws in sorted(lines.items())])
     return "\n".join(" ".join(ws) for ws in rows)
 
 
 @lru_cache(maxsize=256)
-def _ocr_cached(digest: str, data: bytes) -> tuple[str, ...]:
+def _ocr_cached(digest: str, data: bytes) -> tuple[tuple[str, ...], str]:
     import pypdfium2 as pdfium
     import pytesseract
 
@@ -120,11 +166,20 @@ def _ocr_cached(digest: str, data: bytes) -> tuple[str, ...]:
         raise OcrUnavailable("scanned PDF needs OCR, and Tesseract is not installed (set TESSERACT_CMD)")
     pytesseract.pytesseract.tesseract_cmd = cmd
     doc = pdfium.PdfDocument(data)
+    log: list[dict] = []
     try:
-        return tuple(_page_text(doc[i].render(scale=OCR_DPI / 72).to_pil().convert("L")) for i in range(len(doc)))
+        texts = tuple(
+            _page_text(doc[i].render(scale=OCR_DPI / 72).to_pil().convert("L"), i + 1, log) for i in range(len(doc))
+        )
     finally:
         doc.close()
+    return texts, json.dumps(log)  # the log is cached as text so callers cannot mutate it
 
 
 def ocr_pdf(data: bytes) -> list[str]:
-    return list(_ocr_cached(hashlib.sha256(data).hexdigest(), data))
+    return list(_ocr_cached(hashlib.sha256(data).hexdigest(), data)[0])
+
+
+def ocr_rereads(data: bytes) -> list[dict]:
+    """Every second read made while reading this PDF, accepted or not (D-037 fix 3)."""
+    return json.loads(_ocr_cached(hashlib.sha256(data).hexdigest(), data)[1])
