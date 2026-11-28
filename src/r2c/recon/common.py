@@ -31,7 +31,15 @@ def deposit_window(pay_date: dt.date) -> tuple[dt.date, dt.date]:
 
 
 def cp_key(r: Remittance, c: ClaimPayment) -> str:
-    return f"{r.remit_id}|{v(c.payer_claim_ref)}"
+    """A claim payment's key: remit and payer claim number. A claim whose number could not be read is keyed by its
+    position on the remit (`?1`, `?2`, ...), so two such claims stay two items (D-037 fix 4)."""
+    ref = v(c.payer_claim_ref)
+    if ref is None:
+        pos = next((i for i, x in enumerate(r.claims, start=1) if x is c), None)
+        if pos is None:  # an equal copy, not the same object
+            pos = next(i for i, x in enumerate(r.claims, start=1) if x == c)
+        return f"{r.remit_id}|?{pos}"
+    return f"{r.remit_id}|{ref}"
 
 
 def ln_key(r: Remittance, c: ClaimPayment, ln: LinePayment) -> str:

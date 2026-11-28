@@ -316,10 +316,10 @@ def build_remittance(
         return out
 
     claims: list[ClaimPayment] = []
-    for c in data.get("claims") or []:
+    for pos, c in enumerate(data.get("claims") or [], start=1):
         ref_c = c.get("payer_claim_ref") or {}
         ref_s = b.field(ref_c, "str", rid, "payer_claim_ref", remit_scope, remit_risk)
-        ck = f"{rid}|{ref_s.v}"
+        ck = f"{rid}|{ref_s.v if ref_s.v is not None else f'?{pos}'}"  # same key as recon.common.cp_key (D-037)
         cscope = ("cp", ck)
         paid = b.field(c.get("paid"), "money", ck, "paid", cscope, lambda: Decimal("0"))
 
