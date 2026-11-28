@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-021-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX06",
+   "entity": "dev-021-r1",
+   "rule_id": "6.3.3",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "69.83",
+   "age_days": 243
+  },
+  "detail": "no deposit inside the window",
+  "meaning": "Remittance payment with no bank deposit after the matching window closed.",
+  "allowed_next_step": "Look for the deposit in the bank records; if it has not arrived, follow up with the payer.",
+  "remittance": {
+   "doc_id": "dev-021-r1",
+   "payer_name": "Harborview Workers Comp Trust (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "69.83",
+   "trace_number": "107828",
+   "payment_date": "2026-03-22"
+  }
+ },
+ "response_text": "{\"narrative\":\"Remittance dev-021-r1 from Harborview Workers Comp Trust (fictional) shows a check payment (trace number 107828) of 69.83 dated 2026-03-22, but no bank deposit was found inside the matching window. As of 2026-11-20 the exception (EX06, rule 6.3.3) is 243 days old, with 69.83 at risk, and it is marked REVIEW. Next step: look for the deposit in the bank records; if it has not arrived, follow up with the payer.\"}",
+ "parsed": {
+  "narrative": "Remittance dev-021-r1 from Harborview Workers Comp Trust (fictional) shows a check payment (trace number 107828) of 69.83 dated 2026-03-22, but no bank deposit was found inside the matching window. As of 2026-11-20 the exception (EX06, rule 6.3.3) is 243 days old, with 69.83 at risk, and it is marked REVIEW. Next step: look for the deposit in the bank records; if it has not arrived, follow up with the payer."
+ },
+ "input_tokens": 890,
+ "output_tokens": 174,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUYXWKjHyn18gHLdCQ8P",
+ "message_id": "msg_011ChUYXWRRkjxbyog3YtLi2",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"Remittance dev-021-r1 from Harborview Workers Comp Trust (fictional) shows a check payment (trace number 107828) of 69.83 dated 2026-03-22, but no bank deposit was found inside the matching window. As of 2026-11-20 the exception (EX06, rule 6.3.3) is 243 days old, with 69.83 at risk, and it is marked REVIEW. Next step: look for the deposit in the bank records; if it has not arrived, follow up with the payer.\"}"
+}

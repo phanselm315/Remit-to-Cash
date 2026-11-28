@@ -1,0 +1,938 @@
+{
+  "bundle_id": "dev-019-scan",
+  "as_of": "2026-11-20",
+  "extraction": [
+    {
+      "doc_id": "dev-019-r1",
+      "format": "pdf",
+      "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+      "payee_npi": "1653554951",
+      "payment_method": "CHK",
+      "payment_amount": "734.75",
+      "trace_number": "-107480",
+      "payment_date": "2026-10-08",
+      "claims": [
+        {
+          "payer_claim_ref": "PCR00100793",
+          "patient_ctrl_no": "CLM-100040",
+          "patient_acct": "PATIENT-0040",
+          "status": "paid",
+          "charge": "232.00",
+          "paid": "173.86",
+          "patient_resp": "0.00",
+          "dos_from": "2026-09-15",
+          "claim_adjustments": [],
+          "lines": [
+            {
+              "seq": 1,
+              "cpt": "97112",
+              "modifiers": [
+                "GPE"
+              ],
+              "units": 2,
+              "charge": "96.00",
+              "allowed": "71.94",
+              "paid": "71.94",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "45",
+                  "amount": "24.06"
+                }
+              ]
+            },
+            {
+              "seq": 2,
+              "cpt": "97140",
+              "modifiers": [
+                "Gp"
+              ],
+              "units": 2,
+              "charge": "84.00",
+              "allowed": "62.95",
+              "paid": "62.95",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "45",
+                  "amount": "21.05"
+                }
+              ]
+            },
+            {
+              "seq": 3,
+              "cpt": "97530",
+              "modifiers": [
+                "GP"
+              ],
+              "units": 1,
+              "charge": "52.00",
+              "allowed": "38.97",
+              "paid": "38.97",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "45",
+                  "amount": "13.03"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "payer_claim_ref": "PCR00100801",
+          "patient_ctrl_no": "CLM-100041",
+          "patient_acct": "PATIENT-0041",
+          "status": "paid",
+          "charge": "338.00",
+          "paid": "240.73",
+          "patient_resp": "0.00",
+          "dos_from": "2026-09-18",
+          "claim_adjustments": [],
+          "lines": [
+            {
+              "seq": 1,
+              "cpt": "97112",
+              "modifiers": [
+                "GP"
+              ],
+              "units": 3,
+              "charge": "144.00",
+              "allowed": "102.56",
+              "paid": "102.56",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "45",
+                  "amount": "41.44"
+                }
+              ]
+            },
+            {
+              "seq": 2,
+              "cpt": "97110",
+              "modifiers": [
+                "GP"
+              ],
+              "units": 2,
+              "charge": "90.00",
+              "allowed": "64.10",
+              "paid": "64.10",
+              "adjustments": []
+            },
+            {
+              "seq": 3,
+              "cpt": "97530",
+              "modifiers": [
+                "GP"
+              ],
+              "units": 2,
+              "charge": "104.00",
+              "allowed": "74.07",
+              "paid": "74.07",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "45",
+                  "amount": "29.93"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "payer_claim_ref": "PCR00100826",
+          "patient_ctrl_no": "CLM-100042",
+          "patient_acct": "PATIENT-0042",
+          "status": "paid",
+          "charge": "239.00",
+          "paid": "181.55",
+          "patient_resp": "0.00",
+          "dos_from": "2026-09-18",
+          "claim_adjustments": [],
+          "lines": [
+            {
+              "seq": 1,
+              "cpt": "97530",
+              "modifiers": null,
+              "units": null,
+              "charge": "104.00",
+              "allowed": "79.00",
+              "paid": null,
+              "adjustments": []
+            },
+            {
+              "seq": 2,
+              "cpt": "97110",
+              "modifiers": [
+                "GP"
+              ],
+              "units": null,
+              "charge": "135.00",
+              "allowed": "102.55",
+              "paid": "102.55",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "45",
+                  "amount": "32.45"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "payer_claim_ref": "PCR00100838",
+          "patient_ctrl_no": "CLM-100043",
+          "patient_acct": "PATIENT-0043",
+          "status": "paid",
+          "charge": "177.00",
+          "paid": "138.61",
+          "patient_resp": "0.00",
+          "dos_from": "2026-09-23",
+          "claim_adjustments": [],
+          "lines": [
+            {
+              "seq": 1,
+              "cpt": "97140",
+              "modifiers": null,
+              "units": 1,
+              "charge": "42.00",
+              "allowed": "32.89",
+              "paid": "32.89",
+              "adjustments": [
+                {
+                  "group": "CO",
+                  "carc": "45",
+                  "amount": "9.11"
+                }
+              ]
+            },
+            {
+              "seq": 2,
+              "cpt": "97110",
+              "modifiers": [
+                "GP"
+              ],
+              "units": 3,
+              "charge": "135.00",
+              "allowed": "105.72",
+              "paid": "105.72",
+              "adjustments": []
+            }
+          ]
+        }
+      ],
+      "provider_adjustments": []
+    }
+  ],
+  "provenance": {
+    "dev-019-r1": {
+      "dev-019-r1::remit.payer_name": {
+        "page": 1,
+        "span": [
+          0,
+          42
+        ]
+      },
+      "dev-019-r1::remit.payee_npi": {
+        "page": 1,
+        "span": [
+          221,
+          242
+        ]
+      },
+      "dev-019-r1::remit.payment_method": {
+        "page": 1,
+        "span": [
+          289,
+          311
+        ]
+      },
+      "dev-019-r1::remit.payment_amount": {
+        "page": 1,
+        "span": [
+          1902,
+          1924
+        ]
+      },
+      "dev-019-r1::remit.trace_number": {
+        "page": 1,
+        "span": [
+          243,
+          265
+        ]
+      },
+      "dev-019-r1::remit.payment_date": {
+        "page": 1,
+        "span": [
+          266,
+          288
+        ]
+      },
+      "dev-019-r1|PCR00100793::claim.patient_ctrl_no": {
+        "page": 1,
+        "span": [
+          342,
+          372
+        ]
+      },
+      "dev-019-r1|PCR00100793::claim.patient_acct": {
+        "page": 1,
+        "span": [
+          312,
+          341
+        ]
+      },
+      "dev-019-r1|PCR00100793::claim.status": {
+        "page": 1,
+        "span": [
+          401,
+          413
+        ]
+      },
+      "dev-019-r1|PCR00100793::claim.charge": {
+        "page": 1,
+        "span": [
+          674,
+          687
+        ]
+      },
+      "dev-019-r1|PCR00100793::claim.paid": {
+        "page": 1,
+        "span": [
+          688,
+          699
+        ]
+      },
+      "dev-019-r1|PCR00100793::claim.patient_resp": {
+        "page": 1,
+        "span": [
+          700,
+          717
+        ]
+      },
+      "dev-019-r1|PCR00100793::claim.dos_from": {
+        "page": 1,
+        "span": [
+          414,
+          438
+        ]
+      },
+      "dev-019-r1|PCR00100793|1::line.cpt": {
+        "page": 1,
+        "span": [
+          515,
+          520
+        ]
+      },
+      "dev-019-r1|PCR00100793|1::line.units": {
+        "page": 1,
+        "span": [
+          525,
+          526
+        ]
+      },
+      "dev-019-r1|PCR00100793|1::line.charge": {
+        "page": 1,
+        "span": [
+          527,
+          532
+        ]
+      },
+      "dev-019-r1|PCR00100793|1::line.allowed": {
+        "page": 1,
+        "span": [
+          533,
+          538
+        ]
+      },
+      "dev-019-r1|PCR00100793|1::line.paid": {
+        "page": 1,
+        "span": [
+          533,
+          538
+        ]
+      },
+      "dev-019-r1|PCR00100793|2::line.cpt": {
+        "page": 1,
+        "span": [
+          568,
+          573
+        ]
+      },
+      "dev-019-r1|PCR00100793|2::line.units": {
+        "page": 1,
+        "span": [
+          577,
+          578
+        ]
+      },
+      "dev-019-r1|PCR00100793|2::line.charge": {
+        "page": 1,
+        "span": [
+          579,
+          584
+        ]
+      },
+      "dev-019-r1|PCR00100793|2::line.allowed": {
+        "page": 1,
+        "span": [
+          585,
+          590
+        ]
+      },
+      "dev-019-r1|PCR00100793|2::line.paid": {
+        "page": 1,
+        "span": [
+          585,
+          590
+        ]
+      },
+      "dev-019-r1|PCR00100793|3::line.cpt": {
+        "page": 1,
+        "span": [
+          620,
+          625
+        ]
+      },
+      "dev-019-r1|PCR00100793|3::line.units": {
+        "page": 1,
+        "span": [
+          629,
+          630
+        ]
+      },
+      "dev-019-r1|PCR00100793|3::line.charge": {
+        "page": 1,
+        "span": [
+          631,
+          636
+        ]
+      },
+      "dev-019-r1|PCR00100793|3::line.allowed": {
+        "page": 1,
+        "span": [
+          637,
+          642
+        ]
+      },
+      "dev-019-r1|PCR00100793|3::line.paid": {
+        "page": 1,
+        "span": [
+          637,
+          642
+        ]
+      },
+      "dev-019-r1|PCR00100801::claim.patient_ctrl_no": {
+        "page": 1,
+        "span": [
+          748,
+          778
+        ]
+      },
+      "dev-019-r1|PCR00100801::claim.patient_acct": {
+        "page": 1,
+        "span": [
+          718,
+          747
+        ]
+      },
+      "dev-019-r1|PCR00100801::claim.status": {
+        "page": 1,
+        "span": [
+          807,
+          819
+        ]
+      },
+      "dev-019-r1|PCR00100801::claim.charge": {
+        "page": 1,
+        "span": [
+          1087,
+          1100
+        ]
+      },
+      "dev-019-r1|PCR00100801::claim.paid": {
+        "page": 1,
+        "span": [
+          1101,
+          1112
+        ]
+      },
+      "dev-019-r1|PCR00100801::claim.patient_resp": {
+        "page": 1,
+        "span": [
+          1113,
+          1130
+        ]
+      },
+      "dev-019-r1|PCR00100801::claim.dos_from": {
+        "page": 1,
+        "span": [
+          820,
+          844
+        ]
+      },
+      "dev-019-r1|PCR00100801|1::line.cpt": {
+        "page": 1,
+        "span": [
+          923,
+          928
+        ]
+      },
+      "dev-019-r1|PCR00100801|1::line.units": {
+        "page": 1,
+        "span": [
+          932,
+          933
+        ]
+      },
+      "dev-019-r1|PCR00100801|1::line.charge": {
+        "page": 1,
+        "span": [
+          934,
+          940
+        ]
+      },
+      "dev-019-r1|PCR00100801|1::line.allowed": {
+        "page": 1,
+        "span": [
+          941,
+          947
+        ]
+      },
+      "dev-019-r1|PCR00100801|1::line.paid": {
+        "page": 1,
+        "span": [
+          941,
+          947
+        ]
+      },
+      "dev-019-r1|PCR00100801|2::line.cpt": {
+        "page": 1,
+        "span": [
+          978,
+          983
+        ]
+      },
+      "dev-019-r1|PCR00100801|2::line.units": {
+        "page": 1,
+        "span": [
+          987,
+          988
+        ]
+      },
+      "dev-019-r1|PCR00100801|2::line.charge": {
+        "page": 1,
+        "span": [
+          989,
+          994
+        ]
+      },
+      "dev-019-r1|PCR00100801|2::line.allowed": {
+        "page": 1,
+        "span": [
+          995,
+          1000
+        ]
+      },
+      "dev-019-r1|PCR00100801|2::line.paid": {
+        "page": 1,
+        "span": [
+          995,
+          1000
+        ]
+      },
+      "dev-019-r1|PCR00100801|3::line.cpt": {
+        "page": 1,
+        "span": [
+          1030,
+          1035
+        ]
+      },
+      "dev-019-r1|PCR00100801|3::line.units": {
+        "page": 1,
+        "span": [
+          1039,
+          1040
+        ]
+      },
+      "dev-019-r1|PCR00100801|3::line.charge": {
+        "page": 1,
+        "span": [
+          1041,
+          1047
+        ]
+      },
+      "dev-019-r1|PCR00100801|3::line.allowed": {
+        "page": 1,
+        "span": [
+          1050,
+          1055
+        ]
+      },
+      "dev-019-r1|PCR00100801|3::line.paid": {
+        "page": 1,
+        "span": [
+          1050,
+          1055
+        ]
+      },
+      "dev-019-r1|PCR00100826::claim.patient_ctrl_no": {
+        "page": 1,
+        "span": [
+          1163,
+          1193
+        ]
+      },
+      "dev-019-r1|PCR00100826::claim.patient_acct": {
+        "page": 1,
+        "span": [
+          1133,
+          1162
+        ]
+      },
+      "dev-019-r1|PCR00100826::claim.status": {
+        "page": 1,
+        "span": [
+          1224,
+          1236
+        ]
+      },
+      "dev-019-r1|PCR00100826::claim.charge": {
+        "page": 1,
+        "span": [
+          1487,
+          1500
+        ]
+      },
+      "dev-019-r1|PCR00100826::claim.paid": {
+        "page": 1,
+        "span": [
+          1503,
+          1514
+        ]
+      },
+      "dev-019-r1|PCR00100826::claim.patient_resp": {
+        "page": 1,
+        "span": [
+          1515,
+          1532
+        ]
+      },
+      "dev-019-r1|PCR00100826::claim.dos_from": {
+        "page": 1,
+        "span": [
+          1237,
+          1261
+        ]
+      },
+      "dev-019-r1|PCR00100826|1::line.cpt": {
+        "page": 1,
+        "span": [
+          1359,
+          1364
+        ]
+      },
+      "dev-019-r1|PCR00100826|1::line.charge": {
+        "page": 1,
+        "span": [
+          1368,
+          1374
+        ]
+      },
+      "dev-019-r1|PCR00100826|1::line.allowed": {
+        "page": 1,
+        "span": [
+          1375,
+          1380
+        ]
+      },
+      "dev-019-r1|PCR00100826|2::line.cpt": {
+        "page": 1,
+        "span": [
+          1423,
+          1428
+        ]
+      },
+      "dev-019-r1|PCR00100826|2::line.charge": {
+        "page": 1,
+        "span": [
+          1432,
+          1438
+        ]
+      },
+      "dev-019-r1|PCR00100826|2::line.allowed": {
+        "page": 1,
+        "span": [
+          1439,
+          1445
+        ]
+      },
+      "dev-019-r1|PCR00100826|2::line.paid": {
+        "page": 1,
+        "span": [
+          1439,
+          1445
+        ]
+      },
+      "dev-019-r1|PCR00100838::claim.patient_ctrl_no": {
+        "page": 1,
+        "span": [
+          1565,
+          1595
+        ]
+      },
+      "dev-019-r1|PCR00100838::claim.patient_acct": {
+        "page": 1,
+        "span": [
+          1535,
+          1564
+        ]
+      },
+      "dev-019-r1|PCR00100838::claim.status": {
+        "page": 1,
+        "span": [
+          1629,
+          1641
+        ]
+      },
+      "dev-019-r1|PCR00100838::claim.charge": {
+        "page": 1,
+        "span": [
+          1858,
+          1871
+        ]
+      },
+      "dev-019-r1|PCR00100838::claim.paid": {
+        "page": 1,
+        "span": [
+          1872,
+          1883
+        ]
+      },
+      "dev-019-r1|PCR00100838::claim.patient_resp": {
+        "page": 1,
+        "span": [
+          1884,
+          1901
+        ]
+      },
+      "dev-019-r1|PCR00100838::claim.dos_from": {
+        "page": 1,
+        "span": [
+          1642,
+          1666
+        ]
+      },
+      "dev-019-r1|PCR00100838|1::line.cpt": {
+        "page": 1,
+        "span": [
+          1747,
+          1752
+        ]
+      },
+      "dev-019-r1|PCR00100838|1::line.units": {
+        "page": 1,
+        "span": [
+          1756,
+          1757
+        ]
+      },
+      "dev-019-r1|PCR00100838|1::line.charge": {
+        "page": 1,
+        "span": [
+          1760,
+          1765
+        ]
+      },
+      "dev-019-r1|PCR00100838|1::line.allowed": {
+        "page": 1,
+        "span": [
+          1766,
+          1771
+        ]
+      },
+      "dev-019-r1|PCR00100838|1::line.paid": {
+        "page": 1,
+        "span": [
+          1766,
+          1771
+        ]
+      },
+      "dev-019-r1|PCR00100838|2::line.cpt": {
+        "page": 1,
+        "span": [
+          1800,
+          1805
+        ]
+      },
+      "dev-019-r1|PCR00100838|2::line.units": {
+        "page": 1,
+        "span": [
+          1809,
+          1810
+        ]
+      },
+      "dev-019-r1|PCR00100838|2::line.charge": {
+        "page": 1,
+        "span": [
+          1811,
+          1817
+        ]
+      },
+      "dev-019-r1|PCR00100838|2::line.allowed": {
+        "page": 1,
+        "span": [
+          1818,
+          1824
+        ]
+      },
+      "dev-019-r1|PCR00100838|2::line.paid": {
+        "page": 1,
+        "span": [
+          1818,
+          1824
+        ]
+      }
+    }
+  },
+  "claim_links": [
+    {
+      "remit_id": "dev-019-r1",
+      "payer_claim_ref": "PCR00100793",
+      "claim_id": "CLM-100040",
+      "rule": "6.2.1"
+    },
+    {
+      "remit_id": "dev-019-r1",
+      "payer_claim_ref": "PCR00100801",
+      "claim_id": "CLM-100041",
+      "rule": "6.2.1"
+    },
+    {
+      "remit_id": "dev-019-r1",
+      "payer_claim_ref": "PCR00100826",
+      "claim_id": "CLM-100042",
+      "rule": "6.2.1"
+    },
+    {
+      "remit_id": "dev-019-r1",
+      "payer_claim_ref": "PCR00100838",
+      "claim_id": "CLM-100043",
+      "rule": "6.2.1"
+    }
+  ],
+  "offset_links": [],
+  "deposit_links": [
+    {
+      "remit_id": "dev-019-r1",
+      "deposit_id": "DEP-100018",
+      "rule": "6.3.2-1:1"
+    }
+  ],
+  "in_transit": [],
+  "exceptions": [
+    {
+      "type": "EX05",
+      "entity": "dev-019-r1|PCR00100801|2|R1",
+      "dollars_at_risk": "25.90",
+      "disposition": "BLOCK",
+      "rule_id": "R1",
+      "age_days": 43,
+      "detail": "line charge - paid - adjustments = 25.90"
+    },
+    {
+      "type": "EX05",
+      "entity": "dev-019-r1|PCR00100801|R2",
+      "dollars_at_risk": "25.90",
+      "disposition": "BLOCK",
+      "rule_id": "R2",
+      "age_days": 43,
+      "detail": "claim residual 25.90"
+    },
+    {
+      "type": "EX05",
+      "entity": "dev-019-r1|PCR00100838|2|R1",
+      "dollars_at_risk": "29.28",
+      "disposition": "BLOCK",
+      "rule_id": "R1",
+      "age_days": 43,
+      "detail": "line charge - paid - adjustments = 29.28"
+    },
+    {
+      "type": "EX05",
+      "entity": "dev-019-r1|PCR00100838|R2",
+      "dollars_at_risk": "29.28",
+      "disposition": "BLOCK",
+      "rule_id": "R2",
+      "age_days": 43,
+      "detail": "claim residual 29.28"
+    },
+    {
+      "type": "EX12",
+      "entity": "dev-019-r1|PCR00100826|1|modifiers",
+      "dollars_at_risk": "104.00",
+      "disposition": "REVIEW",
+      "rule_id": "EX12-missing",
+      "age_days": 43,
+      "detail": "line modifiers missing or unreadable"
+    },
+    {
+      "type": "EX12",
+      "entity": "dev-019-r1|PCR00100826|1|paid",
+      "dollars_at_risk": "104.00",
+      "disposition": "REVIEW",
+      "rule_id": "EX12-missing",
+      "age_days": 43,
+      "detail": "line paid missing or unreadable"
+    },
+    {
+      "type": "EX12",
+      "entity": "dev-019-r1|PCR00100826|1|units",
+      "dollars_at_risk": "104.00",
+      "disposition": "REVIEW",
+      "rule_id": "EX12-missing",
+      "age_days": 43,
+      "detail": "line units missing or unreadable"
+    },
+    {
+      "type": "EX12",
+      "entity": "dev-019-r1|PCR00100826|2|units",
+      "dollars_at_risk": "135.00",
+      "disposition": "REVIEW",
+      "rule_id": "EX12-missing",
+      "age_days": 43,
+      "detail": "line units missing or unreadable"
+    },
+    {
+      "type": "EX12",
+      "entity": "dev-019-r1|PCR00100838|1|modifiers",
+      "dollars_at_risk": "42.00",
+      "disposition": "REVIEW",
+      "rule_id": "EX12-missing",
+      "age_days": 43,
+      "detail": "line modifiers missing or unreadable"
+    }
+  ],
+  "dispositions": {
+    "claim_payments": {
+      "dev-019-r1|PCR00100793": "AUTO_CLEAR",
+      "dev-019-r1|PCR00100801": "BLOCK",
+      "dev-019-r1|PCR00100826": "REVIEW",
+      "dev-019-r1|PCR00100838": "BLOCK"
+    },
+    "deposits": {
+      "DEP-100018": "AUTO_CLEAR"
+    }
+  },
+  "usage": [
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4663,
+      "output_tokens": 6987,
+      "cost_usd": 0.0039598
+    }
+  ],
+  "latency_s": 25.272073999993154
+}

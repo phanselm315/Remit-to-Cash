@@ -1,0 +1,192 @@
+{
+ "step": "extract",
+ "doc_id": "hold-012-r1",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_sha256": "523895efe63515fb64e816613860975abfb3bd7c0d475808a21cd4dec7919466",
+ "input_tokens": 3838,
+ "output_tokens": 3220,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "cost_usd": 0.0019938,
+ "latency_s": 12.969,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZdo93nkUnzpZCgRUMQ",
+ "message_id": "msg_011ChUZdoC2G5MbJJdSqUMyi",
+ "served_model": "claude-haiku-5-5",
+ "input_text": "Document hold-012-r1.pdf, 1 page(s). Text layer:\n\n=== page 1 ===\nL1: ' Pinecrest Auto Casualty Mutual (fictional) 7 ?? ?? ? ?? -\nL2: : - Provider Remittance Advice / Explanation of Benefits . : ?? , -\nL3: \u201c SYNTHETIC DOCUMENT \u201c- FICTIONAL PAYER AND PROVIDER - NOT A REAL REMITTANCE ? :\nL4: Payee: Northwind Motion PT - Quarry Road (?????????)\nL5: : Payee NPI: 1295334279\nL6: . Check number: 197730\nL7: check date: 16/07/2926\nL8: Payment method: CHECE\nL9: Patient account: PATIENT-5030 Patient control no: CLM-500030 Payer claim no: PCR00500585\nL10: Status: ???? Service date: ??/??/????\nL11: DOS ?? MOD ?? ?? ?????? ??????? PAID ADJUSTMENTS (????-???? AMT)\nL12: : ??/??/???? 37162 Sp ?? 260.00 ???..?? 223.28 \u00b0 20.45 46.72\nL13: 09/16/2026 937110 gp 2 ????. ??).?? 63.72 - 20.45 26.28\nL14: ????? totals Bilied 250.00 Paid 177.00 Patient resp 0.06\nL15: Total payment: $???.??",
+ "response_text": "{\"payer_name\":{\"value\":\"Pinecrest Auto Casualty Mutual (fictional)\",\"line\":1,\"quote\":\"Pinecrest Auto Casualty Mutual (fictional)\"},\"payee_npi\":{\"value\":\"1295334279\",\"line\":5,\"quote\":\"Payee NPI: 1295334279\"},\"payment_method\":{\"value\":\"CHK\",\"line\":8,\"quote\":\"Payment method: CHECE\"},\"payment_amount\":{\"value\":null,\"line\":null,\"quote\":null},\"trace_number\":{\"value\":\"197730\",\"line\":6,\"quote\":\"Check number: 197730\"},\"payment_date\":{\"value\":\"2926-07-16\",\"line\":7,\"quote\":\"check date: 16/07/2926\"},\"claims\":[{\"payer_claim_ref\":{\"value\":\"PCR00500585\",\"line\":9,\"quote\":\"Payer claim no: PCR00500585\"},\"patient_ctrl_no\":{\"value\":\"CLM-500030\",\"line\":9,\"quote\":\"Patient control no: CLM-500030\"},\"patient_acct\":{\"value\":\"PATIENT-5030\",\"line\":9,\"quote\":\"Patient account: PATIENT-5030\"},\"status\":{\"value\":null,\"line\":null,\"quote\":null},\"dos_from\":{\"value\":null,\"line\":null,\"quote\":null},\"charge\":{\"value\":\"250.00\",\"line\":14,\"quote\":\"Billed 250.00\"},\"paid\":{\"value\":\"177.00\",\"line\":14,\"quote\":\"Paid 177.00\"},\"patient_resp\":{\"value\":\"0.06\",\"line\":14,\"quote\":\"Patient resp 0.06\"},\"claim_adjustments\":[],\"lines\":[{\"cpt\":{\"value\":\"37162\",\"line\":12,\"quote\":\"37162\"},\"modifiers\":{\"value\":null,\"line\":null,\"quote\":null},\"units\":{\"value\":null,\"line\":null,\"quote\":null},\"charge\":{\"value\":\"260.00\",\"line\":12,\"quote\":\"260.00\"},\"allowed\":{\"value\":null,\"line\":null,\"quote\":null},\"paid\":{\"value\":\"223.28\",\"line\":12,\"quote\":\"223.28\"},\"adjustments\":[]},{\"cpt\":{\"value\":\"937110\",\"line\":13,\"quote\":\"937110\"},\"modifiers\":{\"value\":\"gp\",\"line\":13,\"quote\":\"gp\"},\"units\":{\"value\":\"2\",\"line\":13,\"quote\":\"2\"},\"charge\":{\"value\":null,\"line\":null,\"quote\":null},\"allowed\":{\"value\":null,\"line\":null,\"quote\":null},\"paid\":{\"value\":\"63.72\",\"line\":13,\"quote\":\"63.72\"},\"adjustments\":[]}]}],\"provider_adjustments\":[]}",
+ "parsed": {
+  "payer_name": {
+   "value": "Pinecrest Auto Casualty Mutual (fictional)",
+   "line": 1,
+   "quote": "Pinecrest Auto Casualty Mutual (fictional)"
+  },
+  "payee_npi": {
+   "value": "1295334279",
+   "line": 5,
+   "quote": "Payee NPI: 1295334279"
+  },
+  "payment_method": {
+   "value": "CHK",
+   "line": 8,
+   "quote": "Payment method: CHECE"
+  },
+  "payment_amount": {
+   "value": null,
+   "line": null,
+   "quote": null
+  },
+  "trace_number": {
+   "value": "197730",
+   "line": 6,
+   "quote": "Check number: 197730"
+  },
+  "payment_date": {
+   "value": "2926-07-16",
+   "line": 7,
+   "quote": "check date: 16/07/2926"
+  },
+  "claims": [
+   {
+    "payer_claim_ref": {
+     "value": "PCR00500585",
+     "line": 9,
+     "quote": "Payer claim no: PCR00500585"
+    },
+    "patient_ctrl_no": {
+     "value": "CLM-500030",
+     "line": 9,
+     "quote": "Patient control no: CLM-500030"
+    },
+    "patient_acct": {
+     "value": "PATIENT-5030",
+     "line": 9,
+     "quote": "Patient account: PATIENT-5030"
+    },
+    "status": {
+     "value": null,
+     "line": null,
+     "quote": null
+    },
+    "dos_from": {
+     "value": null,
+     "line": null,
+     "quote": null
+    },
+    "charge": {
+     "value": "250.00",
+     "line": 14,
+     "quote": "Billed 250.00"
+    },
+    "paid": {
+     "value": "177.00",
+     "line": 14,
+     "quote": "Paid 177.00"
+    },
+    "patient_resp": {
+     "value": "0.06",
+     "line": 14,
+     "quote": "Patient resp 0.06"
+    },
+    "claim_adjustments": [],
+    "lines": [
+     {
+      "cpt": {
+       "value": "37162",
+       "line": 12,
+       "quote": "37162"
+      },
+      "modifiers": {
+       "value": null,
+       "line": null,
+       "quote": null
+      },
+      "units": {
+       "value": null,
+       "line": null,
+       "quote": null
+      },
+      "charge": {
+       "value": "260.00",
+       "line": 12,
+       "quote": "260.00"
+      },
+      "allowed": {
+       "value": null,
+       "line": null,
+       "quote": null
+      },
+      "paid": {
+       "value": "223.28",
+       "line": 12,
+       "quote": "223.28"
+      },
+      "adjustments": []
+     },
+     {
+      "cpt": {
+       "value": "937110",
+       "line": 13,
+       "quote": "937110"
+      },
+      "modifiers": {
+       "value": "gp",
+       "line": 13,
+       "quote": "gp"
+      },
+      "units": {
+       "value": "2",
+       "line": 13,
+       "quote": "2"
+      },
+      "charge": {
+       "value": null,
+       "line": null,
+       "quote": null
+      },
+      "allowed": {
+       "value": null,
+       "line": null,
+       "quote": null
+      },
+      "paid": {
+       "value": "63.72",
+       "line": 13,
+       "quote": "63.72"
+      },
+      "adjustments": []
+     }
+    ]
+   }
+  ],
+  "provider_adjustments": []
+ },
+ "ocr_rereads": [
+  {
+   "page": 1,
+   "kind": "id",
+   "first_read": "PCROO500585",
+   "first_conf": 15.0,
+   "text": "PCR00500585",
+   "conf": 15.0,
+   "accepted": true
+  },
+  {
+   "page": 1,
+   "first_read": "222..28",
+   "first_conf": 0.0,
+   "text": "",
+   "conf": -1.0,
+   "accepted": false
+  },
+  {
+   "page": 1,
+   "first_read": "$177.00",
+   "first_conf": 33.0,
+   "text": "177.00",
+   "conf": 0.0,
+   "accepted": false
+  }
+ ]
+}

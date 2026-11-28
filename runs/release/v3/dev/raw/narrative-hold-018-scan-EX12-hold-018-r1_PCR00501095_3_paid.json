@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "hold-018-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "hold-018-r1|PCR00501095|3|paid",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "42.00",
+   "age_days": 46
+  },
+  "detail": "line paid missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "hold-018-r1",
+   "payer_name": "Harborview Workers Comp Trust (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "606.52",
+   "trace_number": "107857",
+   "payment_date": "2026-10-05"
+  }
+ },
+ "response_text": "{\"narrative\":\"The paid amount for line 3 of claim PCR00501095 on remittance hold-018-r1 is missing or unreadable, so the required field is absent or its extraction citation failed (rule EX12-missing). The remittance is from Harborview Workers Comp Trust (fictional), check trace 107857 dated 2026-10-05 for 606.52, and the exception has been open 46 days as of 2026-11-20 with 42.00 at risk. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "The paid amount for line 3 of claim PCR00501095 on remittance hold-018-r1 is missing or unreadable, so the required field is absent or its extraction citation failed (rule EX12-missing). The remittance is from Harborview Workers Comp Trust (fictional), check trace 107857 dated 2026-10-05 for 606.52, and the exception has been open 46 days as of 2026-11-20 with 42.00 at risk. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 897,
+ "output_tokens": 181,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUaC56t3oqL46T4Bn6o3",
+ "message_id": "msg_011ChUaC5A6QQMhqRaHfk9B2",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"The paid amount for line 3 of claim PCR00501095 on remittance hold-018-r1 is missing or unreadable, so the required field is absent or its extraction citation failed (rule EX12-missing). The remittance is from Harborview Workers Comp Trust (fictional), check trace 107857 dated 2026-10-05 for 606.52, and the exception has been open 46 days as of 2026-11-20 with 42.00 at risk. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

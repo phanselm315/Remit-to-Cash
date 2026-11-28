@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "hold-004",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX04",
+   "entity": "hold-004-r1|PLB1",
+   "rule_id": "EX04-PLB",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "203.81",
+   "age_days": 18
+  },
+  "detail": "provider-level WO offset against CLM-500009; not an underpayment of this remit",
+  "meaning": "Recoupment or offset taken by the payer (provider-level adjustment), or a reversal with no correction.",
+  "allowed_next_step": "Confirm the offset or reversal against the original claim and record it before posting.",
+  "remittance": {
+   "doc_id": "hold-004-r1",
+   "payer_name": "Lakeshore Mutual Health Plan (fictional)",
+   "payment_method": "EFT",
+   "payment_amount": "198.53",
+   "trace_number": "970434442642",
+   "payment_date": "2026-11-02"
+  }
+ },
+ "response_text": "{\"narrative\":\"Lakeshore Mutual Health Plan (fictional) took a provider-level WO offset against CLM-500009 on remittance hold-004-r1 (adjustment PLB1); it is a recoupment or offset, not an underpayment of this remit. The remit was paid by EFT on 2026-11-02 in the amount of 198.53 under trace number 970434442642, and the exception, EX04 under rule EX04-PLB, has 203.81 at risk and is 18 days old as of 2026-11-20. Next step: Confirm the offset or reversal against the original claim and record it before posting.\"}",
+ "parsed": {
+  "narrative": "Lakeshore Mutual Health Plan (fictional) took a provider-level WO offset against CLM-500009 on remittance hold-004-r1 (adjustment PLB1); it is a recoupment or offset, not an underpayment of this remit. The remit was paid by EFT on 2026-11-02 in the amount of 198.53 under trace number 970434442642, and the exception, EX04 under rule EX04-PLB, has 203.81 at risk and is 18 days old as of 2026-11-20. Next step: Confirm the offset or reversal against the original claim and record it before posting."
+ },
+ "input_tokens": 923,
+ "output_tokens": 204,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZTxZ3pN8QckUhSb9m7",
+ "message_id": "msg_011ChUZTxd2C3PGCxf58748X",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"Lakeshore Mutual Health Plan (fictional) took a provider-level WO offset against CLM-500009 on remittance hold-004-r1 (adjustment PLB1); it is a recoupment or offset, not an underpayment of this remit. The remit was paid by EFT on 2026-11-02 in the amount of 198.53 under trace number 970434442642, and the exception, EX04 under rule EX04-PLB, has 203.81 at risk and is 18 days old as of 2026-11-20. Next step: Confirm the offset or reversal against the original claim and record it before posting.\"}"
+}

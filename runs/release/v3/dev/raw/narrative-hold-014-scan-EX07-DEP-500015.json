@@ -1,0 +1,31 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "hold-014-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX07",
+   "entity": "DEP-500015",
+   "rule_id": "6.3.4",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "407.30",
+   "age_days": 32
+  },
+  "detail": "unapplied cash: no remittance for this deposit",
+  "meaning": "Bank deposit with no remittance (unapplied cash).",
+  "allowed_next_step": "Identify the remittance this deposit pays; until then the cash stays unapplied."
+ },
+ "response_text": "{\"narrative\":\"Deposit DEP-500015 is unapplied cash: the bank deposit has no remittance matching it, and it is flagged for REVIEW under rule 6.3.4 (type EX07). It is 32 days old as of 2026-11-20, with 407.30 at risk, in bundle hold-014-scan. Next step: identify the remittance this deposit pays; until then the cash stays unapplied.\"}",
+ "parsed": {
+  "narrative": "Deposit DEP-500015 is unapplied cash: the bank deposit has no remittance matching it, and it is flagged for REVIEW under rule 6.3.4 (type EX07). It is 32 days old as of 2026-11-20, with 407.30 at risk, in bundle hold-014-scan. Next step: identify the remittance this deposit pays; until then the cash stays unapplied."
+ },
+ "input_tokens": 781,
+ "output_tokens": 140,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZojWYgUnc8f1fi75rV",
+ "message_id": "msg_011ChUZoja21UcRhPUPFHJSx",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"Deposit DEP-500015 is unapplied cash: the bank deposit has no remittance matching it, and it is flagged for REVIEW under rule 6.3.4 (type EX07). It is 32 days old as of 2026-11-20, with 407.30 at risk, in bundle hold-014-scan. Next step: identify the remittance this deposit pays; until then the cash stays unapplied.\"}"
+}

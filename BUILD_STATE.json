@@ -619,6 +619,196 @@
         "independent_verifier": "fresh subagent, clean clone at 09ee8fc, no key: predictions-only regrade reproduced every correctness leaf; failures.jsonl byte-identical (docs/OCR_V2_RESULTS.md)",
         "gates": "holdout 3 PASS / 3 FAIL (G3, G4, G6); G2 no false AUTO_CLEAR PASS. Phase v2-7 is the verify step: the run happened once and reproduces. It does not mean the release gate passes; it does not (spec section 12)."
       }
+    },
+    "v3-6": {
+      "status": "failed",
+      "checked_utc": "2026-11-28T03:00:07+00:00",
+      "base_commit": "d73d1768f2f3cd0cbc61c70de108353988474a16",
+      "checks": [
+        {
+          "check": "spec unchanged since approval",
+          "cmd": "python tools/check_all.py --spec-hash",
+          "exit_code": 0,
+          "output_tail": [
+            "BUILD_SPEC.md sha256 cb6fab76be02b448... locked cb6fab76be02b448... OK"
+          ]
+        },
+        {
+          "check": "golden v1 unchanged",
+          "cmd": "python -m data_gen.generate --verify golden/v1",
+          "exit_code": 0,
+          "output_tail": [
+            "dev: truth invariants and truth-vs-rules cross-check: 0 problem case(s)",
+            "dev: regenerated aggregate hash matches",
+            "holdout: truth invariants and truth-vs-rules cross-check: 0 problem case(s)",
+            "holdout: regenerated aggregate hash matches"
+          ]
+        },
+        {
+          "check": "golden v2 unchanged",
+          "cmd": "python -m data_gen.generate --verify golden/v2",
+          "exit_code": 0,
+          "output_tail": [
+            "dev: truth invariants and truth-vs-rules cross-check: 0 problem case(s)",
+            "dev: regenerated aggregate hash matches",
+            "holdout: truth invariants and truth-vs-rules cross-check: 0 problem case(s)",
+            "holdout: regenerated aggregate hash matches"
+          ]
+        },
+        {
+          "check": "golden v3 unchanged",
+          "cmd": "python -m data_gen.generate --verify golden/v3",
+          "exit_code": 0,
+          "output_tail": [
+            "dev: truth invariants and truth-vs-rules cross-check: 0 problem case(s)",
+            "dev: regenerated aggregate hash matches",
+            "holdout: truth invariants and truth-vs-rules cross-check: 0 problem case(s)",
+            "holdout: regenerated aggregate hash matches"
+          ]
+        },
+        {
+          "check": "D-033 change 1: blank amounts do not crash the core: regression test fails before the fix",
+          "cmd": "python tools/check_all.py --fails-before 318debdb2c421a8be7d42bfe1c79871eb9fc5cfb tests/test_regression_missing_values.py",
+          "exit_code": 0,
+          "output_tail": [
+            "at 318debdb2c42^: pytest exit 1: 3 failed in 1.77s",
+            "regression test fails before the fix: OK"
+          ]
+        },
+        {
+          "check": "D-033 change 2: numeric-token repair before extraction and the cite check: regression test fails before the fix",
+          "cmd": "python tools/check_all.py --fails-before 4b0f8bdb35d73846932d6c2c3d4608c7bf4f84f1 tests/test_regression_token_repair.py",
+          "exit_code": 0,
+          "output_tail": [
+            "at 4b0f8bdb35d7^: pytest exit 1: 2 failed in 2.53s",
+            "regression test fails before the fix: OK"
+          ]
+        },
+        {
+          "check": "D-034: blank-value sweep: regression test fails before the fix",
+          "cmd": "python tools/check_all.py --fails-before 5fd586bc6a54bee009ca175ca3c796980aea9f9f tests/test_blank_value_sweep.py",
+          "exit_code": 0,
+          "output_tail": [
+            "at 5fd586bc6a54^: pytest exit 1: 23 failed, 89 passed in 14.80s",
+            "regression test fails before the fix: OK"
+          ]
+        },
+        {
+          "check": "D-035: OCR-misread adjustment group codes: regression test fails before the fix",
+          "cmd": "python tools/check_all.py --fails-before 7cdb30d840d94d7cfda32d3b152a7e77c863cbaa tests/test_regression_code_repair.py",
+          "exit_code": 0,
+          "output_tail": [
+            "at 7cdb30d840d9^: pytest exit 1: 2 failed, 2 passed in 0.51s",
+            "regression test fails before the fix: OK"
+          ]
+        },
+        {
+          "check": "D-036: decimal points misread inside amounts: regression test fails before the fix",
+          "cmd": "python tools/check_all.py --fails-before 6833afe41a49fe0da6eaa8447a962f3c413a6fc9 tests/test_regression_decimal_repair.py",
+          "exit_code": 0,
+          "output_tail": [
+            "at 6833afe41a49^: pytest exit 1: 2 failed, 2 passed in 0.50s",
+            "regression test fails before the fix: OK"
+          ]
+        },
+        {
+          "check": "fix 1: OCR-misread identifiers, one ledger claim or BLOCK: regression test fails before the fix",
+          "cmd": "python tools/check_all.py --fails-before e34f13a5e7964daf34d9ba251779d0b60ce69260 tests/test_regression_id_repair.py",
+          "exit_code": 0,
+          "output_tail": [
+            "at e34f13a5e796^: pytest exit 1: 4 failed, 1 passed in 1.17s",
+            "regression test fails before the fix: OK"
+          ]
+        },
+        {
+          "check": "fix 4: positional key for unreadable payer claim numbers: regression test fails before the fix",
+          "cmd": "python tools/check_all.py --fails-before b9e4867d8ff65b1ba1000d1f4eddd61c36f0ec4c tests/test_regression_unreadable_ref_key.py",
+          "exit_code": 0,
+          "output_tail": [
+            "at b9e4867d8ff6^: pytest exit 1: 2 failed, 1 passed in 1.63s",
+            "regression test fails before the fix: OK"
+          ]
+        },
+        {
+          "check": "fix 2: blank amount column marked from word positions: regression test fails before the fix",
+          "cmd": "python tools/check_all.py --fails-before a45a86bab049c51d4daa2fb2a27917d39eae898f tests/test_regression_column_gap.py",
+          "exit_code": 0,
+          "output_tail": [
+            "at a45a86bab049^: pytest exit 1: 6 failed, 1 passed in 1.89s",
+            "regression test fails before the fix: OK"
+          ]
+        },
+        {
+          "check": "fix 3: second read of masked amounts: regression test fails before the fix",
+          "cmd": "python tools/check_all.py --fails-before bfe6b9e202a12031dca6783664f270cd1f67aded tests/test_regression_reread.py",
+          "exit_code": 0,
+          "output_tail": [
+            "at bfe6b9e202a1^: pytest exit 1: 2 failed in 1.72s",
+            "regression test fails before the fix: OK"
+          ]
+        },
+        {
+          "check": "D-038 option A: identifiers read below the cutoff: regression test fails before the fix",
+          "cmd": "python tools/check_all.py --fails-before dcb8bc747b913747653b88471955a3d66f9a2622 tests/test_regression_masked_id.py",
+          "exit_code": 0,
+          "output_tail": [
+            "at dcb8bc747b91^: pytest exit 1: 3 failed in 1.94s",
+            "regression test fails before the fix: OK"
+          ]
+        },
+        {
+          "check": "OCR failure modes and earlier failure modes",
+          "cmd": "python -m pytest -q tests/test_ocr.py tests/test_hardening.py tests/test_paper_extract.py",
+          "exit_code": 0,
+          "output_tail": [
+            "..............................                                           [100%]",
+            "30 passed in 14.35s"
+          ]
+        },
+        {
+          "check": "full test suite",
+          "cmd": "python -m pytest -q",
+          "exit_code": 0,
+          "output_tail": [
+            "........................................................................ [ 51%]",
+            "........................................................................ [ 77%]",
+            "................................................................         [100%]",
+            "280 passed in 106.95s (0:01:46)"
+          ]
+        },
+        {
+          "check": "lint",
+          "cmd": "python -m ruff check .",
+          "exit_code": 0,
+          "output_tail": [
+            "All checks passed!"
+          ]
+        },
+        {
+          "check": "types",
+          "cmd": "python -m mypy src/r2c evalkit data_gen tools",
+          "exit_code": 0,
+          "output_tail": [
+            "Success: no issues found in 54 source files"
+          ]
+        },
+        {
+          "check": "dev run v3-002 on golden v3: complete on committed code, narratives graded",
+          "cmd": "python tools/check_all.py --run-complete v3-002 --require-narratives",
+          "exit_code": 0,
+          "output_tail": [
+            "run v3-002: 72 dev cases, code d73d1768f2f3, gates PASS 5 FAIL 1 SKIPPED 0, cost $1.1267, narratives kept 257/257"
+          ]
+        },
+        {
+          "check": "dev run v3-002: every evaluation gate PASS",
+          "cmd": "python tools/check_all.py --gates-pass v3-002",
+          "exit_code": 1,
+          "output_tail": [
+            "run v3-002: gates {'PASS': 5, 'FAIL': 1, 'SKIPPED': 0}; not PASS: ['G6-provenance=FAIL']"
+          ]
+        }
+      ]
     }
   },
   "approvals": [

@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "hold-011-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "hold-011-r1|PCR00500568|1|charge",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "0.00",
+   "age_days": 46
+  },
+  "detail": "line charge missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "hold-011-r1",
+   "payer_name": "Harborview Workers Comp Trust (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "627.18",
+   "trace_number": "107676",
+   "payment_date": "2026-10-05"
+  }
+ },
+ "response_text": "{\"narrative\":\"The line charge on remittance hold-011-r1 (entity hold-011-r1|PCR00500568|1|charge, rule EX12-missing) is missing or unreadable, so the required field could not be extracted or its citation failed. The remittance is from Harborview Workers Comp Trust (fictional), trace number 107676, payment 627.18 by CHK dated 2026-10-05, in bundle hold-011-scan. The exception is 46 days old as of 2026-11-20, is marked REVIEW, and shows dollars at risk of 0.00. Next step: Find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "The line charge on remittance hold-011-r1 (entity hold-011-r1|PCR00500568|1|charge, rule EX12-missing) is missing or unreadable, so the required field could not be extracted or its citation failed. The remittance is from Harborview Workers Comp Trust (fictional), trace number 107676, payment 627.18 by CHK dated 2026-10-05, in bundle hold-011-scan. The exception is 46 days old as of 2026-11-20, is marked REVIEW, and shows dollars at risk of 0.00. Next step: Find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 897,
+ "output_tokens": 218,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZaY9ZJ8BAYxJgDnzGN",
+ "message_id": "msg_011ChUZaYDH7352gdznx5Txi",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"The line charge on remittance hold-011-r1 (entity hold-011-r1|PCR00500568|1|charge, rule EX12-missing) is missing or unreadable, so the required field could not be extracted or its citation failed. The remittance is from Harborview Workers Comp Trust (fictional), trace number 107676, payment 627.18 by CHK dated 2026-10-05, in bundle hold-011-scan. The exception is 46 days old as of 2026-11-20, is marked REVIEW, and shows dollars at risk of 0.00. Next step: Find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

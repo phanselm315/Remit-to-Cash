@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-021-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-021-r1|PCR00100872|dos_from",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "69.83",
+   "age_days": 243
+  },
+  "detail": "claim dos from missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-021-r1",
+   "payer_name": "Harborview Workers Comp Trust (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "69.83",
+   "trace_number": "107828",
+   "payment_date": "2026-03-22"
+  }
+ },
+ "response_text": "{\"narrative\":\"The claim date of service (dos_from) is missing or unreadable on remittance document dev-021-r1 for claim PCR00100872, so this exception (EX12-missing) was routed to REVIEW. The remittance is a check (CHK) from Harborview Workers Comp Trust (fictional) for 69.83, trace number 107828, dated 2026-03-22; as of 2026-11-20 the item is 243 days old with 69.83 at risk. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "The claim date of service (dos_from) is missing or unreadable on remittance document dev-021-r1 for claim PCR00100872, so this exception (EX12-missing) was routed to REVIEW. The remittance is a check (CHK) from Harborview Workers Comp Trust (fictional) for 69.83, trace number 107828, dated 2026-03-22; as of 2026-11-20 the item is 243 days old with 69.83 at risk. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 899,
+ "output_tokens": 183,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUYYJDjtSLN6JGtEeKKW",
+ "message_id": "msg_011ChUYYJJSXkQUDan8F9tMw",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"The claim date of service (dos_from) is missing or unreadable on remittance document dev-021-r1 for claim PCR00100872, so this exception (EX12-missing) was routed to REVIEW. The remittance is a check (CHK) from Harborview Workers Comp Trust (fictional) for 69.83, trace number 107828, dated 2026-03-22; as of 2026-11-20 the item is 243 days old with 69.83 at risk. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

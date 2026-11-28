@@ -141,6 +141,7 @@ def headline(rows: list[dict], spend: dict) -> str:
     out = [line("Holdout, single run", ho), line("Dev, release run", dev)]
     if "ocr_holdout" in by and "ocr_dev" in by:
         out = [
+            *([ocr_line("v3 dev, release candidate 3 (no holdout run)", by["v3_dev"])] if "v3_dev" in by else []),
             ocr_line("OCR v2 holdout, single run", by["ocr_holdout"]),
             ocr_line("OCR v2 dev, release candidate 2", by["ocr_dev"]),
             *[ln.replace("- **", "- **v1 ", 1) for ln in out],

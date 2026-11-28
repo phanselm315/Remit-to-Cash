@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-024",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX03",
+   "entity": "dev-024-r1|PCR00101004|2",
+   "rule_id": "EX03",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "144.00",
+   "age_days": 21
+  },
+  "detail": "denied, CARC 96",
+  "meaning": "Service line denied by the payer (non-threshold denial reason).",
+  "allowed_next_step": "Review the denial reason code and decide whether to correct and resubmit the line or write it off.",
+  "remittance": {
+   "doc_id": "dev-024-r1",
+   "payer_name": "Harborview Workers Comp Trust (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "359.74",
+   "trace_number": "107651",
+   "payment_date": "2026-10-30"
+  }
+ },
+ "response_text": "{\"narrative\":\"A service line on remittance dev-024-r1 from Harborview Workers Comp Trust (fictional) was denied with CARC 96, a non-threshold denial reason, and the exception (EX03, entity dev-024-r1|PCR00101004|2) is at REVIEW with 144.00 at risk. The remittance carries trace number 107651, paid by check (CHK) on 2026-10-30 in the amount of 359.74, and as of 2026-11-20 the item is 21 days old. Next step: review the denial reason code and decide whether to correct and resubmit the line or write it off.\"}",
+ "parsed": {
+  "narrative": "A service line on remittance dev-024-r1 from Harborview Workers Comp Trust (fictional) was denied with CARC 96, a non-threshold denial reason, and the exception (EX03, entity dev-024-r1|PCR00101004|2) is at REVIEW with 144.00 at risk. The remittance carries trace number 107651, paid by check (CHK) on 2026-10-30 in the amount of 359.74, and as of 2026-11-20 the item is 21 days old. Next step: review the denial reason code and decide whether to correct and resubmit the line or write it off."
+ },
+ "input_tokens": 892,
+ "output_tokens": 202,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUYkFX6sXDMhy1JExFMB",
+ "message_id": "msg_011ChUYkFc3wtJiy1aQK9vXK",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"A service line on remittance dev-024-r1 from Harborview Workers Comp Trust (fictional) was denied with CARC 96, a non-threshold denial reason, and the exception (EX03, entity dev-024-r1|PCR00101004|2) is at REVIEW with 144.00 at risk. The remittance carries trace number 107651, paid by check (CHK) on 2026-10-30 in the amount of 359.74, and as of 2026-11-20 the item is 21 days old. Next step: review the denial reason code and decide whether to correct and resubmit the line or write it off.\"}"
+}

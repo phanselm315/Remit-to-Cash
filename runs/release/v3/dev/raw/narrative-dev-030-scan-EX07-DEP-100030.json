@@ -1,0 +1,31 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-030-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX07",
+   "entity": "DEP-100030",
+   "rule_id": "6.3.4",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "546.15",
+   "age_days": 42
+  },
+  "detail": "unapplied cash: no remittance for this deposit",
+  "meaning": "Bank deposit with no remittance (unapplied cash).",
+  "allowed_next_step": "Identify the remittance this deposit pays; until then the cash stays unapplied."
+ },
+ "response_text": "{\"narrative\":\"Deposit DEP-100030 is unapplied cash: the bank deposit has no remittance matched to it (exception type EX07, rule 6.3.4). It is 42 days old as of 2026-11-20, with 546.15 at risk, and its disposition is REVIEW. Next step: identify the remittance this deposit pays; until then the cash stays unapplied.\"}",
+ "parsed": {
+  "narrative": "Deposit DEP-100030 is unapplied cash: the bank deposit has no remittance matched to it (exception type EX07, rule 6.3.4). It is 42 days old as of 2026-11-20, with 546.15 at risk, and its disposition is REVIEW. Next step: identify the remittance this deposit pays; until then the cash stays unapplied."
+ },
+ "input_tokens": 781,
+ "output_tokens": 129,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZT9kiyC8TiB6iFW5HA",
+ "message_id": "msg_011ChUZT9qgnYTMvTZrf4M2W",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"Deposit DEP-100030 is unapplied cash: the bank deposit has no remittance matched to it (exception type EX07, rule 6.3.4). It is 42 days old as of 2026-11-20, with 546.15 at risk, and its disposition is REVIEW. Next step: identify the remittance this deposit pays; until then the cash stays unapplied.\"}"
+}

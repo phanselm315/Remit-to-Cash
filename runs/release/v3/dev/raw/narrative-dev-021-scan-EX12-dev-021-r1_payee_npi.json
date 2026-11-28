@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-021-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-021-r1|payee_npi",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "69.83",
+   "age_days": 243
+  },
+  "detail": "payee npi missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-021-r1",
+   "payer_name": "Harborview Workers Comp Trust (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "69.83",
+   "trace_number": "107828",
+   "payment_date": "2026-03-22"
+  }
+ },
+ "response_text": "{\"narrative\":\"The payee NPI on remittance dev-021-r1 is missing or unreadable, so the required field could not be confirmed on the document or its extraction citation failed. The remittance is from Harborview Workers Comp Trust (fictional), check trace number 107828 dated 2026-03-22 for 69.83, and the exception has been open 243 days as of 2026-11-20 with 69.83 at risk. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "The payee NPI on remittance dev-021-r1 is missing or unreadable, so the required field could not be confirmed on the document or its extraction citation failed. The remittance is from Harborview Workers Comp Trust (fictional), check trace number 107828 dated 2026-03-22 for 69.83, and the exception has been open 243 days as of 2026-11-20 with 69.83 at risk. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 892,
+ "output_tokens": 166,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUYYSb2Bra6Ftw6M3TUY",
+ "message_id": "msg_011ChUYYSejnV17LmsymiXUc",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"The payee NPI on remittance dev-021-r1 is missing or unreadable, so the required field could not be confirmed on the document or its extraction citation failed. The remittance is from Harborview Workers Comp Trust (fictional), check trace number 107828 dated 2026-03-22 for 69.83, and the exception has been open 243 days as of 2026-11-20 with 69.83 at risk. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

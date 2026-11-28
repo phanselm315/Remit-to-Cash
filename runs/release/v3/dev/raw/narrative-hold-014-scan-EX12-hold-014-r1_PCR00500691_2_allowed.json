@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "hold-014-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "hold-014-r1|PCR00500691|2|allowed",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "156.00",
+   "age_days": null
+  },
+  "detail": "allowed amount missing",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "hold-014-r1",
+   "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "407.30",
+   "trace_number": null,
+   "payment_date": null
+  }
+ },
+ "response_text": "{\"narrative\":\"A required field is missing on remittance hold-014-r1 from Pinecrest Auto Casualty Mutual (fictional): the allowed amount is missing, or its extraction citation failed (exception EX12, rule EX12-missing, entity hold-014-r1|PCR00500691|2|allowed). The remittance shows a check payment of 407.30, with no payment date or trace number on file, and 156.00 is at risk as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "A required field is missing on remittance hold-014-r1 from Pinecrest Auto Casualty Mutual (fictional): the allowed amount is missing, or its extraction citation failed (exception EX12, rule EX12-missing, entity hold-014-r1|PCR00500691|2|allowed). The remittance shows a check payment of 407.30, with no payment date or trace number on file, and 156.00 is at risk as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 889,
+ "output_tokens": 183,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZpQ4XkudqEwWXtK6tA",
+ "message_id": "msg_011ChUZpQDxCM5wZdicaUPMx",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"A required field is missing on remittance hold-014-r1 from Pinecrest Auto Casualty Mutual (fictional): the allowed amount is missing, or its extraction citation failed (exception EX12, rule EX12-missing, entity hold-014-r1|PCR00500691|2|allowed). The remittance shows a check payment of 407.30, with no payment date or trace number on file, and 156.00 is at risk as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

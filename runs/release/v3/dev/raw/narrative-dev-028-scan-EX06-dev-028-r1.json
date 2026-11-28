@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-028-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX06",
+   "entity": "dev-028-r1",
+   "rule_id": "6.3.3",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "139.95",
+   "age_days": 22
+  },
+  "detail": "no deposit inside the window",
+  "meaning": "Remittance payment with no bank deposit after the matching window closed.",
+  "allowed_next_step": "Look for the deposit in the bank records; if it has not arrived, follow up with the payer.",
+  "remittance": {
+   "doc_id": "dev-028-r1",
+   "payer_name": "Silverline Senior Advantage Plan",
+   "payment_method": "CHK",
+   "payment_amount": "139.95",
+   "trace_number": "1077022",
+   "payment_date": "2026-10-29"
+  }
+ },
+ "response_text": "{\"narrative\":\"Remittance dev-028-r1 from Silverline Senior Advantage Plan shows a check payment (CHK) of 139.95 dated 2026-10-29 with trace number 1077022, but no bank deposit appeared inside the matching window. As of 2026-11-20 the item is 22 days old, with 139.95 at risk, and it is flagged EX06 under rule 6.3.3 for review. Next step: look for the deposit in the bank records; if it has not arrived, follow up with the payer.\"}",
+ "parsed": {
+  "narrative": "Remittance dev-028-r1 from Silverline Senior Advantage Plan shows a check payment (CHK) of 139.95 dated 2026-10-29 with trace number 1077022, but no bank deposit appeared inside the matching window. As of 2026-11-20 the item is 22 days old, with 139.95 at risk, and it is flagged EX06 under rule 6.3.3 for review. Next step: look for the deposit in the bank records; if it has not arrived, follow up with the payer."
+ },
+ "input_tokens": 887,
+ "output_tokens": 174,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZHT8DpK3c4oEux9MyN",
+ "message_id": "msg_011ChUZHTCSLX4bQJGThvNh6",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"Remittance dev-028-r1 from Silverline Senior Advantage Plan shows a check payment (CHK) of 139.95 dated 2026-10-29 with trace number 1077022, but no bank deposit appeared inside the matching window. As of 2026-11-20 the item is 22 days old, with 139.95 at risk, and it is flagged EX06 under rule 6.3.3 for review. Next step: look for the deposit in the bank records; if it has not arrived, follow up with the payer.\"}"
+}

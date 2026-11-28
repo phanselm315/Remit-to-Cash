@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "hold-012-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX06",
+   "entity": "hold-012-r2",
+   "rule_id": "6.3.3",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "223.27",
+   "age_days": 43
+  },
+  "detail": "no deposit inside the window",
+  "meaning": "Remittance payment with no bank deposit after the matching window closed.",
+  "allowed_next_step": "Look for the deposit in the bank records; if it has not arrived, follow up with the payer.",
+  "remittance": {
+   "doc_id": "hold-012-r2",
+   "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "223.27",
+   "trace_number": "107743",
+   "payment_date": "2026-10-08"
+  }
+ },
+ "response_text": "{\"narrative\":\"Remittance hold-012-r2 from Pinecrest Auto Casualty Mutual (fictional) shows a check payment, trace number 107743, but no bank deposit was found inside the matching window, which has now closed. The remittance is for 223.27 with a payment date of 2026-10-08, and as of 2026-11-20 the exception is 43 days old with 223.27 at risk (rule 6.3.3, type EX06, bundle hold-012-scan). Next step: look for the deposit in the bank records; if it has not arrived, follow up with the payer.\"}",
+ "parsed": {
+  "narrative": "Remittance hold-012-r2 from Pinecrest Auto Casualty Mutual (fictional) shows a check payment, trace number 107743, but no bank deposit was found inside the matching window, which has now closed. The remittance is for 223.27 with a payment date of 2026-10-08, and as of 2026-11-20 the exception is 43 days old with 223.27 at risk (rule 6.3.3, type EX06, bundle hold-012-scan). Next step: look for the deposit in the bank records; if it has not arrived, follow up with the payer."
+ },
+ "input_tokens": 894,
+ "output_tokens": 193,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZfyRDumLZ5rrj9qZ8n",
+ "message_id": "msg_011ChUZfyUhRAMndeKuBndD1",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"Remittance hold-012-r2 from Pinecrest Auto Casualty Mutual (fictional) shows a check payment, trace number 107743, but no bank deposit was found inside the matching window, which has now closed. The remittance is for 223.27 with a payment date of 2026-10-08, and as of 2026-11-20 the exception is 43 days old with 223.27 at risk (rule 6.3.3, type EX06, bundle hold-012-scan). Next step: look for the deposit in the bank records; if it has not arrived, follow up with the payer.\"}"
+}

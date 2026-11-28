@@ -62,5 +62,25 @@
     "label": "OCR v2 holdout, single run",
     "change": "none: the v2 holdout (new seed, 9 scanned twins), run once on release candidate 2",
     "scorecard": "runs/release/v2/holdout/scorecard.json"
+  },
+  {
+    "key": "v3_base",
+    "label": "v3 baseline (rc2 code)",
+    "change": "golden v3: the spent v2 holdout moves into dev; release candidate 2 code unchanged",
+    "scorecard": "runs/release/history/v3-000/scorecard.json"
+  },
+  {
+    "key": "v3_fixes",
+    "label": "v3, four fixes",
+    "change": "OCR-misread identifiers repaired and held to one ledger claim; blank amount column marked; masked amounts read a second time; positional key for unreadable claim numbers (D-037)",
+    "regression": "tests/test_regression_id_repair.py",
+    "scorecard": "runs/release/history/v3-001/scorecard.json"
+  },
+  {
+    "key": "v3_dev",
+    "label": "v3 release candidate 3, dev (blocked by G6 by design, no holdout)",
+    "change": "identifiers read below the cutoff recovered when only look-alike letters are wrong (D-038); a value whose cite fails stays visible and blocks its item",
+    "regression": "tests/test_regression_masked_id.py",
+    "scorecard": "runs/release/v3/dev/scorecard.json"
   }
 ]

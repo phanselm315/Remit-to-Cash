@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-025-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-025-r1|PCR00101005|2|allowed",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "104.00",
+   "age_days": 25
+  },
+  "detail": "allowed amount missing",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-025-r1",
+   "payer_name": "Harborview Workers Comp Trust (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "466.26",
+   "trace_number": null,
+   "payment_date": "2026-10-26"
+  }
+ },
+ "response_text": "{\"narrative\":\"The allowed amount is missing for this item, so a required field is absent from the document or its extraction citation failed (exception type EX12, rule EX12-missing). The entity is dev-025-r1|PCR00101005|2|allowed on remittance dev-025-r1 from Harborview Workers Comp Trust (fictional), paid by check on 2026-10-26 for 466.26, with 104.00 at risk; the exception is 25 days old as of 2026-11-20 and has no trace number on file. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "The allowed amount is missing for this item, so a required field is absent from the document or its extraction citation failed (exception type EX12, rule EX12-missing). The entity is dev-025-r1|PCR00101005|2|allowed on remittance dev-025-r1 from Harborview Workers Comp Trust (fictional), paid by check on 2026-10-26 for 466.26, with 104.00 at risk; the exception is 25 days old as of 2026-11-20 and has no trace number on file. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 892,
+ "output_tokens": 197,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUYqaV1XMSLS2KNTSRY3",
+ "message_id": "msg_011ChUYqaZUYGU6Vd5cnf2rz",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"The allowed amount is missing for this item, so a required field is absent from the document or its extraction citation failed (exception type EX12, rule EX12-missing). The entity is dev-025-r1|PCR00101005|2|allowed on remittance dev-025-r1 from Harborview Workers Comp Trust (fictional), paid by check on 2026-10-26 for 466.26, with 104.00 at risk; the exception is 25 days old as of 2026-11-20 and has no trace number on file. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

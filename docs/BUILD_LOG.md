@@ -296,3 +296,22 @@ Tuning record: [`docs/OCR_V2_TUNING.md`](./OCR_V2_TUNING.md).
   - The holdout gates are 3 PASS / 3 FAIL (G3, G4, G6), with no false AUTO_CLEARs. Release candidate 2 does not meet
     the release gate.
 - **Provenance fix:** run manifests now record the code at run start, and a tree changed mid-run marks the run dirty.
+
+## v3: release candidate 3, 2026-11-28
+
+Not yet a PR; branch `v3`. Plan: [`docs/V3_PLAN.md`](./V3_PLAN.md). Results: [`docs/V3_RESULTS.md`](./V3_RESULTS.md).
+
+- **D-037:**
+  - Golden set v3: the spent v2 holdout moves into dev with identical inputs and expected outputs. A fresh holdout is
+    generated, with its own seed and id range.
+  - Four fixes, each with a test that fails before it: identifier repair, gap markers for blank columns, a second
+    read for masked amounts, and a positional key for unreadable claim numbers.
+  - Peter's rule: a repaired identifier must match exactly one ledger claim, or the item is BLOCKed.
+- **D-038:**
+  - Option A: identifiers read below the cutoff are recovered when only look-alike letters are wrong.
+  - Option B, blanking values whose cite fails, is declined.
+  - No v3 holdout run.
+- **Dev runs:** v3-000 is the baseline on the rc2 code, v3-001 adds the four fixes, v3-002 adds option A. v3-002
+  passes G1 to G5. G6 fails by design, and there are no false AUTO_CLEARs.
+- **Phase v3-6:** recorded in `BUILD_STATE.json` with its check results. It cannot pass while G6 fails, which is the
+  decision written up here.

@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "hold-011-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "hold-011-r1|PCR00500520|3|paid",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "96.00",
+   "age_days": 46
+  },
+  "detail": "line paid missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "hold-011-r1",
+   "payer_name": "Harborview Workers Comp Trust (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "627.18",
+   "trace_number": "107676",
+   "payment_date": "2026-10-05"
+  }
+ },
+ "response_text": "{\"narrative\":\"On remittance hold-011-r1 from Harborview Workers Comp Trust (fictional), the paid value for line 3 of PCR00500520 is missing or unreadable, so the exception EX12-missing was raised for review. The remittance is check 107676 dated 2026-10-05 for 627.18, and the exception has 96.00 at risk and is 46 days old as of 2026-11-20. Next step: Find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "On remittance hold-011-r1 from Harborview Workers Comp Trust (fictional), the paid value for line 3 of PCR00500520 is missing or unreadable, so the exception EX12-missing was raised for review. The remittance is check 107676 dated 2026-10-05 for 627.18, and the exception has 96.00 at risk and is 46 days old as of 2026-11-20. Next step: Find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 897,
+ "output_tokens": 166,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZaQyxHUBARNTUTGymc",
+ "message_id": "msg_011ChUZaR3BCrMsoyYwUFZHh",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"On remittance hold-011-r1 from Harborview Workers Comp Trust (fictional), the paid value for line 3 of PCR00500520 is missing or unreadable, so the exception EX12-missing was raised for review. The remittance is check 107676 dated 2026-10-05 for 627.18, and the exception has 96.00 at risk and is 46 days old as of 2026-11-20. Next step: Find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

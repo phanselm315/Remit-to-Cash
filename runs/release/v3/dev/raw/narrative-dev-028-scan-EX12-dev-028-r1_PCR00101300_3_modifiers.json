@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-028-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-028-r1|PCR00101300|3|modifiers",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "156.00",
+   "age_days": 22
+  },
+  "detail": "line modifiers missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-028-r1",
+   "payer_name": "Silverline Senior Advantage Plan",
+   "payment_method": "CHK",
+   "payment_amount": "139.95",
+   "trace_number": "1077022",
+   "payment_date": "2026-10-29"
+  }
+ },
+ "response_text": "{\"narrative\":\"Line modifiers are missing or unreadable on remittance dev-028-r1 from Silverline Senior Advantage Plan, so a required field is absent or its extraction citation failed (exception EX12, rule EX12-missing, entity dev-028-r1|PCR00101300|3|modifiers). The remittance shows a check (CHK) payment of 139.95 dated 2026-10-29 with trace number 1077022, and the exception has 156.00 at risk and is 22 days old as of 2026-11-20, with disposition REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "Line modifiers are missing or unreadable on remittance dev-028-r1 from Silverline Senior Advantage Plan, so a required field is absent or its extraction citation failed (exception EX12, rule EX12-missing, entity dev-028-r1|PCR00101300|3|modifiers). The remittance shows a check (CHK) payment of 139.95 dated 2026-10-29 with trace number 1077022, and the exception has 156.00 at risk and is 22 days old as of 2026-11-20, with disposition REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 898,
+ "output_tokens": 214,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZJ2qVt1yJCRU64yMxQ",
+ "message_id": "msg_011ChUZJ2tiWV7AqbcsSCXNK",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"Line modifiers are missing or unreadable on remittance dev-028-r1 from Silverline Senior Advantage Plan, so a required field is absent or its extraction citation failed (exception EX12, rule EX12-missing, entity dev-028-r1|PCR00101300|3|modifiers). The remittance shows a check (CHK) payment of 139.95 dated 2026-10-29 with trace number 1077022, and the exception has 156.00 at risk and is 22 days old as of 2026-11-20, with disposition REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

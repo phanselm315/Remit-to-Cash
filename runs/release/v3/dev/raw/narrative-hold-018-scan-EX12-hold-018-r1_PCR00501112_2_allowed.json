@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "hold-018-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "hold-018-r1|PCR00501112|2|allowed",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "52.00",
+   "age_days": 46
+  },
+  "detail": "allowed amount missing",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "hold-018-r1",
+   "payer_name": "Harborview Workers Comp Trust (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "606.52",
+   "trace_number": "107857",
+   "payment_date": "2026-10-05"
+  }
+ },
+ "response_text": "{\"narrative\":\"The allowed amount is missing on remittance hold-018-r1 from Harborview Workers Comp Trust (fictional), or its extraction citation failed (exception EX12, rule EX12-missing, entity hold-018-r1|PCR00501112|2|allowed). The remittance shows payment 606.52 by CHK dated 2026-10-05, trace number 107857, with 52.00 at risk. As of 2026-11-20 the item is 46 days old and in REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "The allowed amount is missing on remittance hold-018-r1 from Harborview Workers Comp Trust (fictional), or its extraction citation failed (exception EX12, rule EX12-missing, entity hold-018-r1|PCR00501112|2|allowed). The remittance shows payment 606.52 by CHK dated 2026-10-05, trace number 107857, with 52.00 at risk. As of 2026-11-20 the item is 46 days old and in REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 895,
+ "output_tokens": 194,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUaCcai518eavPG2HrDa",
+ "message_id": "msg_011ChUaCceBFfVc6vjNRH7fS",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"The allowed amount is missing on remittance hold-018-r1 from Harborview Workers Comp Trust (fictional), or its extraction citation failed (exception EX12, rule EX12-missing, entity hold-018-r1|PCR00501112|2|allowed). The remittance shows payment 606.52 by CHK dated 2026-10-05, trace number 107857, with 52.00 at risk. As of 2026-11-20 the item is 46 days old and in REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "hold-003",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX03",
+   "entity": "hold-003-r1|PCR00500133|1",
+   "rule_id": "EX03",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "96.00",
+   "age_days": 25
+  },
+  "detail": "denied, CARC 50",
+  "meaning": "Service line denied by the payer (non-threshold denial reason).",
+  "allowed_next_step": "Review the denial reason code and decide whether to correct and resubmit the line or write it off.",
+  "remittance": {
+   "doc_id": "hold-003-r1",
+   "payer_name": "Great Plains Care Alliance (fictional)",
+   "payment_method": "EFT",
+   "payment_amount": "177.53",
+   "trace_number": "391984836320",
+   "payment_date": "2026-10-26"
+  }
+ },
+ "response_text": "{\"narrative\":\"A service line was denied by the payer with CARC 50, a non-threshold denial reason, on remittance hold-003-r1 from Great Plains Care Alliance (fictional). The entity is hold-003-r1|PCR00500133|1, with 96.00 at risk; the remittance was an EFT of 177.53 dated 2026-10-26, trace number 391984836320, and the item is 25 days old as of 2026-11-20. Next step: Review the denial reason code and decide whether to correct and resubmit the line or write it off.\"}",
+ "parsed": {
+  "narrative": "A service line was denied by the payer with CARC 50, a non-threshold denial reason, on remittance hold-003-r1 from Great Plains Care Alliance (fictional). The entity is hold-003-r1|PCR00500133|1, with 96.00 at risk; the remittance was an EFT of 177.53 dated 2026-10-26, trace number 391984836320, and the item is 25 days old as of 2026-11-20. Next step: Review the denial reason code and decide whether to correct and resubmit the line or write it off."
+ },
+ "input_tokens": 892,
+ "output_tokens": 183,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZThMkeSb6KCWRHqU6e",
+ "message_id": "msg_011ChUZThQyga8RGm1JDQKZ2",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"A service line was denied by the payer with CARC 50, a non-threshold denial reason, on remittance hold-003-r1 from Great Plains Care Alliance (fictional). The entity is hold-003-r1|PCR00500133|1, with 96.00 at risk; the remittance was an EFT of 177.53 dated 2026-10-26, trace number 391984836320, and the item is 25 days old as of 2026-11-20. Next step: Review the denial reason code and decide whether to correct and resubmit the line or write it off.\"}"
+}

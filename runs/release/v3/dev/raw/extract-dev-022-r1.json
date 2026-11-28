@@ -1,0 +1,228 @@
+{
+ "step": "extract",
+ "doc_id": "dev-022-r1",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_sha256": "523895efe63515fb64e816613860975abfb3bd7c0d475808a21cd4dec7919466",
+ "input_tokens": 3850,
+ "output_tokens": 1923,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "cost_usd": 0.0013465,
+ "latency_s": 6.809,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUYZBp3XHZDQoBbFCR9x",
+ "message_id": "msg_011ChUYZBsWsiBFp91RRtH4G",
+ "served_model": "claude-haiku-5-5",
+ "input_text": "Document dev-022-r1.pdf, 1 page(s). Text layer:\n\n=== page 1 ===\nL1: Pinecrest Auto Casualty Mutual (fictional)\nL2: Provider Remittance Advice / Explanation of Benefits\nL3: SYNTHETIC DOCUMENT - FICTIONAL PAYER AND PROVIDER - NOT A REAL REMITTANCE\nL4: Payee: Brightfield Movement Clinic (fictional)\nL5: Payee NPI: 1094929139\nL6: Check number: 107597\nL7: Check date: 10/21/2026\nL8: Payment method: CHECK\nL9: Patient account: PATIENT-0050 Patient control no: CLM-100050 Payer claim no: PCR00100902\nL10: Status: PAID Service date: 10/06/2026\nL11: DOS CPT MOD UNITS BILLED ALLOWED PAID ADJUSTMENTS (GRP-CARC AMT)\nL12: 10/06/2026 97112 GP 1 48.00 38.95 38.95 CO-45 9.05\nL13: 10/06/2026 97530 GP 3 156.00 126.59 126.59 CO-45 29.41\nL14: 10/06/2026 97110 GP 3 135.00 109.55 109.55 CO-45 25.45\nL15: Claim totals Billed 339.00 Paid 275.09 Patient resp 0.00\nL16: Total payment: $275.09\nL17: Page 1 - end of remittance",
+ "response_text": "{\"payer_name\":{\"value\":\"Pinecrest Auto Casualty Mutual (fictional)\",\"line\":1,\"quote\":\"Pinecrest Auto Casualty Mutual (fictional)\"},\"payee_npi\":{\"value\":\"1094929139\",\"line\":5,\"quote\":\"Payee NPI: 1094929139\"},\"payment_method\":{\"value\":\"CHK\",\"line\":8,\"quote\":\"Payment method: CHECK\"},\"payment_amount\":{\"value\":\"275.09\",\"line\":16,\"quote\":\"Total payment: $275.09\"},\"trace_number\":{\"value\":\"107597\",\"line\":6,\"quote\":\"Check number: 107597\"},\"payment_date\":{\"value\":\"2026-10-21\",\"line\":7,\"quote\":\"Check date: 10/21/2026\"},\"claims\":[{\"payer_claim_ref\":{\"value\":\"PCR00100902\",\"line\":9,\"quote\":\"Payer claim no: PCR00100902\"},\"patient_ctrl_no\":{\"value\":\"CLM-100050\",\"line\":9,\"quote\":\"Patient control no: CLM-100050\"},\"patient_acct\":{\"value\":\"PATIENT-0050\",\"line\":9,\"quote\":\"Patient account: PATIENT-0050\"},\"status\":{\"value\":\"paid\",\"line\":10,\"quote\":\"Status: PAID\"},\"dos_from\":{\"value\":\"2026-10-06\",\"line\":10,\"quote\":\"Service date: 10/06/2026\"},\"charge\":{\"value\":\"339.00\",\"line\":15,\"quote\":\"Billed 339.00\"},\"paid\":{\"value\":\"275.09\",\"line\":15,\"quote\":\"Paid 275.09\"},\"patient_resp\":{\"value\":\"0.00\",\"line\":15,\"quote\":\"Patient resp 0.00\"},\"claim_adjustments\":[],\"lines\":[{\"cpt\":{\"value\":\"97112\",\"line\":12,\"quote\":\"97112\"},\"modifiers\":{\"value\":\"GP\",\"line\":12,\"quote\":\"GP\"},\"units\":{\"value\":\"1\",\"line\":12,\"quote\":\"1\"},\"charge\":{\"value\":\"48.00\",\"line\":12,\"quote\":\"48.00\"},\"allowed\":{\"value\":\"38.95\",\"line\":12,\"quote\":\"38.95\"},\"paid\":{\"value\":\"38.95\",\"line\":12,\"quote\":\"38.95\"},\"adjustments\":[{\"group\":\"CO\",\"carc\":\"45\",\"amount\":{\"value\":\"9.05\",\"line\":12,\"quote\":\"9.05\"}}]},{\"cpt\":{\"value\":\"97530\",\"line\":13,\"quote\":\"97530\"},\"modifiers\":{\"value\":\"GP\",\"line\":13,\"quote\":\"GP\"},\"units\":{\"value\":\"3\",\"line\":13,\"quote\":\"3\"},\"charge\":{\"value\":\"156.00\",\"line\":13,\"quote\":\"156.00\"},\"allowed\":{\"value\":\"126.59\",\"line\":13,\"quote\":\"126.59\"},\"paid\":{\"value\":\"126.59\",\"line\":13,\"quote\":\"126.59\"},\"adjustments\":[{\"group\":\"CO\",\"carc\":\"45\",\"amount\":{\"value\":\"29.41\",\"line\":13,\"quote\":\"29.41\"}}]},{\"cpt\":{\"value\":\"97110\",\"line\":14,\"quote\":\"97110\"},\"modifiers\":{\"value\":\"GP\",\"line\":14,\"quote\":\"GP\"},\"units\":{\"value\":\"3\",\"line\":14,\"quote\":\"3\"},\"charge\":{\"value\":\"135.00\",\"line\":14,\"quote\":\"135.00\"},\"allowed\":{\"value\":\"109.55\",\"line\":14,\"quote\":\"109.55\"},\"paid\":{\"value\":\"109.55\",\"line\":14,\"quote\":\"109.55\"},\"adjustments\":[{\"group\":\"CO\",\"carc\":\"45\",\"amount\":{\"value\":\"25.45\",\"line\":14,\"quote\":\"25.45\"}}]}]}],\"provider_adjustments\":[]}",
+ "parsed": {
+  "payer_name": {
+   "value": "Pinecrest Auto Casualty Mutual (fictional)",
+   "line": 1,
+   "quote": "Pinecrest Auto Casualty Mutual (fictional)"
+  },
+  "payee_npi": {
+   "value": "1094929139",
+   "line": 5,
+   "quote": "Payee NPI: 1094929139"
+  },
+  "payment_method": {
+   "value": "CHK",
+   "line": 8,
+   "quote": "Payment method: CHECK"
+  },
+  "payment_amount": {
+   "value": "275.09",
+   "line": 16,
+   "quote": "Total payment: $275.09"
+  },
+  "trace_number": {
+   "value": "107597",
+   "line": 6,
+   "quote": "Check number: 107597"
+  },
+  "payment_date": {
+   "value": "2026-10-21",
+   "line": 7,
+   "quote": "Check date: 10/21/2026"
+  },
+  "claims": [
+   {
+    "payer_claim_ref": {
+     "value": "PCR00100902",
+     "line": 9,
+     "quote": "Payer claim no: PCR00100902"
+    },
+    "patient_ctrl_no": {
+     "value": "CLM-100050",
+     "line": 9,
+     "quote": "Patient control no: CLM-100050"
+    },
+    "patient_acct": {
+     "value": "PATIENT-0050",
+     "line": 9,
+     "quote": "Patient account: PATIENT-0050"
+    },
+    "status": {
+     "value": "paid",
+     "line": 10,
+     "quote": "Status: PAID"
+    },
+    "dos_from": {
+     "value": "2026-10-06",
+     "line": 10,
+     "quote": "Service date: 10/06/2026"
+    },
+    "charge": {
+     "value": "339.00",
+     "line": 15,
+     "quote": "Billed 339.00"
+    },
+    "paid": {
+     "value": "275.09",
+     "line": 15,
+     "quote": "Paid 275.09"
+    },
+    "patient_resp": {
+     "value": "0.00",
+     "line": 15,
+     "quote": "Patient resp 0.00"
+    },
+    "claim_adjustments": [],
+    "lines": [
+     {
+      "cpt": {
+       "value": "97112",
+       "line": 12,
+       "quote": "97112"
+      },
+      "modifiers": {
+       "value": "GP",
+       "line": 12,
+       "quote": "GP"
+      },
+      "units": {
+       "value": "1",
+       "line": 12,
+       "quote": "1"
+      },
+      "charge": {
+       "value": "48.00",
+       "line": 12,
+       "quote": "48.00"
+      },
+      "allowed": {
+       "value": "38.95",
+       "line": 12,
+       "quote": "38.95"
+      },
+      "paid": {
+       "value": "38.95",
+       "line": 12,
+       "quote": "38.95"
+      },
+      "adjustments": [
+       {
+        "group": "CO",
+        "carc": "45",
+        "amount": {
+         "value": "9.05",
+         "line": 12,
+         "quote": "9.05"
+        }
+       }
+      ]
+     },
+     {
+      "cpt": {
+       "value": "97530",
+       "line": 13,
+       "quote": "97530"
+      },
+      "modifiers": {
+       "value": "GP",
+       "line": 13,
+       "quote": "GP"
+      },
+      "units": {
+       "value": "3",
+       "line": 13,
+       "quote": "3"
+      },
+      "charge": {
+       "value": "156.00",
+       "line": 13,
+       "quote": "156.00"
+      },
+      "allowed": {
+       "value": "126.59",
+       "line": 13,
+       "quote": "126.59"
+      },
+      "paid": {
+       "value": "126.59",
+       "line": 13,
+       "quote": "126.59"
+      },
+      "adjustments": [
+       {
+        "group": "CO",
+        "carc": "45",
+        "amount": {
+         "value": "29.41",
+         "line": 13,
+         "quote": "29.41"
+        }
+       }
+      ]
+     },
+     {
+      "cpt": {
+       "value": "97110",
+       "line": 14,
+       "quote": "97110"
+      },
+      "modifiers": {
+       "value": "GP",
+       "line": 14,
+       "quote": "GP"
+      },
+      "units": {
+       "value": "3",
+       "line": 14,
+       "quote": "3"
+      },
+      "charge": {
+       "value": "135.00",
+       "line": 14,
+       "quote": "135.00"
+      },
+      "allowed": {
+       "value": "109.55",
+       "line": 14,
+       "quote": "109.55"
+      },
+      "paid": {
+       "value": "109.55",
+       "line": 14,
+       "quote": "109.55"
+      },
+      "adjustments": [
+       {
+        "group": "CO",
+        "carc": "45",
+        "amount": {
+         "value": "25.45",
+         "line": 14,
+         "quote": "25.45"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "provider_adjustments": []
+ }
+}

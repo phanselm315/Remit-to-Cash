@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "hold-010-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "hold-010-r1|PCR00500479|1|units",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "160.00",
+   "age_days": 21
+  },
+  "detail": "line units missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "hold-010-r1",
+   "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "468.46",
+   "trace_number": "107659",
+   "payment_date": "2026-10-30"
+  }
+ },
+ "response_text": "{\"narrative\":\"On remittance hold-010-r1 from Pinecrest Auto Casualty Mutual (fictional), the line units are missing or unreadable, so the required field is absent or its extraction citation failed (rule EX12-missing, entity hold-010-r1|PCR00500479|1|units). The remittance is check 107659 dated 2026-10-30 for 468.46, and this exception has 160.00 at risk and is 21 days old as of 2026-11-20, with disposition REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "On remittance hold-010-r1 from Pinecrest Auto Casualty Mutual (fictional), the line units are missing or unreadable, so the required field is absent or its extraction citation failed (rule EX12-missing, entity hold-010-r1|PCR00500479|1|units). The remittance is check 107659 dated 2026-10-30 for 468.46, and this exception has 160.00 at risk and is 21 days old as of 2026-11-20, with disposition REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 899,
+ "output_tokens": 196,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZWvAWid3dtcQqFZphd",
+ "message_id": "msg_011ChUZWvEEuK7G37aH38zQK",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"On remittance hold-010-r1 from Pinecrest Auto Casualty Mutual (fictional), the line units are missing or unreadable, so the required field is absent or its extraction citation failed (rule EX12-missing, entity hold-010-r1|PCR00500479|1|units). The remittance is check 107659 dated 2026-10-30 for 468.46, and this exception has 160.00 at risk and is 21 days old as of 2026-11-20, with disposition REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

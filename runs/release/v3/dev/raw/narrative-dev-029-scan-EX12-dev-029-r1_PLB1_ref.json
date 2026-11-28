@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-029-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-029-r1|PLB1|ref",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "480.10",
+   "age_days": 39
+  },
+  "detail": "provider adjustment ref missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-029-r1",
+   "payer_name": "Harborview Workers Comp Trust (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "480.10",
+   "trace_number": "107727",
+   "payment_date": "2026-10-12"
+  }
+ },
+ "response_text": "{\"narrative\":\"On remittance dev-029-r1 from Harborview Workers Comp Trust (fictional), the provider adjustment reference (PLB1 ref) is missing or unreadable, so the required field is absent or its extraction citation failed. The remittance is a check (CHK) payment of 480.10 dated 2026-10-12 with trace number 107727, and the exception has been open 39 days as of 2026-11-20 with 480.10 at risk under rule EX12-missing. Find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "On remittance dev-029-r1 from Harborview Workers Comp Trust (fictional), the provider adjustment reference (PLB1 ref) is missing or unreadable, so the required field is absent or its extraction citation failed. The remittance is a check (CHK) payment of 480.10 dated 2026-10-12 with trace number 107727, and the exception has been open 39 days as of 2026-11-20 with 480.10 at risk under rule EX12-missing. Find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 898,
+ "output_tokens": 186,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZPmEoJ8dFKwMxS6ASx",
+ "message_id": "msg_011ChUZPmJmR9Hi2MKoiML3y",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"On remittance dev-029-r1 from Harborview Workers Comp Trust (fictional), the provider adjustment reference (PLB1 ref) is missing or unreadable, so the required field is absent or its extraction citation failed. The remittance is a check (CHK) payment of 480.10 dated 2026-10-12 with trace number 107727, and the exception has been open 39 days as of 2026-11-20 with 480.10 at risk under rule EX12-missing. Find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

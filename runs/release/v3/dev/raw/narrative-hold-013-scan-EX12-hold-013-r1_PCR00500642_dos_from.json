@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "hold-013-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "hold-013-r1|PCR00500642|dos_from",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "110.29",
+   "age_days": 25
+  },
+  "detail": "claim dos from missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "hold-013-r1",
+   "payer_name": "Harborview Workers Comp Trust (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": null,
+   "trace_number": "107788",
+   "payment_date": "2026-10-26"
+  }
+ },
+ "response_text": "{\"narrative\":\"The claim date of service (dos_from) for claim PCR00500642 is missing or unreadable on remittance hold-013-r1 from Harborview Workers Comp Trust (fictional), so the exception EX12-missing was raised and the item is in REVIEW. The remittance carries trace number 107788, payment date 2026-10-26, method CHK, and no payment amount is recorded; the exception shows 110.29 at risk and an age of 25 days as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "The claim date of service (dos_from) for claim PCR00500642 is missing or unreadable on remittance hold-013-r1 from Harborview Workers Comp Trust (fictional), so the exception EX12-missing was raised and the item is in REVIEW. The remittance carries trace number 107788, payment date 2026-10-26, method CHK, and no payment amount is recorded; the exception shows 110.29 at risk and an age of 25 days as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 896,
+ "output_tokens": 192,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZkFppeuWaxcW4K8mux",
+ "message_id": "msg_011ChUZkFsnpJK9nNBSnRvX3",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"The claim date of service (dos_from) for claim PCR00500642 is missing or unreadable on remittance hold-013-r1 from Harborview Workers Comp Trust (fictional), so the exception EX12-missing was raised and the item is in REVIEW. The remittance carries trace number 107788, payment date 2026-10-26, method CHK, and no payment amount is recorded; the exception shows 110.29 at risk and an age of 25 days as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

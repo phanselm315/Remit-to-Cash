@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "hold-012-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "hold-012-r1|PCR00500585|2|charge",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "0.00",
+   "age_days": -328591
+  },
+  "detail": "line charge missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "hold-012-r1",
+   "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": null,
+   "trace_number": "197730",
+   "payment_date": "2926-07-16"
+  }
+ },
+ "response_text": "{\"narrative\":\"A required field is missing on remittance hold-012-r1 from Pinecrest Auto Casualty Mutual (fictional): the line charge for entity hold-012-r1|PCR00500585|2|charge is missing or unreadable, so rule EX12-missing placed it in REVIEW. The remittance shows check (CHK) trace number 197730, payment date 2926-07-16, no payment amount, and dollars at risk of 0.00, in bundle hold-012-scan as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "A required field is missing on remittance hold-012-r1 from Pinecrest Auto Casualty Mutual (fictional): the line charge for entity hold-012-r1|PCR00500585|2|charge is missing or unreadable, so rule EX12-missing placed it in REVIEW. The remittance shows check (CHK) trace number 197730, payment date 2926-07-16, no payment amount, and dollars at risk of 0.00, in bundle hold-012-scan as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 899,
+ "output_tokens": 201,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZh7Qj3z4cYXYypnbMS",
+ "message_id": "msg_011ChUZh7VBtiy9ttKENE3QC",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"A required field is missing on remittance hold-012-r1 from Pinecrest Auto Casualty Mutual (fictional): the line charge for entity hold-012-r1|PCR00500585|2|charge is missing or unreadable, so rule EX12-missing placed it in REVIEW. The remittance shows check (CHK) trace number 197730, payment date 2926-07-16, no payment amount, and dollars at risk of 0.00, in bundle hold-012-scan as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

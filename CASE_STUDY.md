@@ -100,6 +100,13 @@ nothing wrong was posted. But most scanned errors are blanks, so most scanned it
 do not all pass. On the holdout the scanned path also filled one value and misread claim numbers in a way dev never
 showed. Release candidate 2 is a measured extension. It does not pass the release gate.
 
+Release candidate 3 turned those holdout failures into dev cases and fixed them in code, with the scan settings frozen.
+Peter added one rule: a claim carrying an identifier that code repaired must match exactly one ledger claim, or it is
+blocked. That cleared every gate on dev except G6. G6 fails because the cite check rejects some values, a few right
+and most wrong, and each blocks its item. The way to pass G6 was to blank those values. That would have hidden what
+the model read from the reviewer, so Peter declined it and stopped v3 there, with no holdout run. The gate is still
+doing its job: it counts what the system would not vouch for.
+
 ## What the numbers do not show
 Real remittances, real payer scans and real payer variation are untested. So is narrative quality beyond "contains no
 unsupported number", because I cut the LLM judge. Dev turned out too easy to separate one version from another. That

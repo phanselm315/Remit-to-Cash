@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "hold-013-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX06",
+   "entity": "hold-013-r1",
+   "rule_id": "6.3.3",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "0.00",
+   "age_days": 25
+  },
+  "detail": "no deposit inside the window",
+  "meaning": "Remittance payment with no bank deposit after the matching window closed.",
+  "allowed_next_step": "Look for the deposit in the bank records; if it has not arrived, follow up with the payer.",
+  "remittance": {
+   "doc_id": "hold-013-r1",
+   "payer_name": "Harborview Workers Comp Trust (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": null,
+   "trace_number": "107788",
+   "payment_date": "2026-10-26"
+  }
+ },
+ "response_text": "{\"narrative\":\"Remittance hold-013-r1 from Harborview Workers Comp Trust (fictional), paid by check with trace number 107788 and payment date 2026-10-26, has no bank deposit after the matching window closed (exception EX06, rule 6.3.3). The item is 25 days old as of 2026-11-20, the payment amount is not given in the facts, and dollars at risk are shown as 0.00. Next step: look for the deposit in the bank records; if it has not arrived, follow up with the payer.\"}",
+ "parsed": {
+  "narrative": "Remittance hold-013-r1 from Harborview Workers Comp Trust (fictional), paid by check with trace number 107788 and payment date 2026-10-26, has no bank deposit after the matching window closed (exception EX06, rule 6.3.3). The item is 25 days old as of 2026-11-20, the payment amount is not given in the facts, and dollars at risk are shown as 0.00. Next step: look for the deposit in the bank records; if it has not arrived, follow up with the payer."
+ },
+ "input_tokens": 887,
+ "output_tokens": 174,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZjvRWyXAAHJQz5uQZ4",
+ "message_id": "msg_011ChUZjvXi2EgnBFGVmQ1nY",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"Remittance hold-013-r1 from Harborview Workers Comp Trust (fictional), paid by check with trace number 107788 and payment date 2026-10-26, has no bank deposit after the matching window closed (exception EX06, rule 6.3.3). The item is 25 days old as of 2026-11-20, the payment amount is not given in the facts, and dollars at risk are shown as 0.00. Next step: look for the deposit in the bank records; if it has not arrived, follow up with the payer.\"}"
+}

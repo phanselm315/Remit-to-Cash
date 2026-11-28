@@ -1,7 +1,15 @@
 # v3 plan: clear the OCR release gate (release candidate 3)
 
-Status: **proposed, not started.** Nothing in this plan runs until Peter approves it. Written 2026-11-27, after the
-single v2 holdout run (`holdout-rc2`) and its independent reproduction.
+Status: **done, stopped before the holdout.** Approved by Peter on 2026-11-28 (D-037). He added one rule: a repaired
+identifier must match exactly one ledger claim, or the item is blocked. Option A was added and option B declined
+(D-038), and no v3 holdout was run. Results are in [`V3_RESULTS.md`](./V3_RESULTS.md). Two deviations from the text
+below:
+- The moved v2 holdout cases kept their ids (`hold-NNN`) so their documents stay byte-identical. The new holdout uses
+  its own id range (`h3-NNN`) instead.
+- The identifier repair covers `PCR`, `CLM-` and `PATIENT-` only, because NPI and trace numbers showed no misreads on
+  dev.
+
+Written 2026-11-27, after the single v2 holdout run (`holdout-rc2`) and its independent reproduction.
 
 ## Goal
 Release candidate 3 passes the release gate (spec section 12) on scanned paper: all six evaluation gates PASS on dev

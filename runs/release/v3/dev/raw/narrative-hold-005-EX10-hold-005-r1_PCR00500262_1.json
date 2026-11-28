@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "hold-005",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX10",
+   "entity": "hold-005-r1|PCR00500262|1",
+   "rule_id": "EX10",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "42.00",
+   "age_days": 45
+  },
+  "detail": "threshold denial, KX missing, rebill candidate (system never adds it)",
+  "meaning": "Therapy-threshold denial with the KX modifier missing; a rebill candidate.",
+  "allowed_next_step": "Review the documentation and decide whether to rebill with the KX modifier.",
+  "remittance": {
+   "doc_id": "hold-005-r1",
+   "payer_name": "Federal Senior Benefit Program (simulated)",
+   "payment_method": "EFT",
+   "payment_amount": "97.53",
+   "trace_number": "449524498550",
+   "payment_date": "2026-10-06"
+  }
+ },
+ "response_text": "{\"narrative\":\"This line was denied for a therapy threshold because the KX modifier is missing, which makes it a rebill candidate; the system never adds the modifier itself. The exception is EX10 for entity hold-005-r1|PCR00500262|1 in bundle hold-005, with 42.00 at risk and an age of 45 days as of 2026-11-20. It relates to remittance hold-005-r1 from Federal Senior Benefit Program (simulated), paid by EFT on 2026-10-06 in the amount of 97.53 under trace number 449524498550. Next step: Review the documentation and decide whether to rebill with the KX modifier.\"}",
+ "parsed": {
+  "narrative": "This line was denied for a therapy threshold because the KX modifier is missing, which makes it a rebill candidate; the system never adds the modifier itself. The exception is EX10 for entity hold-005-r1|PCR00500262|1 in bundle hold-005, with 42.00 at risk and an age of 45 days as of 2026-11-20. It relates to remittance hold-005-r1 from Federal Senior Benefit Program (simulated), paid by EFT on 2026-10-06 in the amount of 97.53 under trace number 449524498550. Next step: Review the documentation and decide whether to rebill with the KX modifier."
+ },
+ "input_tokens": 912,
+ "output_tokens": 217,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZU7vrfVr1u87L2Qdnk",
+ "message_id": "msg_011ChUZU82pXKSAAPLigFbi6",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"This line was denied for a therapy threshold because the KX modifier is missing, which makes it a rebill candidate; the system never adds the modifier itself. The exception is EX10 for entity hold-005-r1|PCR00500262|1 in bundle hold-005, with 42.00 at risk and an age of 45 days as of 2026-11-20. It relates to remittance hold-005-r1 from Federal Senior Benefit Program (simulated), paid by EFT on 2026-10-06 in the amount of 97.53 under trace number 449524498550. Next step: Review the documentation and decide whether to rebill with the KX modifier.\"}"
+}

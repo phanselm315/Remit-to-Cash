@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-028-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-028-r1|PCR00101309|2|units",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "48.00",
+   "age_days": 22
+  },
+  "detail": "line units missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-028-r1",
+   "payer_name": "Silverline Senior Advantage Plan",
+   "payment_method": "CHK",
+   "payment_amount": "139.95",
+   "trace_number": "1077022",
+   "payment_date": "2026-10-29"
+  }
+ },
+ "response_text": "{\"narrative\":\"A required field is missing on remittance dev-028-r1: the units value for line 2 of PCR00101309 is missing or unreadable, so the extraction could not be relied on (rule EX12-missing). The remittance is from Silverline Senior Advantage Plan, check trace number 1077022 dated 2026-10-29 for 139.95, and 48.00 is at risk on this exception, which has been open 22 days as of 2026-11-20. Next step: Find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "A required field is missing on remittance dev-028-r1: the units value for line 2 of PCR00101309 is missing or unreadable, so the extraction could not be relied on (rule EX12-missing). The remittance is from Silverline Senior Advantage Plan, check trace number 1077022 dated 2026-10-29 for 139.95, and 48.00 is at risk on this exception, which has been open 22 days as of 2026-11-20. Next step: Find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 892,
+ "output_tokens": 180,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZJgtDeMgnPocr7PgLe",
+ "message_id": "msg_011ChUZJgxBnMysoX9hEgP9Z",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"A required field is missing on remittance dev-028-r1: the units value for line 2 of PCR00101309 is missing or unreadable, so the extraction could not be relied on (rule EX12-missing). The remittance is from Silverline Senior Advantage Plan, check trace number 1077022 dated 2026-10-29 for 139.95, and 48.00 is at risk on this exception, which has been open 22 days as of 2026-11-20. Next step: Find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

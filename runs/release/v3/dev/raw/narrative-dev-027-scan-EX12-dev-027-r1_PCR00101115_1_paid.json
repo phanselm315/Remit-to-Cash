@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-027-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-027-r1|PCR00101115|1|paid",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "84.00",
+   "age_days": 21
+  },
+  "detail": "line paid missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-027-r1",
+   "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "2773.90",
+   "trace_number": "-107674",
+   "payment_date": "2026-10-30"
+  }
+ },
+ "response_text": "{\"narrative\":\"The paid amount for one remittance line is missing or unreadable (rule EX12-missing), so this required field could not be captured or its extraction citation failed. The affected entity is dev-027-r1|PCR00101115|1|paid on document dev-027-r1 from Pinecrest Auto Casualty Mutual (fictional), a CHK payment of 2773.90 dated 2026-10-30 with trace number -107674. The exception shows 84.00 at risk and is 21 days old as of 2026-11-20, with disposition REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "The paid amount for one remittance line is missing or unreadable (rule EX12-missing), so this required field could not be captured or its extraction citation failed. The affected entity is dev-027-r1|PCR00101115|1|paid on document dev-027-r1 from Pinecrest Auto Casualty Mutual (fictional), a CHK payment of 2773.90 dated 2026-10-30 with trace number -107674. The exception shows 84.00 at risk and is 21 days old as of 2026-11-20, with disposition REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 903,
+ "output_tokens": 213,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZ61SZoAaZ1T3hcELh9",
+ "message_id": "msg_011ChUZ61WJ2WJA11D9x7p8F",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"The paid amount for one remittance line is missing or unreadable (rule EX12-missing), so this required field could not be captured or its extraction citation failed. The affected entity is dev-027-r1|PCR00101115|1|paid on document dev-027-r1 from Pinecrest Auto Casualty Mutual (fictional), a CHK payment of 2773.90 dated 2026-10-30 with trace number -107674. The exception shows 84.00 at risk and is 21 days old as of 2026-11-20, with disposition REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

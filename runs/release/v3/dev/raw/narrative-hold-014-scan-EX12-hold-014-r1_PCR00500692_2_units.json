@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "hold-014-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "hold-014-r1|PCR00500692|2|units",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "135.00",
+   "age_days": null
+  },
+  "detail": "line units missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "hold-014-r1",
+   "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "407.30",
+   "trace_number": null,
+   "payment_date": null
+  }
+ },
+ "response_text": "{\"narrative\":\"Exception EX12 (rule EX12-missing) was raised on remittance hold-014-r1 from Pinecrest Auto Casualty Mutual (fictional) because the line units are missing or unreadable, meaning a required field is absent or its extraction citation failed. The affected entity is hold-014-r1|PCR00500692|2|units, with 135.00 at risk on a check payment of 407.30; the payment date and trace number are not present in the facts, and the disposition is REVIEW as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "Exception EX12 (rule EX12-missing) was raised on remittance hold-014-r1 from Pinecrest Auto Casualty Mutual (fictional) because the line units are missing or unreadable, meaning a required field is absent or its extraction citation failed. The affected entity is hold-014-r1|PCR00500692|2|units, with 135.00 at risk on a check payment of 407.30; the payment date and trace number are not present in the facts, and the disposition is REVIEW as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 889,
+ "output_tokens": 205,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZqGHk8vVwyd3brazwL",
+ "message_id": "msg_011ChUZqGMTS5MavGLDiz5ZZ",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"Exception EX12 (rule EX12-missing) was raised on remittance hold-014-r1 from Pinecrest Auto Casualty Mutual (fictional) because the line units are missing or unreadable, meaning a required field is absent or its extraction citation failed. The affected entity is hold-014-r1|PCR00500692|2|units, with 135.00 at risk on a check payment of 407.30; the payment date and trace number are not present in the facts, and the disposition is REVIEW as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

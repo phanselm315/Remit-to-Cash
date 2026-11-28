@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-013",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX06",
+   "entity": "dev-013-r1",
+   "rule_id": "6.3.3",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "40.61",
+   "age_days": 46
+  },
+  "detail": "no deposit inside the window",
+  "meaning": "Remittance payment with no bank deposit after the matching window closed.",
+  "allowed_next_step": "Look for the deposit in the bank records; if it has not arrived, follow up with the payer.",
+  "remittance": {
+   "doc_id": "dev-013-r1",
+   "payer_name": "Great Plains Care Alliance (fictional)",
+   "payment_method": "EFT",
+   "payment_amount": "40.61",
+   "trace_number": "265971479580",
+   "payment_date": "2026-10-05"
+  }
+ },
+ "response_text": "{\"narrative\":\"Remittance dev-013-r1 from Great Plains Care Alliance (fictional) shows an EFT payment of 40.61 dated 2026-10-05 with trace number 265971479580, but no bank deposit appeared inside the matching window, so the exception EX06 (rule 6.3.3) is in REVIEW. As of 2026-11-20 the item is 46 days old with 40.61 at risk. Next step: look for the deposit in the bank records; if it has not arrived, follow up with the payer.\"}",
+ "parsed": {
+  "narrative": "Remittance dev-013-r1 from Great Plains Care Alliance (fictional) shows an EFT payment of 40.61 dated 2026-10-05 with trace number 265971479580, but no bank deposit appeared inside the matching window, so the exception EX06 (rule 6.3.3) is in REVIEW. As of 2026-11-20 the item is 46 days old with 40.61 at risk. Next step: look for the deposit in the bank records; if it has not arrived, follow up with the payer."
+ },
+ "input_tokens": 887,
+ "output_tokens": 176,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUY9G6bZCDZnYcnsgEuK",
+ "message_id": "msg_011ChUY9GAKSNTHQACwyvxVh",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"Remittance dev-013-r1 from Great Plains Care Alliance (fictional) shows an EFT payment of 40.61 dated 2026-10-05 with trace number 265971479580, but no bank deposit appeared inside the matching window, so the exception EX06 (rule 6.3.3) is in REVIEW. As of 2026-11-20 the item is 46 days old with 40.61 at risk. Next step: look for the deposit in the bank records; if it has not arrived, follow up with the payer.\"}"
+}

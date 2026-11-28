@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-022",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX06",
+   "entity": "dev-022-r1",
+   "rule_id": "6.3.3",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "275.09",
+   "age_days": 30
+  },
+  "detail": "no deposit inside the window",
+  "meaning": "Remittance payment with no bank deposit after the matching window closed.",
+  "allowed_next_step": "Look for the deposit in the bank records; if it has not arrived, follow up with the payer.",
+  "remittance": {
+   "doc_id": "dev-022-r1",
+   "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "275.09",
+   "trace_number": "107597",
+   "payment_date": "2026-10-21"
+  }
+ },
+ "response_text": "{\"narrative\":\"Remittance dev-022-r1 from Pinecrest Auto Casualty Mutual (fictional) shows a check payment of 275.09 dated 2026-10-21 (trace number 107597), but no bank deposit was found inside the matching window. As of 2026-11-20 the item is 30 days old with 275.09 at risk, under rule 6.3.3 (EX06). Next step: look for the deposit in the bank records; if it has not arrived, follow up with the payer.\"}",
+ "parsed": {
+  "narrative": "Remittance dev-022-r1 from Pinecrest Auto Casualty Mutual (fictional) shows a check payment of 275.09 dated 2026-10-21 (trace number 107597), but no bank deposit was found inside the matching window. As of 2026-11-20 the item is 30 days old with 275.09 at risk, under rule 6.3.3 (EX06). Next step: look for the deposit in the bank records; if it has not arrived, follow up with the payer."
+ },
+ "input_tokens": 891,
+ "output_tokens": 166,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUYafLHksGJiNQxECcwm",
+ "message_id": "msg_011ChUYafPGSzuDomUeSyR3C",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"Remittance dev-022-r1 from Pinecrest Auto Casualty Mutual (fictional) shows a check payment of 275.09 dated 2026-10-21 (trace number 107597), but no bank deposit was found inside the matching window. As of 2026-11-20 the item is 30 days old with 275.09 at risk, under rule 6.3.3 (EX06). Next step: look for the deposit in the bank records; if it has not arrived, follow up with the payer.\"}"
+}

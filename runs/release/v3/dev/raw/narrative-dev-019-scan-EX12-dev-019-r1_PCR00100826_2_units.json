@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-019-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-019-r1|PCR00100826|2|units",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "135.00",
+   "age_days": 43
+  },
+  "detail": "line units missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-019-r1",
+   "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "734.75",
+   "trace_number": "-107480",
+   "payment_date": "2026-10-08"
+  }
+ },
+ "response_text": "{\"narrative\":\"The units value on line 2 of claim PCR00100826 is missing or unreadable on remittance dev-019-r1 from Pinecrest Auto Casualty Mutual (fictional), so the required field could not be confirmed (rule EX12-missing). The remittance is a check (CHK) for 734.75 dated 2026-10-08 with trace number -107480, and 135.00 is at risk. This exception is 43 days old as of 2026-11-20 and is in REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "The units value on line 2 of claim PCR00100826 is missing or unreadable on remittance dev-019-r1 from Pinecrest Auto Casualty Mutual (fictional), so the required field could not be confirmed (rule EX12-missing). The remittance is a check (CHK) for 734.75 dated 2026-10-08 with trace number -107480, and 135.00 is at risk. This exception is 43 days old as of 2026-11-20 and is in REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 900,
+ "output_tokens": 193,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUYM3uhz7jo1jAJPhtTR",
+ "message_id": "msg_011ChUYM3yB8Lx4GbjVVrtwZ",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"The units value on line 2 of claim PCR00100826 is missing or unreadable on remittance dev-019-r1 from Pinecrest Auto Casualty Mutual (fictional), so the required field could not be confirmed (rule EX12-missing). The remittance is a check (CHK) for 734.75 dated 2026-10-08 with trace number -107480, and 135.00 is at risk. This exception is 43 days old as of 2026-11-20 and is in REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

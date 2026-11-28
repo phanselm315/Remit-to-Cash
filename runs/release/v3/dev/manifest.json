@@ -1,0 +1,39 @@
+{
+  "run_id": "v3-002",
+  "created_utc": "2026-11-28T02:55:50+00:00",
+  "code": {
+    "commit": "d73d1768f2f3cd0cbc61c70de108353988474a16",
+    "dirty": false
+  },
+  "dataset": {
+    "golden": "golden\\v3",
+    "split": "dev",
+    "aggregate_sha256": "d919bdfc2e437d17a2bd06e0b10960c5d02a7f186ba952f15f9dbabea2e397e7"
+  },
+  "schema_version": "v1",
+  "models": {
+    "extraction": "claude-haiku-5-5",
+    "narratives": "claude-sonnet-5-5",
+    "judge": "claude-opus-5-5"
+  },
+  "prompt_hashes": {
+    "narrative_schema_v1.json": "2d51d0fdc99e403c30975e64bb1aa9e79ee75d0cf0191edabde651f8c97bfa39",
+    "narrative_v1.md": "a70629af9f76c054d3050cd4592b4273bcfe0546af35b9982a81bdafcc7a27d3",
+    "paper_extract_schema_v1.json": "caf3cd6fb822fc576b65d5860d7f1838a5841f7ef1b16ce265f519e29a2ccdff",
+    "paper_extract_v1.md": "3c2fb303b77dbceae498e14679f98e54f42f269ff2ca737dd1cabd588807fc60"
+  },
+  "pipeline": "r2c.pipeline.run_bundle",
+  "mode": "run",
+  "ocr": {
+    "engine": "tesseract",
+    "version": "5.4.0.20240606",
+    "dpi": 300,
+    "conf_floor": 40,
+    "column_gaps": "--",
+    "reread": {
+      "margin_px": 6,
+      "scale": 3.0,
+      "chars": "0123456789.,"
+    }
+  }
+}

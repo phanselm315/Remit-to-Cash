@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-021-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX06",
+   "entity": "dev-021-r3",
+   "rule_id": "6.3.3",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "317.20",
+   "age_days": 17
+  },
+  "detail": "no deposit inside the window",
+  "meaning": "Remittance payment with no bank deposit after the matching window closed.",
+  "allowed_next_step": "Look for the deposit in the bank records; if it has not arrived, follow up with the payer.",
+  "remittance": {
+   "doc_id": "dev-021-r3",
+   "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "317.20",
+   "trace_number": "107572",
+   "payment_date": "2026-11-03"
+  }
+ },
+ "response_text": "{\"narrative\":\"Remittance dev-021-r3 from Pinecrest Auto Casualty Mutual (fictional) shows a check payment (trace number 107572) of 317.20 dated 2026-11-03, but no bank deposit was found inside the matching window. As of 2026-11-20 the item is 17 days old with 317.20 at risk, and it is flagged for review under rule 6.3.3 (exception EX06). Next step: look for the deposit in the bank records; if it has not arrived, follow up with the payer.\"}",
+ "parsed": {
+  "narrative": "Remittance dev-021-r3 from Pinecrest Auto Casualty Mutual (fictional) shows a check payment (trace number 107572) of 317.20 dated 2026-11-03, but no bank deposit was found inside the matching window. As of 2026-11-20 the item is 17 days old with 317.20 at risk, and it is flagged for review under rule 6.3.3 (exception EX06). Next step: look for the deposit in the bank records; if it has not arrived, follow up with the payer."
+ },
+ "input_tokens": 894,
+ "output_tokens": 176,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUYXmCB4vUMAcYmczT9m",
+ "message_id": "msg_011ChUYXmG9rDrZMy4FMtXRF",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"Remittance dev-021-r3 from Pinecrest Auto Casualty Mutual (fictional) shows a check payment (trace number 107572) of 317.20 dated 2026-11-03, but no bank deposit was found inside the matching window. As of 2026-11-20 the item is 17 days old with 317.20 at risk, and it is flagged for review under rule 6.3.3 (exception EX06). Next step: look for the deposit in the bank records; if it has not arrived, follow up with the payer.\"}"
+}

@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "hold-016-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "hold-016-r1|PCR00500775|2|cpt",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "156.00",
+   "age_days": 28
+  },
+  "detail": "line cpt missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "hold-016-r1",
+   "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "2285.97",
+   "trace_number": "107817",
+   "payment_date": "2026-10-23"
+  }
+ },
+ "response_text": "{\"narrative\":\"A required field is missing on remittance document hold-016-r1: the CPT code for line 2 on PCR00500775 is missing or unreadable, so the extraction could not be confirmed. The remittance is from Pinecrest Auto Casualty Mutual (fictional), check trace number 107817 dated 2026-10-23 for 2285.97, and 156.00 is at risk on this exception, which is 28 days old as of 2026-11-20. Find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "A required field is missing on remittance document hold-016-r1: the CPT code for line 2 on PCR00500775 is missing or unreadable, so the extraction could not be confirmed. The remittance is from Pinecrest Auto Casualty Mutual (fictional), check trace number 107817 dated 2026-10-23 for 2285.97, and 156.00 is at risk on this exception, which is 28 days old as of 2026-11-20. Find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 904,
+ "output_tokens": 177,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUa3xrc2d9oC5wHEvtF5",
+ "message_id": "msg_011ChUa3xvLFXnojWF1AaqRS",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"A required field is missing on remittance document hold-016-r1: the CPT code for line 2 on PCR00500775 is missing or unreadable, so the extraction could not be confirmed. The remittance is from Pinecrest Auto Casualty Mutual (fictional), check trace number 107817 dated 2026-10-23 for 2285.97, and 156.00 is at risk on this exception, which is 28 days old as of 2026-11-20. Find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

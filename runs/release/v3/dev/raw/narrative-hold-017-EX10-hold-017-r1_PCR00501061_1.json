@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "hold-017",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX10",
+   "entity": "hold-017-r1|PCR00501061|1",
+   "rule_id": "EX10",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "126.00",
+   "age_days": 44
+  },
+  "detail": "threshold denial, KX missing, rebill candidate (system never adds it)",
+  "meaning": "Therapy-threshold denial with the KX modifier missing; a rebill candidate.",
+  "allowed_next_step": "Review the documentation and decide whether to rebill with the KX modifier.",
+  "remittance": {
+   "doc_id": "hold-017-r1",
+   "payer_name": "Silverline Senior Advantage Plan (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "129.74",
+   "trace_number": "107829",
+   "payment_date": "2026-10-07"
+  }
+ },
+ "response_text": "{\"narrative\":\"This claim line was denied for the therapy threshold because the KX modifier was missing, which makes it a rebill candidate; the system never adds the modifier itself. The exception is EX10 for entity hold-017-r1|PCR00501061|1 on remittance hold-017-r1 from Silverline Senior Advantage Plan (fictional), check trace 107829 dated 2026-10-07, with 126.00 at risk and an age of 44 days as of 2026-11-20. Next step: Review the documentation and decide whether to rebill with the KX modifier.\"}",
+ "parsed": {
+  "narrative": "This claim line was denied for the therapy threshold because the KX modifier was missing, which makes it a rebill candidate; the system never adds the modifier itself. The exception is EX10 for entity hold-017-r1|PCR00501061|1 on remittance hold-017-r1 from Silverline Senior Advantage Plan (fictional), check trace 107829 dated 2026-10-07, with 126.00 at risk and an age of 44 days as of 2026-11-20. Next step: Review the documentation and decide whether to rebill with the KX modifier."
+ },
+ "input_tokens": 912,
+ "output_tokens": 191,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUa6b7k6CBEakNpynaKK",
+ "message_id": "msg_011ChUa6bATqYKeowxGGTitf",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"This claim line was denied for the therapy threshold because the KX modifier was missing, which makes it a rebill candidate; the system never adds the modifier itself. The exception is EX10 for entity hold-017-r1|PCR00501061|1 on remittance hold-017-r1 from Silverline Senior Advantage Plan (fictional), check trace 107829 dated 2026-10-07, with 126.00 at risk and an age of 44 days as of 2026-11-20. Next step: Review the documentation and decide whether to rebill with the KX modifier.\"}"
+}

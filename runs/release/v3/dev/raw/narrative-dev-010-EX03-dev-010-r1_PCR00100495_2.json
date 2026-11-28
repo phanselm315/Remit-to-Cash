@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-010",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX03",
+   "entity": "dev-010-r1|PCR00100495|2",
+   "rule_id": "EX03",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "135.00",
+   "age_days": 21
+  },
+  "detail": "denied, CARC 50",
+  "meaning": "Service line denied by the payer (non-threshold denial reason).",
+  "allowed_next_step": "Review the denial reason code and decide whether to correct and resubmit the line or write it off.",
+  "remittance": {
+   "doc_id": "dev-010-r1",
+   "payer_name": "Federal Senior Benefit Program (simulated)",
+   "payment_method": "EFT",
+   "payment_amount": "222.62",
+   "trace_number": "177015447432",
+   "payment_date": "2026-10-30"
+  }
+ },
+ "response_text": "{\"narrative\":\"A service line on this remittance was denied by the payer with CARC 50, a non-threshold denial reason. The exception is entity dev-010-r1|PCR00100495|2 on remittance dev-010-r1 from Federal Senior Benefit Program (simulated), paid by EFT on 2026-10-30 under trace number 177015447432, with 135.00 at risk and an age of 21 days as of 2026-11-20. Next step: review the denial reason code and decide whether to correct and resubmit the line or write it off.\"}",
+ "parsed": {
+  "narrative": "A service line on this remittance was denied by the payer with CARC 50, a non-threshold denial reason. The exception is entity dev-010-r1|PCR00100495|2 on remittance dev-010-r1 from Federal Senior Benefit Program (simulated), paid by EFT on 2026-10-30 under trace number 177015447432, with 135.00 at risk and an age of 21 days as of 2026-11-20. Next step: review the denial reason code and decide whether to correct and resubmit the line or write it off."
+ },
+ "input_tokens": 893,
+ "output_tokens": 179,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUY8x87uw4fHtJsoLJ7W",
+ "message_id": "msg_011ChUY8xC5vR8xynb8Su7Vm",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"A service line on this remittance was denied by the payer with CARC 50, a non-threshold denial reason. The exception is entity dev-010-r1|PCR00100495|2 on remittance dev-010-r1 from Federal Senior Benefit Program (simulated), paid by EFT on 2026-10-30 under trace number 177015447432, with 135.00 at risk and an age of 21 days as of 2026-11-20. Next step: review the denial reason code and decide whether to correct and resubmit the line or write it off.\"}"
+}

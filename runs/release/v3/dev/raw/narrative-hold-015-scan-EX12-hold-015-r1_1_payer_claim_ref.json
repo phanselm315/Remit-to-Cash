@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "hold-015-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "hold-015-r1|?1|payer_claim_ref",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "236.26",
+   "age_days": 18
+  },
+  "detail": "claim payer claim ref missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "hold-015-r1",
+   "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "495.20",
+   "trace_number": "107811",
+   "payment_date": "2026-11-02"
+  }
+ },
+ "response_text": "{\"narrative\":\"The payer claim reference on remittance hold-015-r1 from Pinecrest Auto Casualty Mutual (fictional) is missing or unreadable, so the required field is absent or its extraction citation failed (rule EX12-missing). The remittance is a check (CHK) with trace number 107811 for 495.20, dated 2026-11-02, and the exception puts 236.26 at risk; as of 2026-11-20 it has been open 18 days with disposition REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "The payer claim reference on remittance hold-015-r1 from Pinecrest Auto Casualty Mutual (fictional) is missing or unreadable, so the required field is absent or its extraction citation failed (rule EX12-missing). The remittance is a check (CHK) with trace number 107811 for 495.20, dated 2026-11-02, and the exception puts 236.26 at risk; as of 2026-11-20 it has been open 18 days with disposition REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 906,
+ "output_tokens": 192,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZtLFCnPnePWeoUh1Zq",
+ "message_id": "msg_011ChUZtLKAqjushmgf54Ei7",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"The payer claim reference on remittance hold-015-r1 from Pinecrest Auto Casualty Mutual (fictional) is missing or unreadable, so the required field is absent or its extraction citation failed (rule EX12-missing). The remittance is a check (CHK) with trace number 107811 for 495.20, dated 2026-11-02, and the exception puts 236.26 at risk; as of 2026-11-20 it has been open 18 days with disposition REVIEW. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "hold-009",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX01",
+   "entity": "hold-009-r1|PCR00500460",
+   "rule_id": "6.2.3",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "122.70",
+   "age_days": 36
+  },
+  "detail": "ambiguous: several ledger claims fit",
+  "meaning": "Remittance claim unmatched, ambiguous, or matched only by the fallback rule (needs confirmation).",
+  "allowed_next_step": "Confirm or correct the claim match against the claims ledger before the payment is posted.",
+  "remittance": {
+   "doc_id": "hold-009-r1",
+   "payer_name": "Great Plains Care Alliance (fictional)",
+   "payment_method": "EFT",
+   "payment_amount": "290.02",
+   "trace_number": "158994969099",
+   "payment_date": "2026-10-15"
+  }
+ },
+ "response_text": "{\"narrative\":\"Remittance claim PCR00500460 on document hold-009-r1 could not be matched to a single claim, because several ledger claims fit it (rule 6.2.3, exception EX01). The remittance is from Great Plains Care Alliance (fictional), an EFT with trace number 158994969099 dated 2026-10-15 for 290.02, and the exception puts 122.70 at risk and is 36 days old as of 2026-11-20. Next step: Confirm or correct the claim match against the claims ledger before the payment is posted.\"}",
+ "parsed": {
+  "narrative": "Remittance claim PCR00500460 on document hold-009-r1 could not be matched to a single claim, because several ledger claims fit it (rule 6.2.3, exception EX01). The remittance is from Great Plains Care Alliance (fictional), an EFT with trace number 158994969099 dated 2026-10-15 for 290.02, and the exception puts 122.70 at risk and is 36 days old as of 2026-11-20. Next step: Confirm or correct the claim match against the claims ledger before the payment is posted."
+ },
+ "input_tokens": 912,
+ "output_tokens": 183,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZV47SpM2UaYLNmhyVP",
+ "message_id": "msg_011ChUZV4BRQRGePSk7ocrFy",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"Remittance claim PCR00500460 on document hold-009-r1 could not be matched to a single claim, because several ledger claims fit it (rule 6.2.3, exception EX01). The remittance is from Great Plains Care Alliance (fictional), an EFT with trace number 158994969099 dated 2026-10-15 for 290.02, and the exception puts 122.70 at risk and is 36 days old as of 2026-11-20. Next step: Confirm or correct the claim match against the claims ledger before the payment is posted.\"}"
+}

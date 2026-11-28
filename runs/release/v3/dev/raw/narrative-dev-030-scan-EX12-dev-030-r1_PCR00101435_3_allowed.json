@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-030-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-030-r1|PCR00101435|3|allowed",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "96.00",
+   "age_days": 45
+  },
+  "detail": "allowed amount missing",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-030-r1",
+   "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "645.84",
+   "trace_number": "107756",
+   "payment_date": "2026-10-06"
+  }
+ },
+ "response_text": "{\"narrative\":\"The allowed amount is missing for this item (entity dev-030-r1|PCR00101435|3|allowed, rule EX12-missing), meaning a required field is absent from the document or its extraction citation failed. It appears on remittance dev-030-r1 from Pinecrest Auto Casualty Mutual (fictional), check payment 107756 for 645.84 dated 2026-10-06, and it has been open 45 days as of 2026-11-20 with 96.00 at risk. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "The allowed amount is missing for this item (entity dev-030-r1|PCR00101435|3|allowed, rule EX12-missing), meaning a required field is absent from the document or its extraction citation failed. It appears on remittance dev-030-r1 from Pinecrest Auto Casualty Mutual (fictional), check payment 107756 for 645.84 dated 2026-10-06, and it has been open 45 days as of 2026-11-20 with 96.00 at risk. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 899,
+ "output_tokens": 193,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZTZFbTWZ8CsXx7rUCx",
+ "message_id": "msg_011ChUZTZKZY3Qzxa9RKv6p8",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"The allowed amount is missing for this item (entity dev-030-r1|PCR00101435|3|allowed, rule EX12-missing), meaning a required field is absent from the document or its extraction citation failed. It appears on remittance dev-030-r1 from Pinecrest Auto Casualty Mutual (fictional), check payment 107756 for 645.84 dated 2026-10-06, and it has been open 45 days as of 2026-11-20 with 96.00 at risk. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

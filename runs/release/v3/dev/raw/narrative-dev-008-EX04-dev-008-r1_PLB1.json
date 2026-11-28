@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-008",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX04",
+   "entity": "dev-008-r1|PLB1",
+   "rule_id": "EX04-PLB",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "95.60",
+   "age_days": 42
+  },
+  "detail": "provider-level WO offset against CLM-100016; not an underpayment of this remit",
+  "meaning": "Recoupment or offset taken by the payer (provider-level adjustment), or a reversal with no correction.",
+  "allowed_next_step": "Confirm the offset or reversal against the original claim and record it before posting.",
+  "remittance": {
+   "doc_id": "dev-008-r1",
+   "payer_name": "Great Plains Care Alliance (fictional)",
+   "payment_method": "EFT",
+   "payment_amount": "524.13",
+   "trace_number": "568395166785",
+   "payment_date": "2026-10-09"
+  }
+ },
+ "response_text": "{\"narrative\":\"Great Plains Care Alliance (fictional) took a provider-level WO offset of 95.60 against CLM-100016 on remit dev-008-r1 (entity dev-008-r1|PLB1, rule EX04-PLB); this is a recoupment or offset, not an underpayment of this remit. The remit paid 524.13 by EFT on 2026-10-09 under trace number 568395166785, and as of 2026-11-20 the exception is 42 days old with disposition REVIEW. Next step: Confirm the offset or reversal against the original claim and record it before posting.\"}",
+ "parsed": {
+  "narrative": "Great Plains Care Alliance (fictional) took a provider-level WO offset of 95.60 against CLM-100016 on remit dev-008-r1 (entity dev-008-r1|PLB1, rule EX04-PLB); this is a recoupment or offset, not an underpayment of this remit. The remit paid 524.13 by EFT on 2026-10-09 under trace number 568395166785, and as of 2026-11-20 the exception is 42 days old with disposition REVIEW. Next step: Confirm the offset or reversal against the original claim and record it before posting."
+ },
+ "input_tokens": 919,
+ "output_tokens": 199,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUY8Mw3zLEUfWzJFuAVz",
+ "message_id": "msg_011ChUY8N12RuWCLKfMG5uyX",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"Great Plains Care Alliance (fictional) took a provider-level WO offset of 95.60 against CLM-100016 on remit dev-008-r1 (entity dev-008-r1|PLB1, rule EX04-PLB); this is a recoupment or offset, not an underpayment of this remit. The remit paid 524.13 by EFT on 2026-10-09 under trace number 568395166785, and as of 2026-11-20 the exception is 42 days old with disposition REVIEW. Next step: Confirm the offset or reversal against the original claim and record it before posting.\"}"
+}

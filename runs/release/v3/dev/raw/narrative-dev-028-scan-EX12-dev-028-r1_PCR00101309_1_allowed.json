@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-028-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-028-r1|PCR00101309|1|allowed",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "126.00",
+   "age_days": 22
+  },
+  "detail": "allowed amount missing",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-028-r1",
+   "payer_name": "Silverline Senior Advantage Plan",
+   "payment_method": "CHK",
+   "payment_amount": "139.95",
+   "trace_number": "1077022",
+   "payment_date": "2026-10-29"
+  }
+ },
+ "response_text": "{\"narrative\":\"The allowed amount is missing for this item (entity dev-028-r1|PCR00101309|1|allowed, rule EX12-missing), meaning a required field is absent on the document or its extraction citation failed. The remittance is doc dev-028-r1 from Silverline Senior Advantage Plan, check trace number 1077022 dated 2026-10-29 for 139.95, and the exception has 126.00 at risk and is 22 days old as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "The allowed amount is missing for this item (entity dev-028-r1|PCR00101309|1|allowed, rule EX12-missing), meaning a required field is absent on the document or its extraction citation failed. The remittance is doc dev-028-r1 from Silverline Senior Advantage Plan, check trace number 1077022 dated 2026-10-29 for 139.95, and the exception has 126.00 at risk and is 22 days old as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 892,
+ "output_tokens": 189,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZJMxgv5TY5RMYHHMzy",
+ "message_id": "msg_011ChUZJN2QpsXGbm8dDUYvX",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"The allowed amount is missing for this item (entity dev-028-r1|PCR00101309|1|allowed, rule EX12-missing), meaning a required field is absent on the document or its extraction citation failed. The remittance is doc dev-028-r1 from Silverline Senior Advantage Plan, check trace number 1077022 dated 2026-10-29 for 139.95, and the exception has 126.00 at risk and is 22 days old as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

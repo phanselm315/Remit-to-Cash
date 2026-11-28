@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "hold-012-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "hold-012-r1|PCR00500585|dos_from",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "177.00",
+   "age_days": -328591
+  },
+  "detail": "claim dos from missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "hold-012-r1",
+   "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": null,
+   "trace_number": "197730",
+   "payment_date": "2926-07-16"
+  }
+ },
+ "response_text": "{\"narrative\":\"The claim date of service (dos_from) is missing or unreadable on remittance hold-012-r1 from Pinecrest Auto Casualty Mutual (fictional), so the required field could not be read or its extraction citation failed. The exception EX12-missing covers claim PCR00500585 with 177.00 at risk, trace number 197730, payment method CHK and a payment date of 2926-07-16 as of 2026-11-20; no payment amount is present on the remittance. Next step: Find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "The claim date of service (dos_from) is missing or unreadable on remittance hold-012-r1 from Pinecrest Auto Casualty Mutual (fictional), so the required field could not be read or its extraction citation failed. The exception EX12-missing covers claim PCR00500585 with 177.00 at risk, trace number 197730, payment method CHK and a payment date of 2926-07-16 as of 2026-11-20; no payment amount is present on the remittance. Next step: Find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 901,
+ "output_tokens": 190,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZhKbhqbEKgUG11x3Yy",
+ "message_id": "msg_011ChUZhKev9kqCEUmX484TM",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"The claim date of service (dos_from) is missing or unreadable on remittance hold-012-r1 from Pinecrest Auto Casualty Mutual (fictional), so the required field could not be read or its extraction citation failed. The exception EX12-missing covers claim PCR00500585 with 177.00 at risk, trace number 197730, payment method CHK and a payment date of 2926-07-16 as of 2026-11-20; no payment amount is present on the remittance. Next step: Find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

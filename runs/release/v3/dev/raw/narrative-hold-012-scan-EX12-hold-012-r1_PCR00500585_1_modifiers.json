@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "hold-012-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "hold-012-r1|PCR00500585|1|modifiers",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "260.00",
+   "age_days": -328591
+  },
+  "detail": "line modifiers missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "hold-012-r1",
+   "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": null,
+   "trace_number": "197730",
+   "payment_date": "2926-07-16"
+  }
+ },
+ "response_text": "{\"narrative\":\"Line modifiers are missing or unreadable on remittance hold-012-r1 from Pinecrest Auto Casualty Mutual (fictional), so the required field is absent or its extraction citation failed (rule EX12-missing, entity hold-012-r1|PCR00500585|1|modifiers). The remittance shows trace number 197730, payment method CHK, payment date 2926-07-16 and no payment amount, with 260.00 at risk as of 2026-11-20; the age_days value of -328591 is as given and looks inconsistent with that date. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "Line modifiers are missing or unreadable on remittance hold-012-r1 from Pinecrest Auto Casualty Mutual (fictional), so the required field is absent or its extraction citation failed (rule EX12-missing, entity hold-012-r1|PCR00500585|1|modifiers). The remittance shows trace number 197730, payment method CHK, payment date 2926-07-16 and no payment amount, with 260.00 at risk as of 2026-11-20; the age_days value of -328591 is as given and looks inconsistent with that date. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 903,
+ "output_tokens": 217,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZggPaEPgBsQEw3xCRX",
+ "message_id": "msg_011ChUZggSo21bbuunAgGWUb",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"Line modifiers are missing or unreadable on remittance hold-012-r1 from Pinecrest Auto Casualty Mutual (fictional), so the required field is absent or its extraction citation failed (rule EX12-missing, entity hold-012-r1|PCR00500585|1|modifiers). The remittance shows trace number 197730, payment method CHK, payment date 2926-07-16 and no payment amount, with 260.00 at risk as of 2026-11-20; the age_days value of -328591 is as given and looks inconsistent with that date. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

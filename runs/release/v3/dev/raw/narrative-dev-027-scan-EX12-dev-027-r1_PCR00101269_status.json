@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-027-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-027-r1|PCR00101269|status",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "101.28",
+   "age_days": 21
+  },
+  "detail": "claim status missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-027-r1",
+   "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "2773.90",
+   "trace_number": "-107674",
+   "payment_date": "2026-10-30"
+  }
+ },
+ "response_text": "{\"narrative\":\"The claim status for PCR00101269 on remittance dev-027-r1 from Pinecrest Auto Casualty Mutual (fictional) is missing or unreadable, so a required field is absent or its extraction citation failed (rule EX12-missing). The remittance shows a payment of 2773.90 dated 2026-10-30 by CHK with trace number -107674, and 101.28 is at risk on this exception, which was 21 days old as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "The claim status for PCR00101269 on remittance dev-027-r1 from Pinecrest Auto Casualty Mutual (fictional) is missing or unreadable, so a required field is absent or its extraction citation failed (rule EX12-missing). The remittance shows a payment of 2773.90 dated 2026-10-30 by CHK with trace number -107674, and 101.28 is at risk on this exception, which was 21 days old as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 900,
+ "output_tokens": 188,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZCEJtep5Pee5vpZyAA",
+ "message_id": "msg_011ChUZCENrqFZnoLvFSa9od",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"The claim status for PCR00101269 on remittance dev-027-r1 from Pinecrest Auto Casualty Mutual (fictional) is missing or unreadable, so a required field is absent or its extraction citation failed (rule EX12-missing). The remittance shows a payment of 2773.90 dated 2026-10-30 by CHK with trace number -107674, and 101.28 is at risk on this exception, which was 21 days old as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-018-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX03",
+   "entity": "dev-018-r1|PCR00100765|2",
+   "rule_id": "EX03",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "48.00",
+   "age_days": 32
+  },
+  "detail": "denied, CARC 197",
+  "meaning": "Service line denied by the payer (non-threshold denial reason).",
+  "allowed_next_step": "Review the denial reason code and decide whether to correct and resubmit the line or write it off.",
+  "remittance": {
+   "doc_id": "dev-018-r1",
+   "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "277.55",
+   "trace_number": "107479",
+   "payment_date": "2026-10-19"
+  }
+ },
+ "response_text": "{\"narrative\":\"A service line on remittance dev-018-r1 from Pinecrest Auto Casualty Mutual (fictional) was denied by the payer with CARC 197, a non-threshold denial reason. The line is entity dev-018-r1|PCR00100765|2, with 48.00 at risk; the remittance was paid by check, trace number 107479, payment amount 277.55, dated 2026-10-19, and the exception was 32 days old as of 2026-11-20. Review the denial reason code and decide whether to correct and resubmit the line or write it off.\"}",
+ "parsed": {
+  "narrative": "A service line on remittance dev-018-r1 from Pinecrest Auto Casualty Mutual (fictional) was denied by the payer with CARC 197, a non-threshold denial reason. The line is entity dev-018-r1|PCR00100765|2, with 48.00 at risk; the remittance was paid by check, trace number 107479, payment amount 277.55, dated 2026-10-19, and the exception was 32 days old as of 2026-11-20. Review the denial reason code and decide whether to correct and resubmit the line or write it off."
+ },
+ "input_tokens": 899,
+ "output_tokens": 189,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUYH8nY8ssbhRDu6uPiq",
+ "message_id": "msg_011ChUYH8rzVVGjUBtbiB2fv",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"A service line on remittance dev-018-r1 from Pinecrest Auto Casualty Mutual (fictional) was denied by the payer with CARC 197, a non-threshold denial reason. The line is entity dev-018-r1|PCR00100765|2, with 48.00 at risk; the remittance was paid by check, trace number 107479, payment amount 277.55, dated 2026-10-19, and the exception was 32 days old as of 2026-11-20. Review the denial reason code and decide whether to correct and resubmit the line or write it off.\"}"
+}

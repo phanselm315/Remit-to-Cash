@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "hold-011-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "hold-011-r1|PCR00500568|charge",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "185.83",
+   "age_days": 46
+  },
+  "detail": "claim charge missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "hold-011-r1",
+   "payer_name": "Harborview Workers Comp Trust (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "627.18",
+   "trace_number": "107676",
+   "payment_date": "2026-10-05"
+  }
+ },
+ "response_text": "{\"narrative\":\"The claim charge for PCR00500568 on remittance hold-011-r1 is missing or unreadable, so the required field could not be confirmed (exception EX12, rule EX12-missing). The remittance is from Harborview Workers Comp Trust (fictional), check trace number 107676, payment amount 627.18 dated 2026-10-05, and the exception has 185.83 at risk and is 46 days old as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "The claim charge for PCR00500568 on remittance hold-011-r1 is missing or unreadable, so the required field could not be confirmed (exception EX12, rule EX12-missing). The remittance is from Harborview Workers Comp Trust (fictional), check trace number 107676, payment amount 627.18 dated 2026-10-05, and the exception has 185.83 at risk and is 46 days old as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 896,
+ "output_tokens": 178,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZbtTToSe6XxwUVYsGF",
+ "message_id": "msg_011ChUZbtWwYfQFvFtfJLjVN",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"The claim charge for PCR00500568 on remittance hold-011-r1 is missing or unreadable, so the required field could not be confirmed (exception EX12, rule EX12-missing). The remittance is from Harborview Workers Comp Trust (fictional), check trace number 107676, payment amount 627.18 dated 2026-10-05, and the exception has 185.83 at risk and is 46 days old as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

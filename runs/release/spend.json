@@ -1,12 +1,12 @@
 {
   "source": "spend ledger (runs/spend_ledger.jsonl, gitignored): every model call made by this build",
-  "calls": 1986,
-  "total_usd": 7.3548,
+  "calls": 2698,
+  "total_usd": 9.8457,
   "by_step": {
-    "extract": 1.984,
-    "narrative": 5.3708
+    "extract": 2.4978,
+    "narrative": 7.3479
   },
   "cap_usd": 20.0,
   "first_call_utc": "2026-11-25T04:00:41+00:00",
-  "last_call_utc": "2026-11-27T16:00:30+00:00"
+  "last_call_utc": "2026-11-28T02:55:50+00:00"
 }

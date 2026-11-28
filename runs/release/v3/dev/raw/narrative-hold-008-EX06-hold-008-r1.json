@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "hold-008",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX06",
+   "entity": "hold-008-r1",
+   "rule_id": "6.3.3",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "323.47",
+   "age_days": 45
+  },
+  "detail": "no deposit inside the window",
+  "meaning": "Remittance payment with no bank deposit after the matching window closed.",
+  "allowed_next_step": "Look for the deposit in the bank records; if it has not arrived, follow up with the payer.",
+  "remittance": {
+   "doc_id": "hold-008-r1",
+   "payer_name": "Lakeshore Mutual Health Plan (fictional)",
+   "payment_method": "EFT",
+   "payment_amount": "323.47",
+   "trace_number": "229790186180",
+   "payment_date": "2026-10-06"
+  }
+ },
+ "response_text": "{\"narrative\":\"Remittance hold-008-r1 from Lakeshore Mutual Health Plan (fictional) shows an EFT payment of 323.47 dated 2026-10-06 (trace number 229790186180), but no bank deposit was found inside the matching window. As of 2026-11-20 the item is 45 days old with 323.47 at risk, flagged under rule 6.3.3 (EX06) for review. Next step: look for the deposit in the bank records; if it has not arrived, follow up with the payer.\"}",
+ "parsed": {
+  "narrative": "Remittance hold-008-r1 from Lakeshore Mutual Health Plan (fictional) shows an EFT payment of 323.47 dated 2026-10-06 (trace number 229790186180), but no bank deposit was found inside the matching window. As of 2026-11-20 the item is 45 days old with 323.47 at risk, flagged under rule 6.3.3 (EX06) for review. Next step: look for the deposit in the bank records; if it has not arrived, follow up with the payer."
+ },
+ "input_tokens": 891,
+ "output_tokens": 174,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZUaK7W9HbEsm92pMN9",
+ "message_id": "msg_011ChUZUaNb5q57xrMFgkXx6",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"Remittance hold-008-r1 from Lakeshore Mutual Health Plan (fictional) shows an EFT payment of 323.47 dated 2026-10-06 (trace number 229790186180), but no bank deposit was found inside the matching window. As of 2026-11-20 the item is 45 days old with 323.47 at risk, flagged under rule 6.3.3 (EX06) for review. Next step: look for the deposit in the bank records; if it has not arrived, follow up with the payer.\"}"
+}

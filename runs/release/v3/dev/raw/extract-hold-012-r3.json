@@ -1,0 +1,228 @@
+{
+ "step": "extract",
+ "doc_id": "hold-012-r3",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "prompt_sha256": "523895efe63515fb64e816613860975abfb3bd7c0d475808a21cd4dec7919466",
+ "input_tokens": 3850,
+ "output_tokens": 1974,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "cost_usd": 0.001372,
+ "latency_s": 6.569,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZd7N8g1UJroqSjGmki",
+ "message_id": "msg_011ChUZd7SbXk7yaVZuUu13g",
+ "served_model": "claude-haiku-5-5",
+ "input_text": "Document hold-012-r3.pdf, 1 page(s). Text layer:\n\n=== page 1 ===\nL1: Harborview Workers Comp Trust (fictional)\nL2: Provider Remittance Advice / Explanation of Benefits\nL3: SYNTHETIC DOCUMENT - FICTIONAL PAYER AND PROVIDER - NOT A REAL REMITTANCE\nL4: Payee: Northwind Motion PT - Quarry Road (fictional)\nL5: Payee NPI: 1295334279\nL6: Check number: 107759\nL7: Check date: 10/07/2026\nL8: Payment method: CHECK\nL9: Patient account: PATIENT-5032 Patient control no: CLM-500032 Payer claim no: PCR00500610\nL10: Status: PAID Service date: 09/07/2026\nL11: DOS CPT MOD UNITS BILLED ALLOWED PAID ADJUSTMENTS (GRP-CARC AMT)\nL12: 09/07/2026 97140 GP 3 126.00 90.97 90.97 CO-45 35.03\nL13: 09/07/2026 97112 GP 2 96.00 69.31 69.31 CO-45 26.69\nL14: 09/07/2026 97530 GP 3 156.00 112.63 112.63 CO-45 43.37\nL15: Claim totals Billed 378.00 Paid 272.91 Patient resp 0.00\nL16: Total payment: $272.91\nL17: Page 1 - end of remittance",
+ "response_text": "{\"payer_name\":{\"value\":\"Harborview Workers Comp Trust (fictional)\",\"line\":1,\"quote\":\"Harborview Workers Comp Trust (fictional)\"},\"payee_npi\":{\"value\":\"1295334279\",\"line\":5,\"quote\":\"Payee NPI: 1295334279\"},\"payment_method\":{\"value\":\"CHK\",\"line\":8,\"quote\":\"Payment method: CHECK\"},\"payment_amount\":{\"value\":\"272.91\",\"line\":16,\"quote\":\"Total payment: $272.91\"},\"trace_number\":{\"value\":\"107759\",\"line\":6,\"quote\":\"Check number: 107759\"},\"payment_date\":{\"value\":\"2026-10-07\",\"line\":7,\"quote\":\"Check date: 10/07/2026\"},\"claims\":[{\"payer_claim_ref\":{\"value\":\"PCR00500610\",\"line\":9,\"quote\":\"Payer claim no: PCR00500610\"},\"patient_ctrl_no\":{\"value\":\"CLM-500032\",\"line\":9,\"quote\":\"Patient control no: CLM-500032\"},\"patient_acct\":{\"value\":\"PATIENT-5032\",\"line\":9,\"quote\":\"Patient account: PATIENT-5032\"},\"status\":{\"value\":\"paid\",\"line\":10,\"quote\":\"Status: PAID\"},\"dos_from\":{\"value\":\"2026-09-07\",\"line\":10,\"quote\":\"Service date: 09/07/2026\"},\"charge\":{\"value\":\"378.00\",\"line\":15,\"quote\":\"Billed 378.00\"},\"paid\":{\"value\":\"272.91\",\"line\":15,\"quote\":\"Paid 272.91\"},\"patient_resp\":{\"value\":\"0.00\",\"line\":15,\"quote\":\"Patient resp 0.00\"},\"claim_adjustments\":[],\"lines\":[{\"cpt\":{\"value\":\"97140\",\"line\":12,\"quote\":\"97140\"},\"modifiers\":{\"value\":\"GP\",\"line\":12,\"quote\":\"GP\"},\"units\":{\"value\":\"3\",\"line\":12,\"quote\":\"3\"},\"charge\":{\"value\":\"126.00\",\"line\":12,\"quote\":\"126.00\"},\"allowed\":{\"value\":\"90.97\",\"line\":12,\"quote\":\"90.97\"},\"paid\":{\"value\":\"90.97\",\"line\":12,\"quote\":\"90.97\"},\"adjustments\":[{\"group\":\"CO\",\"carc\":\"45\",\"amount\":{\"value\":\"35.03\",\"line\":12,\"quote\":\"35.03\"}}]},{\"cpt\":{\"value\":\"97112\",\"line\":13,\"quote\":\"97112\"},\"modifiers\":{\"value\":\"GP\",\"line\":13,\"quote\":\"GP\"},\"units\":{\"value\":\"2\",\"line\":13,\"quote\":\"2\"},\"charge\":{\"value\":\"96.00\",\"line\":13,\"quote\":\"96.00\"},\"allowed\":{\"value\":\"69.31\",\"line\":13,\"quote\":\"69.31\"},\"paid\":{\"value\":\"69.31\",\"line\":13,\"quote\":\"69.31\"},\"adjustments\":[{\"group\":\"CO\",\"carc\":\"45\",\"amount\":{\"value\":\"26.69\",\"line\":13,\"quote\":\"26.69\"}}]},{\"cpt\":{\"value\":\"97530\",\"line\":14,\"quote\":\"97530\"},\"modifiers\":{\"value\":\"GP\",\"line\":14,\"quote\":\"GP\"},\"units\":{\"value\":\"3\",\"line\":14,\"quote\":\"3\"},\"charge\":{\"value\":\"156.00\",\"line\":14,\"quote\":\"156.00\"},\"allowed\":{\"value\":\"112.63\",\"line\":14,\"quote\":\"112.63\"},\"paid\":{\"value\":\"112.63\",\"line\":14,\"quote\":\"112.63\"},\"adjustments\":[{\"group\":\"CO\",\"carc\":\"45\",\"amount\":{\"value\":\"43.37\",\"line\":14,\"quote\":\"43.37\"}}]}]}],\"provider_adjustments\":[]}",
+ "parsed": {
+  "payer_name": {
+   "value": "Harborview Workers Comp Trust (fictional)",
+   "line": 1,
+   "quote": "Harborview Workers Comp Trust (fictional)"
+  },
+  "payee_npi": {
+   "value": "1295334279",
+   "line": 5,
+   "quote": "Payee NPI: 1295334279"
+  },
+  "payment_method": {
+   "value": "CHK",
+   "line": 8,
+   "quote": "Payment method: CHECK"
+  },
+  "payment_amount": {
+   "value": "272.91",
+   "line": 16,
+   "quote": "Total payment: $272.91"
+  },
+  "trace_number": {
+   "value": "107759",
+   "line": 6,
+   "quote": "Check number: 107759"
+  },
+  "payment_date": {
+   "value": "2026-10-07",
+   "line": 7,
+   "quote": "Check date: 10/07/2026"
+  },
+  "claims": [
+   {
+    "payer_claim_ref": {
+     "value": "PCR00500610",
+     "line": 9,
+     "quote": "Payer claim no: PCR00500610"
+    },
+    "patient_ctrl_no": {
+     "value": "CLM-500032",
+     "line": 9,
+     "quote": "Patient control no: CLM-500032"
+    },
+    "patient_acct": {
+     "value": "PATIENT-5032",
+     "line": 9,
+     "quote": "Patient account: PATIENT-5032"
+    },
+    "status": {
+     "value": "paid",
+     "line": 10,
+     "quote": "Status: PAID"
+    },
+    "dos_from": {
+     "value": "2026-09-07",
+     "line": 10,
+     "quote": "Service date: 09/07/2026"
+    },
+    "charge": {
+     "value": "378.00",
+     "line": 15,
+     "quote": "Billed 378.00"
+    },
+    "paid": {
+     "value": "272.91",
+     "line": 15,
+     "quote": "Paid 272.91"
+    },
+    "patient_resp": {
+     "value": "0.00",
+     "line": 15,
+     "quote": "Patient resp 0.00"
+    },
+    "claim_adjustments": [],
+    "lines": [
+     {
+      "cpt": {
+       "value": "97140",
+       "line": 12,
+       "quote": "97140"
+      },
+      "modifiers": {
+       "value": "GP",
+       "line": 12,
+       "quote": "GP"
+      },
+      "units": {
+       "value": "3",
+       "line": 12,
+       "quote": "3"
+      },
+      "charge": {
+       "value": "126.00",
+       "line": 12,
+       "quote": "126.00"
+      },
+      "allowed": {
+       "value": "90.97",
+       "line": 12,
+       "quote": "90.97"
+      },
+      "paid": {
+       "value": "90.97",
+       "line": 12,
+       "quote": "90.97"
+      },
+      "adjustments": [
+       {
+        "group": "CO",
+        "carc": "45",
+        "amount": {
+         "value": "35.03",
+         "line": 12,
+         "quote": "35.03"
+        }
+       }
+      ]
+     },
+     {
+      "cpt": {
+       "value": "97112",
+       "line": 13,
+       "quote": "97112"
+      },
+      "modifiers": {
+       "value": "GP",
+       "line": 13,
+       "quote": "GP"
+      },
+      "units": {
+       "value": "2",
+       "line": 13,
+       "quote": "2"
+      },
+      "charge": {
+       "value": "96.00",
+       "line": 13,
+       "quote": "96.00"
+      },
+      "allowed": {
+       "value": "69.31",
+       "line": 13,
+       "quote": "69.31"
+      },
+      "paid": {
+       "value": "69.31",
+       "line": 13,
+       "quote": "69.31"
+      },
+      "adjustments": [
+       {
+        "group": "CO",
+        "carc": "45",
+        "amount": {
+         "value": "26.69",
+         "line": 13,
+         "quote": "26.69"
+        }
+       }
+      ]
+     },
+     {
+      "cpt": {
+       "value": "97530",
+       "line": 14,
+       "quote": "97530"
+      },
+      "modifiers": {
+       "value": "GP",
+       "line": 14,
+       "quote": "GP"
+      },
+      "units": {
+       "value": "3",
+       "line": 14,
+       "quote": "3"
+      },
+      "charge": {
+       "value": "156.00",
+       "line": 14,
+       "quote": "156.00"
+      },
+      "allowed": {
+       "value": "112.63",
+       "line": 14,
+       "quote": "112.63"
+      },
+      "paid": {
+       "value": "112.63",
+       "line": 14,
+       "quote": "112.63"
+      },
+      "adjustments": [
+       {
+        "group": "CO",
+        "carc": "45",
+        "amount": {
+         "value": "43.37",
+         "line": 14,
+         "quote": "43.37"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "provider_adjustments": []
+ }
+}

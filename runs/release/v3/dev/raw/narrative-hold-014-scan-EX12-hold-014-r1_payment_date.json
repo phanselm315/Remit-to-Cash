@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "hold-014-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "hold-014-r1|payment_date",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "407.30",
+   "age_days": null
+  },
+  "detail": "payment date missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "hold-014-r1",
+   "payer_name": "Pinecrest Auto Casualty Mutual (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "407.30",
+   "trace_number": null,
+   "payment_date": null
+  }
+ },
+ "response_text": "{\"narrative\":\"The payment date on remittance hold-014-r1 from Pinecrest Auto Casualty Mutual (fictional) is missing or unreadable, so the required field is absent or its extraction citation failed (rule EX12-missing). The check payment (CHK) is for 407.30, which is the amount at risk, and the trace number is also blank; this was reviewed as of 2026-11-20 in bundle hold-014-scan. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "The payment date on remittance hold-014-r1 from Pinecrest Auto Casualty Mutual (fictional) is missing or unreadable, so the required field is absent or its extraction citation failed (rule EX12-missing). The check payment (CHK) is for 407.30, which is the amount at risk, and the trace number is also blank; this was reviewed as of 2026-11-20 in bundle hold-014-scan. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 884,
+ "output_tokens": 173,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUZqTtz1rkXDSEuP1otU",
+ "message_id": "msg_011ChUZqTyCuHaiCdPMwQyM5",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"The payment date on remittance hold-014-r1 from Pinecrest Auto Casualty Mutual (fictional) is missing or unreadable, so the required field is absent or its extraction citation failed (rule EX12-missing). The check payment (CHK) is for 407.30, which is the amount at risk, and the trace number is also blank; this was reviewed as of 2026-11-20 in bundle hold-014-scan. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

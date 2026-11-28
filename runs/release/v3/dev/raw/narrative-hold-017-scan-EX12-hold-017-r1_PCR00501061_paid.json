@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "hold-017-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "hold-017-r1|PCR00501061|paid",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "0.00",
+   "age_days": 44
+  },
+  "detail": "claim paid missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "hold-017-r1",
+   "payer_name": "Silverline Senior Advantage Plan (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "129.74",
+   "trace_number": "107829",
+   "payment_date": "2026-10-07"
+  }
+ },
+ "response_text": "{\"narrative\":\"The claim paid amount is missing or unreadable on remittance document hold-017-r1 (entity hold-017-r1|PCR00501061|paid), so the required field is missing or its extraction citation failed under rule EX12-missing. The remittance is from Silverline Senior Advantage Plan (fictional), check trace number 107829, payment amount 129.74, dated 2026-10-07, and the exception is 44 days old as of 2026-11-20 with dollars at risk of 0.00. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "The claim paid amount is missing or unreadable on remittance document hold-017-r1 (entity hold-017-r1|PCR00501061|paid), so the required field is missing or its extraction citation failed under rule EX12-missing. The remittance is from Silverline Senior Advantage Plan (fictional), check trace number 107829, payment amount 129.74, dated 2026-10-07, and the exception is 44 days old as of 2026-11-20 with dollars at risk of 0.00. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 897,
+ "output_tokens": 196,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUa8WmcRLMgmuwu7d32w",
+ "message_id": "msg_011ChUa8Wqa9A9P7PGVKhFdS",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"The claim paid amount is missing or unreadable on remittance document hold-017-r1 (entity hold-017-r1|PCR00501061|paid), so the required field is missing or its extraction citation failed under rule EX12-missing. The remittance is from Silverline Senior Advantage Plan (fictional), check trace number 107829, payment amount 129.74, dated 2026-10-07, and the exception is 44 days old as of 2026-11-20 with dollars at risk of 0.00. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}

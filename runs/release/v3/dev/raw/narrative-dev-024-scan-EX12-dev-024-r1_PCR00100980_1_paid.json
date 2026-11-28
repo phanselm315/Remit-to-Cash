@@ -1,0 +1,39 @@
+{
+ "model": "claude-sonnet-5-5",
+ "facts": {
+  "bundle_id": "dev-024-scan",
+  "as_of": "2026-11-20",
+  "exception": {
+   "type": "EX12",
+   "entity": "dev-024-r1|PCR00100980|1|paid",
+   "rule_id": "EX12-missing",
+   "disposition": "REVIEW",
+   "dollars_at_risk": "84.00",
+   "age_days": 21
+  },
+  "detail": "line paid missing or unreadable",
+  "meaning": "Required field missing on the document, or its extraction citation failed.",
+  "allowed_next_step": "Find the missing value on the source document or obtain it from the payer before posting.",
+  "remittance": {
+   "doc_id": "dev-024-r1",
+   "payer_name": "Harborview Workers Comp Trust (fictional)",
+   "payment_method": "CHK",
+   "payment_amount": "359.74",
+   "trace_number": "107651",
+   "payment_date": "2026-10-30"
+  }
+ },
+ "response_text": "{\"narrative\":\"The paid amount for line 1 of claim PCR00100980 on remittance dev-024-r1 from Harborview Workers Comp Trust (fictional) is missing or unreadable, so the required field is absent or its extraction citation failed (exception EX12, rule EX12-missing). The remittance shows a payment of 359.74 by check, trace number 107651, dated 2026-10-30, and the exception has 84.00 at risk and has been open 21 days as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}",
+ "parsed": {
+  "narrative": "The paid amount for line 1 of claim PCR00100980 on remittance dev-024-r1 from Harborview Workers Comp Trust (fictional) is missing or unreadable, so the required field is absent or its extraction citation failed (exception EX12, rule EX12-missing). The remittance shows a payment of 359.74 by check, trace number 107651, dated 2026-10-30, and the exception has 84.00 at risk and has been open 21 days as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting."
+ },
+ "input_tokens": 897,
+ "output_tokens": 194,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 0,
+ "stop_reason": "end_turn",
+ "request_id": "req_011ChUYnQKzHZjGCBg3vDBrR",
+ "message_id": "msg_011ChUYnQQwkJ2XjFLZCPuUB",
+ "served_model": "claude-sonnet-5-5",
+ "raw_text": "{\"narrative\":\"The paid amount for line 1 of claim PCR00100980 on remittance dev-024-r1 from Harborview Workers Comp Trust (fictional) is missing or unreadable, so the required field is absent or its extraction citation failed (exception EX12, rule EX12-missing). The remittance shows a payment of 359.74 by check, trace number 107651, dated 2026-10-30, and the exception has 84.00 at risk and has been open 21 days as of 2026-11-20. Next step: find the missing value on the source document or obtain it from the payer before posting.\"}"
+}
