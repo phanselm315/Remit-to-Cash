@@ -69,8 +69,9 @@ The calls that were mine, each recorded in [`DECISIONS.md`](./DECISIONS.md):
 - Scanned results are reported apart from text-layer paper and 835s and never blended into one rate.
 - No real users. The personas and the "before" workflow are premises from my own operating background. I did not
   interview posters or controllers for this build.
-- Human review is not built: there is no reviewer, resolution log or reason codes. EX11 (underpayment against
-  contracted rates) is not built either.
+- Human review is built as a review screen and an append-only resolution log (D-039), but nobody outside this
+  build has used it, and it has no login, roles or server. EX11 (underpayment against contracted rates) is not
+  built.
 
 ## What this shows for forward-deployed FS work
 I built it as a worked example of forward-deployed product work in financial services, the kind where a
@@ -98,6 +99,21 @@ concentration, top of the queue). Both come from saved outputs only, and the rel
 Holdout examples: v1 [`queue.csv`](./runs/release/holdout/queue.csv) and
 [`cfo_report.md`](./runs/release/holdout/cfo_report.md); OCR v2 [`queue.csv`](./runs/release/v2/holdout/queue.csv)
 and [`cfo_report.md`](./runs/release/v2/holdout/cfo_report.md).
+
+**Review screen (D-039).** `r2c report --review RUN_DIR --inputs-root DIR` writes `review.html`, one self-contained
+page with no server and no network calls. It lists the queue in the same order and gives each item:
+- its rule detail, next step and narrative;
+- the evidence: every value the system read, with the source text it was cited from and the cited characters
+  highlighted. A blank or uncited value is labelled as such, and the page's full text is shown so a reviewer can find
+  it.
+
+The reviewer approves, corrects or rejects each item with a reason code and a note, then exports the decisions.
+`r2c review import FILE --run RUN_DIR` checks every line against the run and appends it to `resolutions.jsonl`, which
+is never rewritten. A later decision supersedes an earlier one, and both stay on record.
+
+Nothing here posts. A decision records what a person decided, and the posting happens in the customer's own system.
+The reason codes are a starter list for a controller to sign off. Example:
+[`review.html`](./runs/release/v2/dev/review.html) for the OCR v2 dev run.
 
 ## How it works
 | Step | Who does it | Control |
@@ -278,9 +294,11 @@ also used the scans from before tuning.
   false AUTO_CLEAR.
 - Narratives are checked for unsupported numbers and nothing else. Nobody scored whether each one names the right
   cause and next step, because the judge was cut.
-- Not built: underpayment against contracted rates (EX11) and human review (no reviewer, resolution log or reason
-  codes). Earlier scorecards say review was simulated and the CFO report unit-tested. Both statements were wrong when
-  written, and the harness text is corrected. The queue and CFO report were built afterwards, from saved outputs.
+- Not built: underpayment against contracted rates (EX11). Human review was built last (D-039): a static review
+  page and a resolution log. It has no login, roles, server or connection to a billing system. Real reviewers have
+  not used it, and its reason codes have not been signed off by a controller. Earlier scorecards said review was
+  simulated and the CFO report unit-tested. Both statements were wrong when written, and the harness text is
+  corrected.
 - Not run: the LLM judge (D-029). The Sonnet extraction comparison ran on dev only (D-030).
 - Reuse is untested. `evalkit/` holds no healthcare logic, but I have not built a second workflow on it.
 - One holdout run on a small split. I measured run-to-run variance on dev only.
@@ -292,7 +310,8 @@ also used the scans from before tuning.
   signs, and any later change goes through the approval policy in spec section 11.
 - The holdout comes from the client's own labelled remits. A model or prompt upgrade means a new release candidate
   and a new holdout run; model IDs and prompt hashes are already recorded in every run manifest.
-- The resolution log gets built: reviewer, reason code and timestamp on every REVIEW and BLOCK item.
+- The review screen moves behind the client's login, with roles. Its resolution log (reviewer, reason code,
+  timestamp on every REVIEW and BLOCK item) feeds rule tuning, and approved items export to their billing system.
 - Real scans and real X12 variation come in, with their own failure tests. The scan damage and the OCR cutoff get
   set on the client's own dev scans, never on their holdout.
 - AUTO_CLEAR starts narrow and widens only while false AUTO_CLEARs stay at zero on the client's data.

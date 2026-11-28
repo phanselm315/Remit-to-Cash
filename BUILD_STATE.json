@@ -793,6 +793,15 @@
       "scope": "The single holdout run for release candidate 2, on the v2 holdout (golden/v2, separate seed, never run before): run id holdout-rc2. The CLI counts holdout runs across golden versions, so this record is what lets the rc2 run through; it covers exactly one run. Approved as holdout_run_rc2 (D-032) and confirmed after the dev rerun.",
       "source": "Peter's messages to the build session: 2026-11-25T22:29:40Z ('5, yes', holdout_run_rc2) and 2026-11-27T15:08:06Z ('A. ... then the CO-45 repair, dev rerun, and holdout.')",
       "decision_record": "D-032"
+    },
+    {
+      "item": "review_screen",
+      "by": "Peter",
+      "date": "2026-11-28",
+      "status": "approved",
+      "scope": "Build the human review screen (previously out of scope: 'Human review is not built'): a self-contained HTML review page generated from a run's saved outputs, with the ranked queue, the cited source text highlighted, approve / correct / reject actions with a reason code and note, and an export; plus an import command that validates decisions and appends them to an append-only resolution log. No posting, no new dependency, no change to the pipeline, rules or dispositions. Reason codes are a starter list for the customer's controller to sign off. Then a one-page pilot plan.",
+      "source": "Peter's message to the build session, 2026-11-28T15:51:32Z: 'Review screen then pilot plan', answering the options in the 'what's next for a customer' reply",
+      "decision_record": "D-039"
     }
   ],
   "holdout_runs": [

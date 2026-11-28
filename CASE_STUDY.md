@@ -68,8 +68,9 @@ accuracy, cost and what was not tested. The README's results come straight from 
 This build stops at a measured benchmark, so adoption is a plan. A team would start with REVIEW-heavy operation and
 widen AUTO_CLEAR only as false AUTO_CLEARs stay at zero on their own data. A reviewer gets a ranked `queue.csv` (each
 exception with dollars at risk, age, rule detail, next step and its narrative), and the CFO gets `cfo_report.md` with
-the remit-to-cash tie-out by month. Both are generated from saved outputs. The resolution log (reviewer, reason code,
-timestamp) is not built; it is the next piece a client team would need. Sizing comes from the client's own numbers:
+the remit-to-cash tie-out by month. Both are generated from saved outputs. A review page shows each item with the source text its values were
+cited from, and records approve, correct or reject with a reason code into an append-only resolution log (D-039). It
+is static (no login, roles or server), and putting it behind the client's login is the next piece a team would need. Sizing comes from the client's own numbers:
 remits per month, minutes per manual tie-out, and the share that can AUTO_CLEAR at zero false clears on their holdout.
 The harness is the maintenance loop: each change ships with a regression test that fails
 before the fix, the scorecard is regenerated, and the release gate blocks on any FAIL or SKIPPED check. The reusable

@@ -95,6 +95,15 @@ def cmd_run(a: argparse.Namespace) -> int:
 def cmd_report(a: argparse.Namespace) -> int:
     """Version comparison tables from tracked scorecards (spec section 14). --write fills the generated blocks of the
     given markdown files in place; without it, the blocks are printed."""
+    if a.review:
+        if not a.inputs_root:
+            print("--review needs --inputs-root DIR (the folder holding <case>/inputs for the run)", file=sys.stderr)
+            return 2
+        from r2c.report.review import write_review
+
+        for d in a.review:
+            print(f"wrote {write_review(Path(d), Path(a.inputs_root))}")
+        return 0
     if a.queue:
         from r2c.report.queue import write_reports
 
@@ -103,7 +112,7 @@ def cmd_report(a: argparse.Namespace) -> int:
             print(f"wrote {q} and {r}")
         return 0
     if not a.compare:
-        print("give --compare or --queue RUN_DIR", file=sys.stderr)
+        print("give --compare, --queue RUN_DIR or --review RUN_DIR", file=sys.stderr)
         return 2
     from r2c.report.compare import blocks, fill
 
@@ -119,6 +128,22 @@ def cmd_report(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_review_import(a: argparse.Namespace) -> int:
+    """Exit 2 on any invalid decision; nothing is written then."""
+    from r2c.report.review import ReviewImportError, import_decisions
+
+    try:
+        s = import_decisions(Path(a.decisions), Path(a.run))
+    except ReviewImportError as err:
+        print(f"refused: {err}", file=sys.stderr)
+        return 2
+    print(
+        f"imported {s['imported']} decision(s) into {Path(a.run) / 'resolutions.jsonl'}; "
+        f"items decided {s['decided_items']}, open {s['open_items']}; by action {s['by_action']}"
+    )
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="r2c")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -126,7 +151,15 @@ def main(argv: list[str] | None = None) -> int:
     rp.add_argument("--compare", action="store_true", help="versions listed in runs/release/versions.json")
     rp.add_argument("--queue", nargs="+", metavar="RUN_DIR", help="write queue.csv and cfo_report.md for saved runs")
     rp.add_argument("--write", nargs="*", metavar="FILE")
+    rp.add_argument("--review", nargs="+", metavar="RUN_DIR", help="write review.html, the human review screen (D-039)")
+    rp.add_argument("--inputs-root", metavar="DIR", help="for --review: the folder holding <case>/inputs for the run")
     rp.set_defaults(fn=cmd_report)
+    rv = sub.add_parser("review", help="human review: import exported decisions into a run's resolution log")
+    rv_sub = rv.add_subparsers(dest="review_cmd", required=True)
+    ri = rv_sub.add_parser("import", help="validate decisions and append them to RUN_DIR/resolutions.jsonl")
+    ri.add_argument("decisions")
+    ri.add_argument("--run", required=True, metavar="RUN_DIR")
+    ri.set_defaults(fn=cmd_review_import)
     r = sub.add_parser("run", help="run the pipeline on one bundle's inputs/ folder")
     r.add_argument("--inputs", required=True)
     r.add_argument("--out", help="write the RunOutput JSON here (default stdout)")
