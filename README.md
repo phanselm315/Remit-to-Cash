@@ -306,6 +306,9 @@ also used the scans from before tuning.
   record.
 
 ## What changes with a client
+The pilot I would run is in [`docs/PILOT_PLAN.md`](./docs/PILOT_PLAN.md): one clinic group, 60 days in shadow mode,
+nothing posted, judged on a held-back set of their own labelled remits.
+
 - The rules get signed off first. `golden/v1/CONVENTIONS.md` and the decisions log are the artifacts a controller
   signs, and any later change goes through the approval policy in spec section 11.
 - The holdout comes from the client's own labelled remits. A model or prompt upgrade means a new release candidate
