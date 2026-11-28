@@ -24,6 +24,8 @@ Each value is an object `{"value", "line", "quote"}`:
   the row itself: the amounts must still satisfy BILLED - PAID = sum of the row's adjustments. Put each printed amount
   in its column and leave the blank column null.
 - Ignore stray single characters and watermarks (for example a vertical "COPY").
+- On a scanned page, `--` in an amount column marks a column the document leaves blank: that field is
+  null, and a value from the next column never moves into it.
 - A `?` in the text marks a character the scanner could not read. A value containing `?` is unreadable: leave it
   null.
 

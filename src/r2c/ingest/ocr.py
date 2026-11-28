@@ -47,26 +47,67 @@ def engine_info() -> dict:
             version = str(pytesseract.get_tesseract_version())
         except Exception:
             version = None
-    return {"engine": "tesseract", "version": version, "dpi": OCR_DPI, "conf_floor": OCR_CONF_FLOOR}
+    return {
+        "engine": "tesseract",
+        "version": version,
+        "dpi": OCR_DPI,
+        "conf_floor": OCR_CONF_FLOOR,
+        "column_gaps": GAP,
+    }
 
 
 def _mask(word: str) -> str:
     return re.sub(r"[A-Za-z0-9]", "?", word)
 
 
+# Word = (text, left, width) in page pixels.
+Word = tuple[str, int, int]
+_AMOUNT_COLUMNS = ("BILLED", "ALLOWED", "PAID")
+_ROW_DATE = re.compile(r"^\d\d/\d\d/\d{4}$")
+GAP = "--"
+
+
+def mark_column_gaps(lines: list[list[Word]]) -> list[list[str]]:
+    """Print `--` where a table row leaves an amount column empty (D-037 fix 2). Column centers come from the BILLED,
+    ALLOWED and PAID header words on the page; a column counts as printed if any word, readable or not, has its
+    center within half the narrowest column spacing of the column center. Only a dated row with exactly one of the
+    three columns empty is marked. Without a header nothing is marked."""
+    out = [[w for w, _, _ in ws] for ws in lines]
+    centers: dict[str, float] | None = None
+    for n, ws in enumerate(lines):
+        names = {w.upper().strip(".,:;"): x + wd / 2 for w, x, wd in ws}
+        if all(c in names for c in _AMOUNT_COLUMNS):
+            centers = {c: names[c] for c in _AMOUNT_COLUMNS}
+            continue
+        if centers is None or not any(_ROW_DATE.match(w) for w, _, _ in ws[:3]):
+            continue
+        xs = sorted(centers.values())
+        half = min(b - a for a, b in zip(xs, xs[1:], strict=False)) / 2
+        mids = [x + wd / 2 for _, x, wd in ws]
+        empty = [c for c in _AMOUNT_COLUMNS if not any(abs(m - centers[c]) < half for m in mids)]
+        if len(empty) != 1:  # a table row prints at least two of the three amounts; anything else is not a row
+            continue
+        row = list(out[n])
+        row.insert(sum(1 for m in mids if m < centers[empty[0]]), GAP)
+        out[n] = row
+    return out
+
+
 def _page_text(img) -> str:
     import pytesseract
 
     data = pytesseract.image_to_data(img, config="--psm 6", output_type=pytesseract.Output.DICT)
-    lines: dict[tuple[int, int, int], list[str]] = {}
+    lines: dict[tuple[int, int, int], list[Word]] = {}
     for i, word in enumerate(data["text"]):
         word = (word or "").strip()
         if not word:
             continue
         conf = float(data["conf"][i])
         key = (data["block_num"][i], data["par_num"][i], data["line_num"][i])
-        lines.setdefault(key, []).append(word if conf >= OCR_CONF_FLOOR else _mask(word))
-    return "\n".join(" ".join(ws) for _, ws in sorted(lines.items()))
+        text = word if conf >= OCR_CONF_FLOOR else _mask(word)
+        lines.setdefault(key, []).append((text, int(data["left"][i]), int(data["width"][i])))
+    rows = mark_column_gaps([ws for _, ws in sorted(lines.items())])
+    return "\n".join(" ".join(ws) for ws in rows)
 
 
 @lru_cache(maxsize=256)

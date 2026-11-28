@@ -82,3 +82,8 @@ def test_a_value_cannot_be_cited_to_the_gap_marker():
 def test_the_prompt_explains_the_gap_marker():
     prompt = (ROOT / "src" / "r2c" / "prompts" / "paper_extract_v1.md").read_text(encoding="utf-8")
     assert "`--`" in prompt
+
+
+def test_a_dated_line_without_amounts_is_not_a_row():
+    line = [("Check", 100, 80), ("date:", 200, 60), ("10/15/2026", 300, 120), ("Check", 700, 80), ("number:", 800, 90)]
+    assert ocr.mark_column_gaps([HEADER, line])[1] == [w for w, _, _ in line]
