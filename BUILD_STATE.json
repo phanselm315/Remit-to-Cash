@@ -832,6 +832,33 @@
       "scope": "About $2-3 of model spend for v3 against the $20 cap (D-008); about $7.35 spent before v3.",
       "source": "Peter's message to the build session, 2026-11-28T00:07:24Z: 'approve v3, with one addition: a repaired ID must match exactly one ledger claim or the item is blocked'",
       "decision_record": "D-037"
+    },
+    {
+      "item": "v3_masked_id_fix",
+      "by": "Peter",
+      "date": "2026-11-28",
+      "status": "approved",
+      "scope": "Option A: recover payer claim numbers and other identifiers that OCR read below the cutoff, held to the one-ledger-claim rule, with a regression test that fails first; then one dev run.",
+      "source": "Peter's message to the build session, 2026-11-28T02:20:59Z: 'A, no B. Then write up v3 as blocked by G6 by design, no holdout, push the v3 branch.'",
+      "decision_record": "D-038"
+    },
+    {
+      "item": "v3_cite_failure_values_kept",
+      "by": "Peter",
+      "date": "2026-11-28",
+      "status": "declined",
+      "scope": "Option B (leave a value blank when its cite fails, which would clear G6) was declined. A value whose cite fails stays in the output, uncited, and its item is BLOCKed; G6 reports it. v3 is written up as blocked by G6 by design.",
+      "source": "Peter's message to the build session, 2026-11-28T02:20:59Z: 'A, no B. Then write up v3 as blocked by G6 by design, no holdout, push the v3 branch.'",
+      "decision_record": "D-038"
+    },
+    {
+      "item": "v3_no_holdout",
+      "by": "Peter",
+      "date": "2026-11-28",
+      "status": "approved",
+      "scope": "No v3 holdout run. The v3 holdout stays unopened; release candidate 3 is written up as blocked, and the v3 branch is pushed.",
+      "source": "Peter's message to the build session, 2026-11-28T02:20:59Z: 'A, no B. Then write up v3 as blocked by G6 by design, no holdout, push the v3 branch.'",
+      "decision_record": "D-038"
     }
   ],
   "holdout_runs": [
