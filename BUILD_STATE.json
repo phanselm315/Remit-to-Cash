@@ -793,6 +793,45 @@
       "scope": "The single holdout run for release candidate 2, on the v2 holdout (golden/v2, separate seed, never run before): run id holdout-rc2. The CLI counts holdout runs across golden versions, so this record is what lets the rc2 run through; it covers exactly one run. Approved as holdout_run_rc2 (D-032) and confirmed after the dev rerun.",
       "source": "Peter's messages to the build session: 2026-11-25T22:29:40Z ('5, yes', holdout_run_rc2) and 2026-11-27T15:08:06Z ('A. ... then the CO-45 repair, dev rerun, and holdout.')",
       "decision_record": "D-032"
+    },
+    {
+      "item": "golden_set_v3",
+      "by": "Peter",
+      "date": "2026-11-28",
+      "status": "approved",
+      "scope": "Golden set v3 (docs/V3_PLAN.md step 1): dev = all v2 dev cases plus the 18 v2 holdout cases (spent by holdout-rc2) with their scanned twins, expected outputs unchanged; rc2 failure classes tagged; a fresh holdout with a new seed, same case mix, scans at the frozen damage settings, unopened until phase v3-7.",
+      "source": "Peter's message to the build session, 2026-11-28T00:07:24Z: 'approve v3, with one addition: a repaired ID must match exactly one ledger claim or the item is blocked'",
+      "decision_record": "D-037",
+      "paths": [
+        "golden/v3/"
+      ]
+    },
+    {
+      "item": "v3_fixes",
+      "by": "Peter",
+      "date": "2026-11-28",
+      "status": "approved",
+      "scope": "The v3 fixes (docs/V3_PLAN.md step 2), each with a regression test that fails first: (1) ID-field character repair in OCR text; (2) column placement by word position with a '--' gap marker and one prompt line; (3) targeted digits-only re-read of masked amounts at the same cutoff; (4) positional key for a claim whose payer claim number cannot be read (item-key convention change).",
+      "source": "Peter's message to the build session, 2026-11-28T00:07:24Z: 'approve v3, with one addition: a repaired ID must match exactly one ledger claim or the item is blocked'",
+      "decision_record": "D-037"
+    },
+    {
+      "item": "repaired_id_one_claim_rule",
+      "by": "Peter",
+      "date": "2026-11-28",
+      "status": "approved",
+      "scope": "Peter's addition: an item whose ID was changed by the ID-field repair must match exactly one ledger claim; otherwise the item is BLOCKed.",
+      "source": "Peter's message to the build session, 2026-11-28T00:07:24Z: 'approve v3, with one addition: a repaired ID must match exactly one ledger claim or the item is blocked'",
+      "decision_record": "D-037"
+    },
+    {
+      "item": "v3_spend",
+      "by": "Peter",
+      "date": "2026-11-28",
+      "status": "approved",
+      "scope": "About $2-3 of model spend for v3 against the $20 cap (D-008); about $7.35 spent before v3.",
+      "source": "Peter's message to the build session, 2026-11-28T00:07:24Z: 'approve v3, with one addition: a repaired ID must match exactly one ledger claim or the item is blocked'",
+      "decision_record": "D-037"
     }
   ],
   "holdout_runs": [
