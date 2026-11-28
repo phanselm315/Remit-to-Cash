@@ -260,7 +260,7 @@ def import_decisions(decisions_file: Path, run_dir: Path) -> dict:
 
 _PAGE = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Review queue</title>
+<title>Remit Review Queue</title>
 <style>
 :root {{ --bg:#fbfaf8; --fg:#1f2328; --muted:#6a6f76; --card:#fff; --line:#e4e2dd; --block:#b42318; --review:#9a6700;
   --mark:#fde68a; --warn:#b42318; --accent:#1f6feb; }}
@@ -307,7 +307,8 @@ browser until you export them.</p>
 <div class="bar"><input id="who" placeholder="Reviewer name"><select id="fdisp"><option value="">All dispositions
 </option><option>BLOCK</option><option>REVIEW</option></select><select id="ftype"><option value="">All types</option>
 {types}</select><input id="q" placeholder="Search"><label><input type="checkbox" id="open"> Open only</label>
-<span id="count" class="muted"></span><button id="export">Export decisions</button></div>
+<span id="count" class="muted"></span><button id="export">Export decisions</button>
+<span id="status" class="warn" role="status"></span></div>
 {cards}
 <footer><p><b>Reason codes</b> (a starter list for your controller to sign off):</p><ul>{codes}</ul>
 <p>Import the export with <code>r2c review import decisions.jsonl --run RUN_DIR</code>: every line is checked against
@@ -359,7 +360,8 @@ this run and appended to <code>resolutions.jsonl</code>, which is never rewritte
   }});
   filter();
   document.getElementById("export").addEventListener("click", function () {{
-    if (!who.value.trim()) {{ alert("Enter your name as reviewer first."); return; }}
+    var st = document.getElementById("status"); st.textContent = "";
+    if (!who.value.trim()) {{ st.textContent = "Enter your name as reviewer first."; who.focus(); return; }}
     var lines = Object.keys(state).filter(function (k) {{ return state[k].action && state[k].reason_code; }})
       .map(function (k) {{ var s = state[k]; return JSON.stringify({{ run_id: RUN, ex_id: k, action: s.action,
         reason_code: s.reason_code, corrected_value: s.corrected_value || null, note: s.note || "",

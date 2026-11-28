@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Review queue</title>
+<title>Remit Review Queue</title>
 <style>
 :root { --bg:#fbfaf8; --fg:#1f2328; --muted:#6a6f76; --card:#fff; --line:#e4e2dd; --block:#b42318; --review:#9a6700;
   --mark:#fde68a; --warn:#b42318; --accent:#1f6feb; }
@@ -47,7 +47,8 @@ browser until you export them.</p>
 <div class="bar"><input id="who" placeholder="Reviewer name"><select id="fdisp"><option value="">All dispositions
 </option><option>BLOCK</option><option>REVIEW</option></select><select id="ftype"><option value="">All types</option>
 <option value="EX01">EX01</option><option value="EX03">EX03</option><option value="EX04">EX04</option><option value="EX05">EX05</option><option value="EX06">EX06</option><option value="EX07">EX07</option><option value="EX08">EX08</option><option value="EX09">EX09</option><option value="EX10">EX10</option><option value="EX12">EX12</option></select><input id="q" placeholder="Search"><label><input type="checkbox" id="open"> Open only</label>
-<span id="count" class="muted"></span><button id="export">Export decisions</button></div>
+<span id="count" class="muted"></span><button id="export">Export decisions</button>
+<span id="status" class="warn" role="status"></span></div>
 <article class="item" data-id="dev-029|EX12|dev-029-r1|payment_method" data-disp="BLOCK" data-type="EX12"><header><span class="rank">#1</span><span class="badge block">BLOCK</span><span class="type">EX12</span><span class="amt">$480.10</span><span class="age">39 days</span></header><p class="meta">Harborview Workers Comp Trust (fictional) · <code>dev-029-r1|payment_method</code> · rule EX12-cite</p><p class="detail">extraction cite failed: quote not found on cited line, or cited span does not contain the value</p><p class="next"><b>Next step:</b> Find the missing value on the source document or obtain it from the payer before posting.</p><details><summary>Evidence</summary><table class="ev"><tr><th>Field</th><th>Value</th><th>Cited from</th></tr><tr><th>remit.payer_name</th><td>Harborview Workers Comp Trust (fictional)</td><td><code>p1: <mark>Harborview Workers Comp Trust (fictional)</mark></code></td></tr><tr><th>remit.payee_npi</th><td>1653554951</td><td><code>p1: <mark>Payee NPI: 1653554951</mark></code></td></tr><tr><th>remit.payment_method</th><td>EFT</td><td><span class="warn">uncited: the cite check rejected it, so the item is blocked</span></td></tr><tr><th>remit.payment_amount</th><td>480.10</td><td><code>p1: <mark>Total payment: $480.10</mark></code></td></tr><tr><th>remit.trace_number</th><td>107727</td><td><code>p1: <mark>Check number: 107727</mark></code></td></tr><tr><th>remit.payment_date</th><td>2026-10-12</td><td><code>p1: <mark>Check date: 10/12/2026</mark></code></td></tr></table><details class="src"><summary>Source text of dev-029-r1</summary><pre>Harborview Workers Comp Trust (fictional)
 Provider Remittance Advice / Explanation of Benefits
 SYNTHETIC DOCUMENT - FICTIONAL PAYER AND PROVIDER - NOT A REAL REMITTANCE
@@ -12892,7 +12893,8 @@ this run and appended to <code>resolutions.jsonl</code>, which is never rewritte
   });
   filter();
   document.getElementById("export").addEventListener("click", function () {
-    if (!who.value.trim()) { alert("Enter your name as reviewer first."); return; }
+    var st = document.getElementById("status"); st.textContent = "";
+    if (!who.value.trim()) { st.textContent = "Enter your name as reviewer first."; who.focus(); return; }
     var lines = Object.keys(state).filter(function (k) { return state[k].action && state[k].reason_code; })
       .map(function (k) { var s = state[k]; return JSON.stringify({ run_id: RUN, ex_id: k, action: s.action,
         reason_code: s.reason_code, corrected_value: s.corrected_value || null, note: s.note || "",
