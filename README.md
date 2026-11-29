@@ -1,33 +1,33 @@
 # Remit-to-Cash
 
-I built a remittance-to-cash reconciliation and exception workflow for a fictional PE-backed physical therapy rollup.
-It ships with a versioned golden set, a deterministic evaluation harness and a gated build. All data is synthetic:
-no PHI, and no real payer, provider, patient or client anywhere in it. The results are scores on a frozen synthetic
+I built a remittance-to-cash reconciliation and exception workflow for a healthcare services rollup. Physical
+therapy is the worked example: a fictional PE-backed PT group, its payers, its clinics and its bank accounts. It ships
+with a versioned golden set, a deterministic evaluation harness and a gated build. All data is synthetic: no PHI, and
+no real payer, provider, patient or client anywhere in it. The results are scores on a frozen synthetic
 benchmark, and the commands at the end reproduce them. They say nothing about cash recovered, days in A/R, production
 use or regulatory status ([`BUILD_SPEC.md`](./BUILD_SPEC.md) section 1).
 
 > **Status**
-> - **v1 (text-layer paper and 835s) is released** at tag [`v1.0`](../../tree/v1.0). Its release gate passed with
->   every check green, and its holdout ran once and was reproduced by an independent verifier.
-> - **OCR v2 (scanned paper) is measured and blocked.** Release candidate 2 ran its own holdout once, an independent
->   verifier reproduced it, and it had no false AUTO_CLEARs. But scanned cases fail three evaluation gates (G3, G4,
->   G6), so my own release gate blocks it (`python tools/release.py`). Every failure sent its item to a person. It is
->   what this branch holds; results: [`docs/OCR_V2_RESULTS.md`](./docs/OCR_V2_RESULTS.md), also kept on branch
->   [`ocr-v2`](../../tree/ocr-v2).
-> - **v3 (release candidate 3) is on branch [`v3`](../../tree/v3), blocked by G6 by design, with no holdout run.**
->   - The v2 holdout failures became dev cases, and five fixes in code addressed them, with the scan settings frozen.
->     G1 to G5 pass on dev, with no false AUTO_CLEARs.
->   - G6 fails because a value the cite check rejects stays visible and blocks its item. Blanking those values would
->     pass the gate, and I chose not to.
->   - The v3 numbers are dev only. Results:
->     [`docs/V3_RESULTS.md` on `v3`](../../blob/v3/docs/V3_RESULTS.md).
+>
+> | Piece | Where | State |
+> |---|---|---|
+> | v1: 835s and paper remits with a text layer | tag [`v1.0`](../../tree/v1.0) | **Released.** Every release check passed. The holdout ran once, and an independent verifier reproduced it. |
+> | OCR v2: scanned paper | `main`, also branch [`ocr-v2`](../../tree/ocr-v2) | **Blocked by its own gates** (G3, G4, G6). The holdout ran once and was reproduced. No false AUTO_CLEARs. [Results](./docs/OCR_V2_RESULTS.md) |
+> | v3: fixes for what the v2 holdout found | branch [`v3`](../../tree/v3) | **Blocked by G6 by design.** G1 to G5 pass on dev. No holdout run, so dev numbers only. [Results](../../blob/v3/docs/V3_RESULTS.md) |
+> | Review screen and pilot plan | branch [`review-screen`](../../tree/review-screen) | **Built.** A review page with an append-only resolution log, and a 60-day shadow-mode pilot plan. Not used by real reviewers yet. [Pilot plan](../../blob/review-screen/docs/PILOT_PLAN.md) |
+>
+> G6 is the gate that every value the model extracted cites text that contains it. In v3 the cite check still
+> rejects a few values. Each one stays visible to the reviewer and blocks its item. Blanking them would pass the gate
+> and hide what the model read, so I left the gate failing.
 
 ## Why I built it
-My background is private capital. I picked a healthcare cash problem on purpose. PE-backed physical therapy rollups
-hit it constantly: every clinic they buy brings a different billing system, different payment terms and bills, and a
-different mix of insurers, and the result is a mess. A system like this would be useful there, the pattern carries to
-other finance workflows, and building it showed I can work outside my home domain. I also thought it was a great
-problem. I scoped and architected the design with Claude and ChatGPT, using the software design principles I've built
+My background is private capital. I picked a healthcare cash problem on purpose. Healthcare services rollups
+(physical therapy, and other outpatient groups built by acquisition) hit it constantly. Every practice they buy
+brings a different billing system, different payment terms and bills, and a different mix of insurers. The result is
+a mess that lands on the CFO every month. A system like this would be useful there, the pattern carries to other
+finance workflows, and building it showed I can work outside my home domain. I also thought it was a great problem.
+Physical therapy is the worked example because its edge cases are specific and change cash decisions; they stay PT
+throughout. I scoped and architected the design with Claude and ChatGPT, using the software design principles I've built
 up across my builds since February 2026. Then I ran the build as a gated Claude Code orchestration: I set what the
 model may and may not do, chose the gates, and made every call they escalated to me. Claude Code wrote the code, the
 tests and most of the documents.
@@ -46,7 +46,9 @@ The calls that were mine, each recorded in [`DECISIONS.md`](./DECISIONS.md):
   decimal points (D-035, D-036).
 
 - **Build time**: I started after work on 2026-11-24 (US Central), set the build up to run with minimal approvals, and
-  had v1 done and documented by 2:30 pm the next day. OCR v2 (scanned paper) ran from 2026-11-25 to 2026-11-27.
+  had v1 done and documented by 2:30 pm the next day. OCR v2 (scanned paper) ran from 2026-11-25 to 2026-11-27, and
+  v3, the review screen and the pilot plan followed on 2026-11-28. The spend line below is generated from this
+  branch's ledger snapshot, which ends with OCR v2; the `v3` branch's own README carries the later total.
 <!-- r2c:begin build -->
 - **Model spend for the whole build**: $7.35 over 1986 calls (extraction $1.98, narratives $5.37) against a $20 cap.
 <!-- r2c:end build -->
@@ -69,8 +71,27 @@ The calls that were mine, each recorded in [`DECISIONS.md`](./DECISIONS.md):
 - Scanned results are reported apart from text-layer paper and 835s and never blended into one rate.
 - No real users. The personas and the "before" workflow are premises from my own operating background. I did not
   interview posters or controllers for this build.
-- Human review is not built: there is no reviewer, resolution log or reason codes. EX11 (underpayment against
-  contracted rates) is not built either.
+- Human review is built on the [`review-screen`](../../tree/review-screen) branch: a static review page and an
+  append-only resolution log. It has no login, roles or server, and no real reviewer has used it. EX11 (underpayment
+  against contracted rates) is not built.
+
+## What it could be worth (illustrative, not measured)
+Nothing in this section was measured by this build. It is arithmetic on assumptions, to show where the value sits
+for a rollup and what a pilot would have to prove.
+
+- **Faster cash application lowers days sales outstanding.** DSO is accounts receivable divided by net patient
+  revenue, times 365. Cash that sits unapplied, unmatched or in suspense keeps receivables high and DSO long.
+- **The one-time cash release.** A rollup with $40M of annual net revenue collects about $110K a day. Cutting DSO by
+  5 days releases about $550K of cash, once.
+- **The yearly carrying value.** At a 10 percent cost of capital (a revolver, or the sponsor's hurdle), that
+  $550K is worth about $55K a year.
+- **Fewer write-offs.** Denials and recoupments found on day 3 can still be appealed or rebilled. Found on day 60,
+  many cannot, and they age into write-offs.
+- **Staff off hand-matching.** Posters spend their time on the exceptions that need judgment instead of tying routine
+  payments to deposits by hand.
+
+What it would take to make these real numbers: the client's own DSO, unapplied cash and write-off history, measured
+before and after a shadow-mode pilot ([pilot plan](../../blob/review-screen/docs/PILOT_PLAN.md)).
 
 ## What this shows for forward-deployed FS work
 I built it as a worked example of forward-deployed product work in financial services, the kind where a
@@ -82,7 +103,7 @@ independent verifier, a spend cap and an audit trail of recorded phase exits and
 a bank reconciliation. [`CASE_STUDY.md`](./CASE_STUDY.md) walks the product decisions in order.
 
 ## The problem
-A rollup buys clinics faster than it standardizes billing. Every month the CFO asks the same question: is the cash we
+A healthcare services rollup buys practices faster than it standardizes billing. Every month the CFO asks the same question: is the cash we
 were told we were paid actually in the bank? Where it isn't, why, and who owns the fix?
 
 I scoped the system to one decision, the daily cash-application call. For each claim payment and each bank deposit it
@@ -278,9 +299,12 @@ also used the scans from before tuning.
   false AUTO_CLEAR.
 - Narratives are checked for unsupported numbers and nothing else. Nobody scored whether each one names the right
   cause and next step, because the judge was cut.
-- Not built: underpayment against contracted rates (EX11) and human review (no reviewer, resolution log or reason
-  codes). Earlier scorecards say review was simulated and the CFO report unit-tested. Both statements were wrong when
-  written, and the harness text is corrected. The queue and CFO report were built afterwards, from saved outputs.
+- Not built: underpayment against contracted rates (EX11). Human review exists only on the `review-screen` branch,
+  as a static page with no login, roles or connection to a billing system. Earlier scorecards said review was
+  simulated and the CFO report unit-tested. Both statements were wrong when written, and the harness text is
+  corrected. The queue and CFO report were built afterwards, from saved outputs.
+- Physical therapy is the only worked example. Other outpatient services bring their own codes, payer rules and edge
+  cases, and none of them are tested here.
 - Not run: the LLM judge (D-029). The Sonnet extraction comparison ran on dev only (D-030).
 - Reuse is untested. `evalkit/` holds no healthcare logic, but I have not built a second workflow on it.
 - One holdout run on a small split. I measured run-to-run variance on dev only.
@@ -288,11 +312,16 @@ also used the scans from before tuning.
   record.
 
 ## What changes with a client
+The pilot I would run is on the `review-screen` branch
+([`PILOT_PLAN.md`](../../blob/review-screen/docs/PILOT_PLAN.md)): one clinic group, 60 days in shadow mode, nothing
+posted, judged on a held-back set of the client's own labelled remits.
+
 - The rules get signed off first. `golden/v1/CONVENTIONS.md` and the decisions log are the artifacts a controller
   signs, and any later change goes through the approval policy in spec section 11.
 - The holdout comes from the client's own labelled remits. A model or prompt upgrade means a new release candidate
   and a new holdout run; model IDs and prompt hashes are already recorded in every run manifest.
-- The resolution log gets built: reviewer, reason code and timestamp on every REVIEW and BLOCK item.
+- The review screen moves behind the client's login, with roles. Its resolution log (reviewer, reason code,
+  timestamp on every REVIEW and BLOCK item) feeds rule tuning.
 - Real scans and real X12 variation come in, with their own failure tests. The scan damage and the OCR cutoff get
   set on the client's own dev scans, never on their holdout.
 - AUTO_CLEAR starts narrow and widens only while false AUTO_CLEARs stay at zero on the client's data.
