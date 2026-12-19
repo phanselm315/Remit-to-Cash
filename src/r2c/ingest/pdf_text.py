@@ -26,8 +26,7 @@ _GROUP_CODES = {"co": "CO", "pr": "PR", "oa": "OA", "pi": "PI"}
 # A decimal point read as a comma, hyphen or colon inside an amount: 181-55, 71,94, 0:00, "84, 00". The whole word is
 # 1 to 7 digits, the separator, exactly two digits; trailing punctuation is allowed. 1,234.56, dates, CO-45 and
 # PATIENT-0035 do not match. (D-036)
-_OCR_DECIMAL = re.compile(r"(?<!\S)(\$?\d{1,7})(?:[,:-]|, | \.|\. )(\d{2})(?=[.,;:]?(?:\s|$))")
-# The ` .` and `. ` forms join an amount OCR split around its point (48 .00, 177. 00; G6 fix, v3-002).
+_OCR_DECIMAL = re.compile(r"(?<!\S)(\$?\d{1,7})(?:[,:-]|, )(\d{2})(?=[.,;:]?(?:\s|$))")
 
 
 def _group_code(m: re.Match[str]) -> str:
