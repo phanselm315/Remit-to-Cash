@@ -107,6 +107,12 @@ and most wrong, and each blocks its item. The way to pass G6 was to blank those 
 the model read from the reviewer, so Peter declined it and stopped v3 there, with no holdout run. The gate is still
 doing its job: it counts what the system would not vouch for.
 
+For a lay reader, a G6 fail means the system read a number but could not prove where on the page it came from, so it
+held the payment for a person instead of posting it. A later fix, for labels damaged by the scan, brought the held
+numbers on dev from 14 to 8. Half of those are real scanner misreads that a person had to catch anyway, and half are
+correct numbers the scan was too damaged to prove. A second fix, which joined split amounts, was reverted: it let one
+misread pass the check.
+
 ## What the numbers do not show
 Real remittances, real payer scans and real payer variation are untested. So is narrative quality beyond "contains no
 unsupported number", because I cut the LLM judge. Dev turned out too easy to separate one version from another. That

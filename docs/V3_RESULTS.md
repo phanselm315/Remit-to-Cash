@@ -9,6 +9,22 @@ Every number below comes from tracked scorecards:
 The cases are the same 72 golden v3 dev cases throughout: v2 dev plus the spent v2 holdout. Scanned, text-layer and
 835 results are reported apart. The scan damage and the OCR cutoff did not change in v3.
 
+## What a G6 fail means, in plain words
+Every number the system reads off a scanned remittance has to come with a pointer to the exact spot on the page
+where it was printed. Code then checks that the number really is printed there. When the check fails, the system
+does not trust the number: it keeps it on screen, marks it unverified, and holds that payment for a person to look
+at. It is never posted automatically. G6 is the count of numbers held this way.
+
+So a G6 fail is not a wrong number getting through. It is the system saying "I could not prove this one; a person
+should check it." In the latest v3 count, 8 numbers were held. Half were real misreads by the scanner, such as a year
+read as `2926`, that a person would have had to fix anyway. The other half were right, but the scan was too damaged
+for the system to prove it, so those cost a reviewer a few seconds each. In every v3 run, no payment was cleared that
+should have gone to a person.
+
+The release gate requires G6 to be zero. The only way to reach zero on these scans today would be to delete the
+numbers the system cannot prove, so the reviewer sees a blank instead of what was read. Peter declined that (D-038),
+so v3 stays blocked by its own gate.
+
 ## Outcome
 - **G1 to G5 pass on dev; G6 fails.** There are no false AUTO_CLEARs in any v3 run.
 - **G6 fails by design.** Peter declined to make G6 pass by blanking values whose cite fails (option B). A value the
@@ -70,6 +86,38 @@ it could not clear the cutoff, and the shape-based recovery replaced it.
 
 In every case the value was rejected by code, and its item went to BLOCK. None reached an auto-clear.
 
+## After v3-002: the cite fix, 14 to 8 (December 2026, D-039)
+Five of the eight correct values above were rejected only because OCR damaged the label next to the value
+(`??????? account: PATIENT-0046`), and the model's quote cleaned the label up, so the quote no longer matched the line.
+The value itself was printed intact on the line the model cited.
+
+- **Fix (kept):** when the quote does not match, code looks for the value's own printed form on the cited line. It is
+  accepted only when the quote itself holds that printed form and the form occurs exactly once on the line, so a cite
+  cannot move to another column (the existing gap-marker test still holds). A value not printed on the line still
+  fails. Test: `tests/test_regression_quote_label_drift.py`.
+- **Fix (tried and reverted):** joining an amount OCR split around its point (`48 .00`). In dev run v3-003 it
+  rescued one right value and also made a misread (`42. 56` for 42.00) pass its cite, so the cite check stopped
+  flagging that misread. Peter reverted it on 2026-12-19.
+- **Re-reading from the saved OCR second reads** was planned and dropped: second reads exist only for words read
+  below the cutoff, and none of the misread values was one.
+
+Measured:
+- Offline replay of v3-002's saved model responses with the kept fix (no model calls): 14 uncited to 9.
+- Dev run v3-003 with both fixes ($1.12): G1 to G5 pass, 6 uncited, false AUTO_CLEARs 0. The run is local only
+  (`runs/` is gitignored) and is not a release scorecard.
+- Offline replay of v3-003 with the split-amount join reverted (the two documents whose text the join changed reuse
+  their v3-002 responses; no model calls): **8 uncited**, G1 to G5 pass, false AUTO_CLEARs 0. This is the current
+  code's count.
+
+The 8 held values in that last count:
+- **4 wrong, correctly held:** two payment dates and one service date misread by OCR (`2926-07-16`, `2026-03-22`,
+  `2026-08-16`), and one amount (`42.56` for 42.00).
+- **4 right, held because the scan could not prove them:** CHK printed as `CKECK`, a CPT code, a unit count, and
+  `48.00` printed as `48 .00`.
+
+The model's reads vary slightly between runs, so the right-but-held values are not the same set each run (the CPT
+code and the unit count were new in v3-003). The release scorecard for v3 is still v3-002.
+
 ## What did not improve
 - **Scanned items rarely auto-clear:** 19 of 75 on dev.
 - **The review load on scans is high**, because most scanned errors are still blanks or blocked values. That is the
@@ -80,5 +128,6 @@ In every case the value was rejected by code, and its item went to BLOCK. None r
 - The v3 runs cost:
   - baseline without narratives, about $0.17;
   - v3-001, $1.19;
-  - v3-002, $1.13.
+  - v3-002, $1.13;
+  - v3-003, $1.12.
 - Total build spend is in the README's build line.
