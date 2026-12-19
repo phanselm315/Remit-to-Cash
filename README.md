@@ -18,6 +18,11 @@ use or regulatory status ([`BUILD_SPEC.md`](./BUILD_SPEC.md) section 1).
 >   value the cite check rejects stays visible and blocks its item. I chose not to blank those values to make the
 >   gate pass. There was no v3 holdout run, so v3's numbers are dev numbers only
 >   ([`docs/V3_RESULTS.md`](./docs/V3_RESULTS.md)).
+> - **What a G6 fail means in plain words:** the system read a number off a scan but could not point to where it is
+>   printed, so it held that payment for a person instead of posting it. Nothing wrong got through. A December fix
+>   for damaged labels cut the held numbers on dev from 14 to 8. Of those 8, four are real scanner misreads, such as
+>   a year read as 2926, so holding them was right. The other four are correct numbers the scan was too damaged to
+>   prove ([details](./docs/V3_RESULTS.md#what-a-g6-fail-means-in-plain-words)).
 
 ## Why I built it
 My background is private capital. I picked a healthcare cash problem on purpose. PE-backed physical therapy rollups
@@ -45,7 +50,7 @@ The calls that were mine, each recorded in [`DECISIONS.md`](./DECISIONS.md):
 - **Build time**: I started after work on 2026-11-24 (US Central), set the build up to run with minimal approvals, and
   had v1 done and documented by 2:30 pm the next day. OCR v2 (scanned paper) ran from 2026-11-25 to 2026-11-27.
 <!-- r2c:begin build -->
-- **Model spend for the whole build**: $9.85 over 2698 calls (extraction $2.50, narratives $7.35) against a $20 cap.
+- **Model spend for the whole build**: $10.97 over 3014 calls (extraction $2.67, narratives $8.30) against a $20 cap.
 <!-- r2c:end build -->
 
 ## Read this before the numbers
@@ -130,7 +135,8 @@ The system never posts cash, writes off a balance, adds a modifier, rebills or c
   - G3: every balancing violation in the truth data surfaced.
   - G4: no value filled where the document has none.
   - G5: every deposit link points at a real deposit.
-  - G6: every value the model extracted cites a span that contains it.
+  - G6: every value the model extracted cites a span that contains it. In plain words, every number read off a page
+    must point to where it is printed. A number that cannot is held for a person, never posted, and G6 counts it.
 - The holdout stayed frozen until Phase 7 and ran once, on release candidate `c404c4b`. A separate verifier agent
   got only the spec, a clean clone and the saved outputs. It reproduced the scorecard with no model calls
   ([`docs/PHASE7_HOLDOUT.md`](./docs/PHASE7_HOLDOUT.md)).

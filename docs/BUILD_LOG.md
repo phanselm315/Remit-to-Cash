@@ -315,3 +315,10 @@ Not yet a PR; branch `v3`. Plan: [`docs/V3_PLAN.md`](./V3_PLAN.md). Results: [`d
   passes G1 to G5. G6 fails by design, and there are no false AUTO_CLEARs.
 - **Phase v3-6:** recorded in `BUILD_STATE.json` with its check results. It cannot pass while G6 fails, which is the
   decision written up here.
+- **G6 follow-up (2026-12-18 and 2026-12-19, D-039):**
+  - Triage of v3-002's 14 uncited values: 8 right values whose cite failed, 6 misreads.
+  - Kept: the quote-drift cite fix (a value printed intact on the cited line is cited when OCR damaged its label),
+    with `tests/test_regression_quote_label_drift.py`.
+  - Reverted: joining amounts OCR split around the point (`48 .00`). It hid one misread (`42. 56`).
+  - Dev run v3-003 ($1.12, both fixes, local only): 6 uncited. Offline replay with the revert: 8 uncited, G1 to G5
+    pass, false AUTO_CLEARs 0. v3 stays blocked by G6; no holdout run.

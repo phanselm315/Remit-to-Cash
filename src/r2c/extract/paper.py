@@ -180,6 +180,43 @@ def _occurrences(line: str, quote: str) -> list[int]:
     return tok + [i for i in sub if i not in tok]
 
 
+_TOKEN_EDGE = ".,;:'\"`~_*?"
+
+
+def _printed_token(line: str, kind: str, need: list[str]) -> tuple[int, int] | None:
+    """Offsets in line of the first whole token that is the value's printed form (G6 fix, quote drift).
+
+    A money token must be the same amount (sign, $ and thousands commas aside), not merely contain it (250.00 is not
+    50.00). A date token must be the same date in one of the printed forms. Codes and identifiers must equal the
+    value, or one of its printed synonyms, ignoring case and OCR punctuation at the token's edges: a token that only
+    contains the value (PATIENT-0046 for PATIENT-004) is not its printed form."""
+    if len(need) != 1:
+        return None
+    v = need[0]
+    for m in re.finditer(r"\S+", line):
+        tok = m.group()
+        core = tok.strip(_TOKEN_EDGE)
+        if not core:
+            continue
+        s = m.start() + tok.index(core)
+        if kind == "money":
+            amt = core.replace("$", "").replace(",", "").strip("()").lstrip("-")
+            if _MONEY.fullmatch(amt) and amt == v.lstrip("-"):
+                return s, s + len(core)
+        elif kind == "date":
+            # every printed date form is at most 10 characters, so a longer token holds more than the date
+            if len(core) <= 10 and value_in_span(v, core):
+                return s, s + len(core)
+        elif core.lower() in {x.lower() for x in [v, *CITE_SYNONYMS.get(v, [])]}:
+            return s, s + len(core)
+    return None
+
+
+def _unique(line: str, printed: str) -> bool:
+    """True when printed occurs exactly once in line, as a token or inside one."""
+    return len(re.findall(re.escape(printed), line)) == 1
+
+
 def _whole(line: str, text: str) -> re.Match[str] | None:
     """First whole-token occurrence of text in line."""
     return re.search(r"(?<!\S)" + re.escape(text) + r"(?!\S)", line)
@@ -227,6 +264,20 @@ class Citer:
             return val, src_nospan, f"modifiers {printed!r} not printed as whole tokens on cited line"
         for i in _occurrences(ln.text, quote):
             s, e = ln.start + i, ln.start + i + len(quote)
+            seg = self.pages[ln.page - 1][s:e]
+            if all(value_in_span(x, seg, CITE_SYNONYMS) for x in need):
+                return val, Source(doc_id=self.doc_id, page=ln.page, span=(s, e)), None
+        # G6 fix (quote drift): when OCR damaged the label next to the value and the model's quote cleaned it up, the
+        # value can still be printed intact on the cited line. Only the label may drift: the quote must itself hold the
+        # value's printed form, and that form must occur exactly once on the line, so the cite cannot move to another
+        # column (a quote of "--" never borrows the next amount). The span must still contain the value.
+        tok = _printed_token(ln.text, kind, need)
+        if (
+            tok is not None
+            and _printed_token(quote, kind, need) is not None
+            and _unique(ln.text, ln.text[tok[0] : tok[1]])
+        ):
+            s, e = ln.start + tok[0], ln.start + tok[1]
             seg = self.pages[ln.page - 1][s:e]
             if all(value_in_span(x, seg, CITE_SYNONYMS) for x in need):
                 return val, Source(doc_id=self.doc_id, page=ln.page, span=(s, e)), None
